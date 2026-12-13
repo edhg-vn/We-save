@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sổ chi tiêu</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chi tiêu">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/* Sổ chi tiêu: one phone-width column, sticky tabs, sheets for every edit */
+:root{
+  --bg:#F3F4F7; --surface:#FFFFFF; --surface-2:#EEF0F4; --line:#E3E6EC;
+  --ink:#171B26; --ink-2:#596072; --ink-3:#868D9E;
+  --accent:#1D2433; --on-accent:#FFFFFF;
+  --income:#0F8A6D; --income-ink:#0B7A60; --expense:#E4572E; --expense-ink:#C2421B;
+  --star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00;
+  --shadow:0 1px 2px rgba(23,27,38,.06);
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --num:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1015; --surface:#171A20; --surface-2:#222630; --line:#2A2F3A;
+  --ink:#EDEFF4; --ink-2:#AAB0BF; --ink-3:#7F8697;
+  --accent:#EDEFF4; --on-accent:#12151C;
+  --income:#24A184; --income-ink:#43C7A5; --expense:#E8644A; --expense-ink:#FF8A6E;
+  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --shadow:none; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E1015; --surface:#171A20; --surface-2:#222630; --line:#2A2F3A;
+  --ink:#EDEFF4; --ink-2:#AAB0BF; --ink-3:#7F8697;
+  --accent:#EDEFF4; --on-accent:#12151C;
+  --income:#24A184; --income-ink:#43C7A5; --expense:#E8644A; --expense-ink:#FF8A6E;
+  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--body);min-height:100%}
+html.sheet-open,html.sheet-open body{overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--income);outline-offset:2px}
+[hidden]{display:none!important}
+svg{flex:none;display:block}
+
+#view{max-width:520px;margin:0 auto;padding-top:calc(env(safe-area-inset-top,0px) + 8px);
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:14px}
+html.preview #view{padding-top:10px}
+
+.page-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px}
+.page-title{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn:active{background:var(--surface-2)}
+.month-nav{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:14px;padding:2px;box-shadow:var(--shadow)}
+.month-nav strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+
+.card{background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.section-head h2{font-size:15px;font-weight:650}
+.link-btn{font-size:14px;font-weight:600;color:var(--income-ink);padding:4px 2px}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:var(--surface-2)}
+.btn:active{filter:brightness(.94)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-danger{color:var(--expense-ink)}
+.btn-block{width:100%}
+
+.seg{display:flex;background:var(--surface-2);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;min-height:34px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink-2);padding:0 10px;white-space:nowrap}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.inc{color:var(--income-ink)} .exp{color:var(--expense-ink)}
+
+.balance-label{font-size:13px;color:var(--ink-3)}
+.balance-value{font:700 34px/1.15 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:2px 0 14px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split>div{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}
+.split b{display:block;font:650 17px/1.3 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.split span{font-size:12px;color:var(--ink-2)}
+
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.meter{height:7px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.meter span{display:block;height:100%;border-radius:99px;background:var(--income);transition:width .35s ease}
+.meter.warn span{background:var(--warn)} .meter.over span{background:var(--expense)}
+.status{font-size:12px;color:var(--ink-3)}
+.status.warn{color:var(--warn-ink);font-weight:600} .status.over{color:var(--expense-ink);font-weight:600}
+.lim{display:flex;gap:12px;align-items:center;padding:8px 0}
+.lim-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.lim-top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.total-lim{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+
+.day-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-3);padding:12px 0 4px;border-bottom:1px solid var(--line)}
+.day-head:first-of-type{padding-top:0}
+.row-btn{display:flex;width:100%;align-items:center;gap:12px;padding:9px 0;text-align:left;border-radius:10px}
+.row-btn:active{background:var(--surface-2)}
+.row-main{flex:1;min-width:0}
+.row-title{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-sub{font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-amt{font:600 15px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.star-badge{color:var(--star);background:color-mix(in srgb,var(--star) 16%,transparent)}
+
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--star) 16%,var(--surface));border-radius:14px;padding:10px 14px;font-size:13px}
+.banner button{font-weight:700;white-space:nowrap;padding:6px 0}
+.empty{text-align:center;color:var(--ink-3);padding:14px 8px;display:flex;flex-direction:column;gap:10px;align-items:center}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
+  background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 4px)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--ink-3);min-height:48px;justify-content:center}
+.tab.on{color:var(--ink)}
+.fab{justify-self:center;width:54px;height:54px;border-radius:18px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin-bottom:2px}
+.fab:active{transform:scale(.94)}
+@media (min-width:520px){.tabbar{left:50%;width:520px;margin-left:-260px;border-radius:18px 18px 0 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.row-title,.row-sub{display:block}
+.sheet:focus{outline:none}
+/* calendar */
+.cal{padding:10px 8px}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-dow span{text-align:center;font-size:11px;font-weight:600;color:var(--ink-3);padding:4px 0 6px}
+.cal-dow span:nth-child(7){color:var(--expense-ink)}
+.cell{position:relative;height:58px;border-radius:10px;display:flex;flex-direction:column;align-items:center;padding-top:5px;gap:1px;overflow:hidden}
+.cell .d{font:600 14px/22px var(--num);width:24px;height:22px;text-align:center;border-radius:8px}
+.cell.other{opacity:.35}
+.cell.today .d{background:var(--accent);color:var(--on-accent)}
+.cell.sel{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.cell .star{position:absolute;top:3px;right:2px;color:var(--star)}
+.cell .a{font:600 10px/12px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+
+/* analysis */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.tile span{font-size:12px;color:var(--ink-3)}
+.tile b{display:block;font:700 17px/1.35 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bar-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 0}
+.bar-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.bar-top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bar-track{height:8px;background:var(--surface-2);border-radius:4px}
+.bar-fill{height:8px;border-radius:0 4px 4px 0;min-width:3px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink-3);font:10.5px var(--body)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .hit.on{fill:var(--ink);fill-opacity:.06}
+.tip{margin-top:8px;background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
+details{margin-top:10px;font-size:13px}
+summary{color:var(--ink-2);cursor:pointer;padding:4px 0}
+.data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.data th,.data td{text-align:right;padding:5px 0;border-bottom:1px solid var(--line);font-weight:500}
+.data th{color:var(--ink-3)} .data th:first-child,.data td:first-child{text-align:left}
+.facts{list-style:none;display:flex;flex-direction:column;gap:10px}
+.facts li{display:flex;justify-content:space-between;gap:12px}
+.facts li span{color:var(--ink-2)} .facts li b{text-align:right}
+
+/* trial budget */
+.plan-note{font-size:13px;color:var(--ink-3);margin-top:-10px}
+.plan-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto 28px;gap:8px;align-items:center;padding:4px 0}
+.plan-row .badge{width:34px;height:34px;border-radius:10px}
+.plan-row input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;font-size:16px;border-radius:0}
+.cell-btn{font:600 15px var(--num);font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:10px;min-height:38px;min-width:108px;padding:0 10px;text-align:right}
+.del{width:28px;height:36px;color:var(--ink-3);display:grid;place-items:center}
+.sum-line{display:flex;justify-content:space-between;font-weight:650}
+.add-row{margin-top:6px;width:100%;min-height:40px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink-2);font-weight:600;font-size:14px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.compare button{background:var(--surface-2);border-radius:12px;padding:9px 6px;text-align:center}
+.compare button.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.compare span{display:block;font-size:12px;color:var(--ink-3)}
+.compare b{font:700 15px var(--num);font-variant-numeric:tabular-nums}
+
+/* sheets */
+.sheet-wrap{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.backdrop{position:absolute;inset:0;background:rgba(10,12,18,.45);opacity:0;transition:opacity .22s ease;touch-action:none}
+.sheet{position:relative;width:100%;max-width:520px;max-height:calc(100% - env(safe-area-inset-top,0px) - 10px);display:flex;flex-direction:column;
+  background:var(--surface);border-radius:22px 22px 0 0;transform:translateY(104%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+.sheet.tall{height:calc(100% - env(safe-area-inset-top,0px) - 10px)}
+.sheet-wrap.show .backdrop{opacity:1}
+.sheet-wrap.show .sheet{transform:none}
+.sheet-head{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;padding:10px 12px 6px;gap:6px}
+.sheet-head h3{text-align:center;font-size:16px}
+.sheet-head>button{min-height:40px;font-weight:600;color:var(--ink-2);text-align:left;padding:0 4px}
+.sheet-head>button.strong{color:var(--income-ink);font-weight:700;text-align:right}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.sheet-body>*{flex:none}
+.sheet-foot{padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>span{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.input{width:100%;min-width:0;min-height:44px;background:var(--surface-2);border:0;border-radius:12px;padding:9px 12px;font-size:16px;-webkit-appearance:none;appearance:none;text-align:left}
+input[type=date].input::-webkit-date-and-time-value,input[type=time].input::-webkit-date-and-time-value{text-align:left}
+textarea.input{resize:none;min-height:84px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+
+.amount{text-align:center;padding:2px 0;width:100%}
+.amount-sub{min-height:32px;display:flex;align-items:center;justify-content:center}
+.amount-expr{font:13px var(--num);color:var(--ink-3);overflow-wrap:anywhere}
+.amount-value{font:700 36px/1.15 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.chip{background:var(--surface-2);border-radius:99px;min-height:32px;padding:0 12px;font:600 13px var(--num)}
+.pick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:12px;font-size:11px;color:var(--ink-2);min-width:0}
+.pick span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick.on{background:var(--surface-2);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.key{min-height:46px;border-radius:12px;background:var(--surface-2);font:600 21px var(--num);display:grid;place-items:center}
+.key.op{background:color-mix(in srgb,var(--income) 14%,transparent);color:var(--income-ink)}
+.key:active{filter:brightness(.88)}
+@media (max-height:700px){.key{min-height:40px}.amount-value{font-size:30px}}
+.sheet-body.compact{gap:10px}
+html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
+
+.list-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);min-height:52px}
+.list-btn:last-child{border-bottom:0}
+.group-title{font-size:13px;font-weight:700;color:var(--ink-3)}
+.group{background:var(--surface-2);border-radius:14px;padding:2px 12px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:34px;height:34px;border-radius:50%}
+.sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.icon-pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.icon-pick button{height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2)}
+.icon-pick button.on{background:var(--accent);color:var(--on-accent)}
+.copy-box{font:12px ui-monospace,Menlo,monospace;min-height:160px}
+
+#toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:50;display:flex;justify-content:center;pointer-events:none}
+.toast-in{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:14px;max-width:488px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:up .22s ease}
+.toast-in button{font-weight:800;color:var(--star);white-space:nowrap}
+@keyframes up{from{transform:translateY(8px);opacity:0}}
+.plan-expr{font-size:12px;color:var(--ink-3);text-align:right;padding:0 36px 2px 0;overflow-wrap:anywhere}
+.sheet{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.sheet.typing .keypad{display:none}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav class="tabbar" aria-label="Điều hướng">
+  <button type="button" class="tab" data-act="tab" data-tab="home"><span data-icon="home"></span>Tổng quan</button>
+  <button type="button" class="tab" data-act="tab" data-tab="cal"><span data-icon="calendar"></span>Lịch</button>
+  <button type="button" class="fab" data-act="add" aria-label="Thêm khoản thu chi"><span data-icon="plus" data-size="28"></span></button>
+  <button type="button" class="tab" data-act="tab" data-tab="ana"><span data-icon="chart"></span>Phân tích</button>
+  <button type="button" class="tab" data-act="tab" data-tab="plan"><span data-icon="calc"></span>Dự trù</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" hidden aria-label="Chọn file sao lưu">
+<script>
+(() => {
+'use strict';
+// ---------- dates ----------
+const pad = n => String(n).padStart(2, '0');
+const dkey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseD = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d || 1); };
+const today = () => dkey(new Date());
+const nowTime = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const addMonths = (mk, n) => { const d = parseD(mk + '-01'); d.setMonth(d.getMonth() + n); return dkey(d).slice(0, 7); };
+const addDays = (k, n) => { const d = parseD(k); d.setDate(d.getDate() + n); return dkey(d); };
+const daysIn = mk => { const [y, m] = mk.split('-').map(Number); return new Date(y, m, 0).getDate(); };
+const monthLabel = mk => { const [y, m] = mk.split('-').map(Number); return `Tháng ${m}/${y}`; };
+const WEEKDAYS = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+function dayLabel(k) {
+  const d = parseD(k), base = `${WEEKDAYS[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}`;
+  if (k === today()) return `Hôm nay · ${base}`;
+  if (k === addDays(today(), -1)) return `Hôm qua · ${base}`;
+  return d.getFullYear() === new Date().getFullYear() ? base : `${base}/${d.getFullYear()}`;
+}
+
+// ---------- numbers & text ----------
+const nf = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 });
+const fmt = n => nf.format(Math.round(n || 0));
+const money = n => (n < 0 ? '−' : '') + fmt(Math.abs(n)) + 'đ';
+function short(n) {
+  const a = Math.abs(n), one = v => String(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).replace('.', ',');
+  const s = a < 1e3 ? String(a) : a < 999500 ? one(a / 1e3) + 'k' : a < 999.5e6 ? one(a / 1e6) + 'tr' : one(a / 1e9) + 'tỷ';
+  return (n < 0 ? '−' : '') + s;
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ---------- calculator used by the keypad ----------
+const OPS = '+−×÷';
+function evalExpr(expr) {
+  const tokens = String(expr || '').match(/\d+|[+−×÷]/g) || [];
+  while (tokens.length && OPS.includes(tokens[tokens.length - 1])) tokens.pop();
+  if (!tokens.length) return 0;
+  const terms = [Number(tokens[0]) || 0], signs = [];
+  for (let i = 1; i < tokens.length; i += 2) {
+    const op = tokens[i], n = Number(tokens[i + 1]);
+    if (op === '×') terms[terms.length - 1] *= n;
+    else if (op === '÷') terms[terms.length - 1] = n ? terms[terms.length - 1] / n : terms[terms.length - 1];
+    else { signs.push(op); terms.push(n); }
+  }
+  const total = terms.slice(1).reduce((s, v, i) => signs[i] === '+' ? s + v : s - v, terms[0]);
+  return Math.min(Math.max(Math.round(total), 0), 999999999999);
+}
+const prettyExpr = e => String(e || '').replace(/\d+/g, n => fmt(Number(n))).replace(/[+−×÷]/g, ' $& ');
+function pressKey(expr, key) {
+  const last = expr.slice(-1), cur = (expr.match(/\d*$/) || [''])[0];
+  if (key === '⌫') return expr.slice(0, -1);
+  if (OPS.includes(key)) return !expr ? '' : OPS.includes(last) ? expr.slice(0, -1) + key : expr + key;
+  if (key === '000') return !cur || cur === '0' || cur.length > 9 ? expr : expr + '000';
+  if (cur.length >= 12 || expr.length > 60) return expr;
+  return cur === '0' ? expr.slice(0, -1) + key : expr + key;
+}
+// ---------- data ----------
+const KEY = 'sochitieu.v1';
+const DEFAULT_CATS = [
+  ['food', 'expense', 'Ăn uống', 'food', '#E8833A'], ['move', 'expense', 'Đi lại', 'scooter', '#3B82F6'],
+  ['shop', 'expense', 'Mua sắm', 'bag', '#D9468C'], ['home', 'expense', 'Nhà cửa', 'house', '#8B6FE8'],
+  ['bill', 'expense', 'Hóa đơn', 'receipt', '#0E9AAE'], ['health', 'expense', 'Sức khỏe', 'heart', '#E5484D'],
+  ['edu', 'expense', 'Học tập', 'book', '#4F6BD8'], ['fun', 'expense', 'Giải trí', 'game', '#9B59B6'],
+  ['gift', 'expense', 'Hiếu hỉ', 'gift', '#C2703D'], ['other', 'expense', 'Khác', 'dots', '#7A8294'],
+  ['salary', 'income', 'Lương', 'wallet', '#0F8A6D'], ['bonus', 'income', 'Thưởng', 'trophy', '#C99200'],
+  ['side', 'income', 'Làm thêm', 'briefcase', '#2C8FD6'], ['invest', 'income', 'Đầu tư', 'trend', '#17A05D'],
+  ['present', 'income', 'Được tặng', 'mail', '#D9468C'], ['other-in', 'income', 'Khác', 'dots', '#7A8294'],
+].map(([id, type, name, icon, color]) => ({ id, type, name, icon, color }));
+
+const emptyState = () => ({
+  v: 1, tx: [], events: [], cats: DEFAULT_CATS.map(c => ({ ...c })),
+  limits: { total: 0, cats: {} }, plans: {}, meta: { lastBackup: 0, lastCat: {} },
+});
+
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
+const num = v => Math.max(0, Math.min(Math.round(Number(v) || 0), 999999999999));
+// Accepts stored or imported data and returns a safe, complete state (or null).
+function normalize(d) {
+  if (!d || typeof d !== 'object' || !Array.isArray(d.tx)) return null;
+  const s = emptyState();
+  const safeId = v => /^[\w-]{1,40}$/.test(v) ? v : uid();
+  const type = t => t === 'income' ? 'income' : 'expense';
+  s.tx = d.tx.filter(t => t && isDate(t.date) && num(t.amount) > 0).map(t => ({
+    ...t, id: safeId(t.id), type: type(t.type), amount: num(t.amount), cat: String(t.cat || ''),
+    time: /^\d{2}:\d{2}$/.test(t.time) ? t.time : '12:00', note: String(t.note || '') }));
+  s.events = (Array.isArray(d.events) ? d.events : []).filter(e => e && isDate(e.date)).map(e => ({
+    ...e, id: safeId(e.id), title: String(e.title || 'Sự kiện'), note: String(e.note || ''),
+    time: /^\d{2}:\d{2}$/.test(e.time) ? e.time : '', amount: num(e.amount),
+    repeat: ['month', 'year'].includes(e.repeat) ? e.repeat : 'none' }));
+  if (Array.isArray(d.cats) && d.cats.length) s.cats = d.cats.filter(c => c && c.name).map(c => ({
+    id: safeId(c.id), type: type(c.type), name: String(c.name), icon: String(c.icon || 'dots'),
+    color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#7A8294' }));
+  s.limits.total = num(d.limits?.total);
+  for (const [k, v] of Object.entries(d.limits?.cats || {})) if (num(v)) s.limits.cats[k] = num(v);
+  for (const [mk, p] of Object.entries(d.plans || {})) {
+    if (!/^\d{4}-\d{2}$/.test(mk) || !p || !p.s) continue;
+    const rows = list => (Array.isArray(list) ? list : []).filter(Boolean).map(r => ({
+      ...r, id: safeId(r.id), name: String(r.name || ''), cat: String(r.cat || ''),
+      amount: num(r.amount), expr: String(r.expr || '').replace(/[^\d+−×÷]/g, '') }));
+    const sc = {};
+    for (const id of ['low', 'mid', 'high']) sc[id] = { inc: rows(p.s[id]?.inc), exp: rows(p.s[id]?.exp) };
+    s.plans[mk] = { pick: ['low', 'mid', 'high'].includes(p.pick) ? p.pick : 'mid', s: sc, ...(p.sample ? { sample: true } : {}) };
+  }
+  s.meta = { ...s.meta, ...(d.meta || {}) };
+  s.meta.lastBackup = Number(s.meta.lastBackup) || 0;
+  s.meta.lastCat = { ...(s.meta.lastCat || {}) };
+  return s;
+}
+
+let state = emptyState();
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { return false; }
+  if (!raw) return false;
+  try { const s = normalize(JSON.parse(raw)); if (s) { state = s; return true; } } catch (e) { /* kept below */ }
+  try { localStorage.setItem(KEY + '.broken', raw); } catch (e) { /* storage full */ }
+  return false;
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast('Không lưu được dữ liệu. Hãy xuất file sao lưu ngay.'); }
+}
+
+// ---------- queries ----------
+const catsOf = type => state.cats.filter(c => c.type === type);
+const catById = (id, type = 'expense') => state.cats.find(c => c.id === id) || { id: '', type, name: 'Khác', icon: 'dots', color: '#7A8294' };
+const newestFirst = (a, b) => (b.date + b.time).localeCompare(a.date + a.time);
+const txIn = prefix => state.tx.filter(t => t.date.startsWith(prefix));
+const total = (list, type) => list.reduce((s, t) => t.type === type ? s + t.amount : s, 0);
+function byCat(list, type) {
+  const m = new Map();
+  for (const t of list) if (t.type === type) { const id = catById(t.cat, type).id; m.set(id, (m.get(id) || 0) + t.amount); }
+  return [...m].map(([id, amount]) => ({ cat: catById(id, type), amount })).sort((a, b) => b.amount - a.amount);
+}
+function occursOn(e, k) {
+  if (e.date === k) return true;
+  if (e.repeat === 'none' || k < e.date) return false;
+  const day = Math.min(Number(e.date.slice(8)), daysIn(k.slice(0, 7)));
+  if (Number(k.slice(8)) !== day) return false;
+  return e.repeat === 'month' || e.date.slice(5, 7) === k.slice(5, 7);
+}
+const eventsOn = k => state.events.filter(e => occursOn(e, k)).sort((a, b) => a.time.localeCompare(b.time));
+function upcoming(days = 30) {
+  const out = [];
+  for (let i = 0; i <= days && out.length < 4; i++) {
+    const k = addDays(today(), i);
+    for (const e of eventsOn(k)) if (out.length < 4) out.push({ e, date: k, in: i });
+  }
+  return out;
+}
+// ---------- icons (24×24 line paths) ----------
+const ICONS = {
+  food: 'M6 3v5a3 3 0 0 0 6 0V3M9 3v18M18 21V3c-2.2 1.6-3 4.200-3 7.500V14h3',
+  coffee: 'M4 9h13v5.500a5.500 5.500 0 0 1-5.500 5.500h-2A5.500 5.500 0 0 1 4 14.500zM17 10.500h1a3 3 0 0 1 0 6h-1.500M8 3v3M12 3v3',
+  scooter: 'M5.500 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM18.500 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8 17.500h7.500l2-5.500M18.500 17.500L15 6h-2.500M4 12h7l2 5.500',
+  car: 'M5 17h14v-4.500L17 7H7l-2 5.500zM5 17v2.500h2.500V17M16.500 17v2.500H19V17M5 12.500h14M8 14.800h.01M16 14.800h.01',
+  bag: 'M5 8h14l-1 13H6zM9 11V6.500a3 3 0 0 1 6 0V11',
+  shirt: 'M9 4L3.500 7l2 4.500 2.500-1V20h8v-9.500l2.500 1 2-4.500L15 4c-.5 1.300-1.600 2-3 2s-2.500-.7-3-2z',
+  house: 'M3 11l9-7.500 9 7.500M5.500 9.500V20h13V9.500M10 20v-6h4v6',
+  receipt: 'M6 3h12v18l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500-2 1.500zM9 8h6M9 12h6M9 16h3',
+  phone: 'M8 2.500h8a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1zM11 18.500h2',
+  heart: 'M12 20S4 15.200 4 9a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6.200-8 11-8 11zM7.500 12H10l1.500-2.500 2 4.500L15 12h1.500',
+  book: 'M12 6.500c-2-1.500-5-2-8-1.500v13.500c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20',
+  game: 'M8 7h8a5.500 5.500 0 0 1 5.400 6.500l-.5 2.500a2.500 2.500 0 0 1-4.300 1.200L14.800 15H9.200l-1.800 2.200A2.500 2.500 0 0 1 3.100 16l-.5-2.500A5.500 5.500 0 0 1 8 7zM8 9.300v3.400M6.300 11h3.400M15.500 10h.01M17.500 12h.01',
+  gift: 'M5 11h14v10H5zM3.500 7h17v4h-17zM12 7v14M12 7C10 7 7.500 6.200 7.500 4.500a1.800 1.800 0 0 1 1.800-1.700c2 0 2.700 2.200 2.700 4.200zM12 7c2 0 4.500-.8 4.500-2.500a1.800 1.800 0 0 0-1.800-1.700C12.700 2.800 12 5 12 7z',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
+  wallet: 'M17 8V4.500L5 6.500M5 6.500A2 2 0 0 0 3 8.500V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2H4.500M16.500 14h.01',
+  trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.500a3.500 3.500 0 0 0 3.800 4M16 6h3.500a3.500 3.500 0 0 1-3.800 4M12 13v4M8 20h8M10 17h4',
+  briefcase: 'M4 8h16v12H4zM9 8V4.500h6V8M4 13h16',
+  trend: 'M3 17l6-6 4 4 8-8.500M15 6.500h6v6',
+  mail: 'M3 6h18v12H3zM3.500 7l8.500 7 8.500-7',
+  plane: 'M2.500 12L21 4l-6 16-4-6zM11 14l10-10',
+  paw: 'M12 12.500c-2.800 0-5.500 3-5.500 5.500 0 3 3.500 2 5.500 2s5.500 1 5.500-2c0-2.500-2.700-5.500-5.500-5.500zM4.500 11h.01M8.500 7h.01M15.500 7h.01M19.500 11h.01',
+  home: 'M4 4h7v9H4zM13 4h7v5h-7zM13 12h7v8h-7zM4 16h7v4H4z',
+  calendar: 'M4 6h16v15H4zM4 10.500h16M8 3v5M16 3v5',
+  plus: 'M12 5v14M5 12h14',
+  chart: 'M5 20v-8M12 20V4M19 20v-11',
+  calc: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+  gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM10.300 3h3.400l.5 2.600 1.700 1 2.500-.9 1.700 3-2 1.700v2l2 1.700-1.700 3-2.500-.9-1.700 1-.5 2.600h-3.400l-.5-2.600-1.700-1-2.500.9-1.700-3 2-1.700v-2l-2-1.700 1.700-3 2.500.9 1.700-1z',
+  left: 'M14.500 5l-7 7 7 7', right: 'M9.500 5l7 7-7 7', x: 'M7 7l10 10M17 7L7 17',
+  star: 'M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.9z',
+};
+const CAT_ICONS = ['food', 'coffee', 'scooter', 'car', 'bag', 'shirt', 'house', 'receipt', 'phone', 'heart', 'book', 'game',
+  'gift', 'plane', 'paw', 'wallet', 'trophy', 'briefcase', 'trend', 'mail', 'dots'];
+function icon(name, size = 22) {
+  const d = ICONS[name] || ICONS.dots;
+  const paint = name === 'star' ? 'fill="currentColor"'
+    : `fill="none" stroke="currentColor" stroke-width="${name === 'dots' || name === 'paw' ? 2.4 : 1.8}" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" ${paint} aria-hidden="true"><path d="${d}"/></svg>`;
+}
+const badge = (c, size = 20) => `<span class="badge" style="color:${c.color};background:${c.color}22">${icon(c.icon, size)}</span>`;
+// ---------- shared pieces ----------
+const $ = (sel, root = document) => root.querySelector(sel);
+function actions(root, map) {
+  root.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (el && root.contains(el) && map[el.dataset.act]) map[el.dataset.act](el, e);
+  });
+}
+
+const sheets = [];
+function openSheet(html, { tall = false } = {}) {
+  const wrap = document.createElement('div');
+  wrap.className = 'sheet-wrap';
+  wrap.innerHTML = `<div class="backdrop"></div><div class="sheet${tall ? ' tall' : ''}" role="dialog" aria-modal="true" tabindex="-1">${html}</div>`;
+  $('.backdrop', wrap).addEventListener('click', () => closeSheet());
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  document.body.appendChild(wrap);
+  document.getElementById('toast').innerHTML = '';
+  document.documentElement.classList.add('sheet-open');
+  sheets.push(wrap);
+  wrap.offsetHeight; // commit the start position so the slide-in animates
+  wrap.classList.add('show');
+  const sheet = $('.sheet', wrap);
+  sheet.focus({ preventScroll: true });
+  return sheet;
+}
+function closeSheet(all = false) {
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  do {
+    const wrap = sheets.pop();
+    if (!wrap) break;
+    wrap.classList.remove('show');
+    wrap.style.pointerEvents = 'none';
+    setTimeout(() => wrap.remove(), 300);
+  } while (all);
+  if (!sheets.length) document.documentElement.classList.remove('sheet-open');
+}
+const sheetActions = (sheet, map) => actions(sheet, { close: () => closeSheet(), ...map });
+const sheetHead = (title, right = '<span></span>') =>
+  `<div class="sheet-head"><button type="button" data-act="close">Đóng</button><h3>${title}</h3>${right}</div>`;
+
+let toastTimer;
+function toast(msg, label, onAction) {
+  const box = document.getElementById('toast');
+  box.innerHTML = `<div class="toast-in"><span>${esc(msg)}</span>${label ? `<button type="button">${esc(label)}</button>` : ''}</div>`;
+  if (label) $('button', box).onclick = () => { box.innerHTML = ''; onAction(); };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { box.innerHTML = ''; }, label ? 6000 : 3200);
+}
+
+function confirmSheet({ title, text, ok, onOk }) {
+  const s = openSheet(`${sheetHead(esc(title))}<div class="sheet-body"><p>${esc(text)}</p></div>
+    <div class="sheet-foot"><button class="btn btn-primary btn-block" data-act="ok">${esc(ok)}</button></div>`);
+  sheetActions(s, { ok: () => { closeSheet(); onOk(); } });
+}
+
+const seg = (act, options, current) => `<div class="seg">${options.map(([v, label]) =>
+  `<button type="button" aria-pressed="${v === current}" class="${v === current ? 'on' : ''}" data-act="${act}" data-v="${v}">${label}</button>`).join('')}</div>`;
+const monthNav = (label, act) => `<div class="month-nav">
+  <button class="icon-btn" data-act="${act}" data-v="-1" aria-label="Trước">${icon('left', 18)}</button><strong>${label}</strong>
+  <button class="icon-btn" data-act="${act}" data-v="1" aria-label="Sau">${icon('right', 18)}</button></div>`;
+
+// ---------- amount display + calculator keypad ----------
+const KEYS = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '000', '0', '⌫', '+'];
+const keypadHTML = () => `<div class="keypad">${KEYS.map(k =>
+  `<button type="button" class="key${OPS.includes(k) ? ' op' : ''}" data-key="${k}" aria-label="${k === '⌫' ? 'Xóa số' : k}">${k}</button>`).join('')}</div>`;
+const amountHTML = () => '<div class="amount"><div class="amount-value" aria-live="polite"></div><div class="amount-sub"><span class="amount-expr"></span><span class="chips"></span></div></div>';
+function bindAmount(root, initial = '') {
+  let expr = String(initial || '');
+  const draw = () => {
+    $('.amount-expr', root).textContent = /[+−×÷]/.test(expr) ? prettyExpr(expr) : '';
+    $('.amount-value', root).textContent = money(evalExpr(expr));
+    const chips = /^[1-9]\d{0,2}$/.test(expr) ? [1e3, 1e4, 1e5].map(m => Number(expr) * m) : [];
+    $('.chips', root).innerHTML = chips.map(v => `<button type="button" class="chip" data-chip="${v}">${fmt(v)}</button>`).join('');
+  };
+  const press = k => { expr = pressKey(expr, k); draw(); };
+  root.addEventListener('click', e => {
+    const key = e.target.closest('[data-key]'), chip = e.target.closest('[data-chip]');
+    if (key) press(key.dataset.key);
+    if (chip) { expr = chip.dataset.chip; draw(); }
+  });
+  root.addEventListener('keydown', e => { // hardware keyboards
+    if (e.target.matches('input,textarea')) return;
+    const k = /^\d$/.test(e.key) ? e.key : { '+': '+', '-': '−', '*': '×', '/': '÷', Backspace: '⌫' }[e.key];
+    if (k) { e.preventDefault(); press(k); }
+  });
+  draw();
+  return { get value() { return evalExpr(expr); }, get expr() { return expr; } };
+}
+function numberSheet({ title, expr, onDone, removeLabel, onRemove }) {
+  const s = openSheet(`${sheetHead(esc(title))}<div class="sheet-body">${amountHTML()}${keypadHTML()}</div>
+    <div class="sheet-foot"><button class="btn btn-primary btn-block" data-act="done">Xong</button>
+    ${removeLabel ? `<button class="btn btn-danger btn-block" data-act="remove">${esc(removeLabel)}</button>` : ''}</div>`);
+  const amount = bindAmount(s, expr);
+  sheetActions(s, {
+    done: () => { closeSheet(); onDone(amount.value, amount.expr); },
+    remove: () => { closeSheet(); onRemove(); },
+  });
+}
+
+// ---------- list rows ----------
+function txRow(t) {
+  const c = catById(t.cat, t.type), inc = t.type === 'income';
+  return `<button class="row-btn" data-act="tx" data-id="${t.id}">${badge(c)}<span class="row-main">
+    <span class="row-title">${esc(t.note || c.name)}</span><span class="row-sub">${t.note ? esc(c.name) + ' · ' : ''}${t.time}</span></span>
+    <span class="row-amt ${inc ? 'inc' : 'exp'}">${inc ? '+' : '−'}${money(t.amount)}</span></button>`;
+}
+const REPEAT = { none: '', month: 'Hằng tháng', year: 'Hằng năm' };
+function eventRow(e, sub) {
+  const info = [sub, e.time, REPEAT[e.repeat], e.note].filter(Boolean).join(' · ');
+  return `<button class="row-btn" data-act="event" data-id="${e.id}"><span class="badge star-badge">${icon('star', 18)}</span>
+    <span class="row-main"><span class="row-title">${esc(e.title)}</span><span class="row-sub">${esc(info)}</span></span>
+    ${e.amount ? `<span class="row-amt muted">${money(e.amount)}</span>` : ''}</button>`;
+}
+// ---------- app view state ----------
+const ui = {
+  tab: 'home', month: today().slice(0, 7), day: today(), filter: 'all',
+  anaMode: 'month', anaType: 'expense', planMonth: addMonths(today().slice(0, 7), 1),
+};
+const viewActions = {};
+
+function limitInfo(spent, limit) {
+  if (spent > limit) return { cls: 'over', text: `Vượt ${money(spent - limit)}` };
+  if (spent === limit) return { cls: 'warn', text: 'Vừa đủ hạn mức' };
+  if (spent >= limit * 0.8) return { cls: 'warn', text: `Sắp hết, còn ${money(limit - spent)}` };
+  return { cls: '', text: `Còn ${money(limit - spent)}` };
+}
+const meter = (spent, limit) =>
+  `<div class="meter ${limitInfo(spent, limit).cls}"><span style="width:${Math.min(100, spent / limit * 100)}%"></span></div>`;
+const hasSample = () => state.tx.some(t => t.sample) || state.events.some(e => e.sample) || Object.values(state.plans).some(p => p.sample);
+
+function limitsCard(list, spent) {
+  const rows = Object.entries(state.limits.cats).map(([id, limit]) => {
+    const c = state.cats.find(x => x.id === id);
+    return c && { c, limit, used: total(list.filter(t => t.cat === id), 'expense') };
+  }).filter(Boolean).sort((a, b) => b.used / b.limit - a.used / a.limit);
+  if (!rows.length && !state.limits.total) return `<section class="card"><div class="section-head"><h2>Hạn mức chi</h2>
+    <button class="link-btn" data-act="limits">Đặt hạn mức</button></div>
+    <p class="muted small">Đặt mức chi mong muốn cho cả tháng hoặc từng mục, app sẽ báo khi sắp vượt.</p></section>`;
+  if (!rows.length) return '';
+  return `<section class="card"><div class="section-head"><h2>Hạn mức theo mục</h2><button class="link-btn" data-act="limits">Sửa</button></div>
+    ${rows.map(({ c, limit, used }) => { const st = limitInfo(used, limit); return `<div class="lim">${badge(c)}<div class="lim-main">
+      <div class="lim-top"><b>${esc(c.name)}</b><span class="num muted">${short(used)} / ${short(limit)}</span></div>
+      ${meter(used, limit)}<span class="status ${st.cls}">${st.text}</span></div></div>`; }).join('')}</section>`;
+}
+
+function upcomingCard() {
+  const items = upcoming(30);
+  if (!items.length) return '';
+  return `<section class="card"><div class="section-head"><h2>Sắp tới</h2><button class="link-btn" data-act="open-cal">Xem lịch</button></div>
+    ${items.map(({ e, date, in: n }) => eventRow(e, `${n === 0 ? 'Hôm nay' : n === 1 ? 'Ngày mai' : `Còn ${n} ngày`}, ${parseD(date).getDate()}/${parseD(date).getMonth() + 1}`)
+      .replace('data-act="event"', `data-act="event" data-day="${date}"`)).join('')}</section>`;
+}
+
+function txList(list, filter = 'all') {
+  const shown = list.filter(t => filter === 'all' || t.type === filter).sort(newestFirst);
+  const days = [...new Set(shown.map(t => t.date))];
+  return days.map(k => {
+    const items = shown.filter(t => t.date === k), net = total(items, 'income') - total(items, 'expense');
+    return `<div class="day-head"><span>${dayLabel(k)}</span><span class="num">${net > 0 ? '+' : ''}${money(net)}</span></div>${items.map(txRow).join('')}`;
+  }).join('');
+}
+
+function homeView() {
+  const list = txIn(ui.month), inc = total(list, 'income'), exp = total(list, 'expense'), left = inc - exp;
+  const cap = state.limits.total, real = state.tx.filter(t => !t.sample).length;
+  const stale = real >= 10 && Date.now() - state.meta.lastBackup > 30 * 864e5;
+  const rows = txList(list, ui.filter);
+  return `<header class="page-head"><h1 class="page-title">Sổ chi tiêu</h1>
+      <button class="icon-btn" data-act="settings" aria-label="Cài đặt">${icon('gear')}</button></header>
+    ${monthNav(monthLabel(ui.month), 'month')}
+    ${hasSample() ? '<div class="banner"><span>Đang hiển thị dữ liệu mẫu để bạn xem thử.</span><button data-act="clear-sample">Xóa mẫu</button></div>' : ''}
+    ${stale ? '<div class="banner"><span>Hơn 30 ngày chưa sao lưu dữ liệu.</span><button data-act="backup">Sao lưu</button></div>' : ''}
+    <section class="card"><div class="balance-label">Còn lại trong tháng</div>
+      <div class="balance-value ${left < 0 ? 'exp' : ''}">${money(left)}</div>
+      <div class="split"><div><span>Thu</span><b class="inc">${money(inc)}</b></div><div><span>Chi</span><b class="exp">${money(exp)}</b></div></div>
+      ${cap ? `<div class="total-lim"><div class="lim-top small"><span>Hạn mức chi tháng</span><span class="num muted">${short(exp)} / ${short(cap)}</span></div>
+        ${meter(exp, cap)}<span class="status ${limitInfo(exp, cap).cls}">${limitInfo(exp, cap).text}</span></div>` : ''}
+    </section>
+    ${limitsCard(list, exp)}
+    ${upcomingCard()}
+    <section class="card"><div class="section-head"><h2>Giao dịch</h2></div>
+      ${list.length ? seg('filter', [['all', 'Tất cả'], ['expense', 'Chi'], ['income', 'Thu']], ui.filter) + '<div style="height:12px"></div>' : ''}
+      ${rows || `<div class="empty"><span>${list.length ? 'Không có khoản nào thuộc loại này.' : 'Chưa có khoản nào trong tháng này.'}</span>
+        <button class="btn btn-primary" data-act="new-tx">Thêm khoản thu chi</button>
+        ${!state.tx.length && !state.events.length ? '<button class="link-btn" data-act="load-sample">Xem thử với dữ liệu mẫu</button>' : ''}</div>`}
+    </section>`;
+}
+
+const findTx = id => state.tx.find(t => t.id === id);
+Object.assign(viewActions, {
+  month: el => {
+    ui.month = addMonths(ui.month, Number(el.dataset.v));
+    ui.day = today().startsWith(ui.month) ? today() : ui.month + '-01';
+    render();
+  },
+  filter: el => { ui.filter = el.dataset.v; render(); },
+  settings: () => settingsSheet(),
+  limits: () => limitsSheet(),
+  backup: () => exportBackup(),
+  tx: el => txSheet(findTx(el.dataset.id)),
+  event: el => eventSheet(state.events.find(e => e.id === el.dataset.id), { date: el.dataset.day || ui.day }),
+  'new-tx': () => txSheet(null, ui.month === today().slice(0, 7) ? {} : { date: ui.month + '-01' }),
+  'open-cal': () => { ui.tab = 'cal'; ui.month = today().slice(0, 7); ui.day = today(); render(); scrollTo(0, 0); },
+  'load-sample': () => { loadSample(); save(); render(); },
+  'clear-sample': () => confirmSheet({
+    title: 'Xóa dữ liệu mẫu', text: 'Các khoản mẫu sẽ được xóa. Những gì bạn tự nhập vẫn được giữ.', ok: 'Xóa dữ liệu mẫu',
+    onOk: () => { removeSample(); save(); render(); },
+  }),
+});
+// ---------- calendar ----------
+function calendarView() {
+  const first = parseD(ui.month + '-01'), lead = (first.getDay() + 6) % 7; // weeks start on Monday
+  const cells = Math.ceil((lead + daysIn(ui.month)) / 7) * 7, sums = new Map();
+  for (const t of state.tx) {
+    const s = sums.get(t.date) || { income: 0, expense: 0 };
+    s[t.type] += t.amount;
+    sums.set(t.date, s);
+  }
+  let grid = '';
+  for (let i = 0; i < cells; i++) {
+    const k = addDays(ui.month + '-01', i - lead), s = sums.get(k), stars = eventsOn(k).length;
+    const cls = ['cell', k.startsWith(ui.month) ? '' : 'other', k === today() ? 'today' : '', k === ui.day ? 'sel' : ''].join(' ');
+    const label = `${parseD(k).getDate()} tháng ${parseD(k).getMonth() + 1}${s?.expense ? `, chi ${money(s.expense)}` : ''}${s?.income ? `, thu ${money(s.income)}` : ''}${stars ? ', có sự kiện' : ''}`;
+    grid += `<button class="${cls}" data-act="day" data-k="${k}" aria-label="${label}">
+      <span class="d">${parseD(k).getDate()}</span>${stars ? `<span class="star">${icon('star', 11)}</span>` : ''}
+      ${s?.expense ? `<span class="a exp">−${short(s.expense)}</span>` : ''}${s?.income ? `<span class="a inc">+${short(s.income)}</span>` : ''}</button>`;
+  }
+  const events = eventsOn(ui.day), list = state.tx.filter(t => t.date === ui.day).sort(newestFirst);
+  const inc = total(list, 'income'), exp = total(list, 'expense');
+  return `<header class="page-head"><h1 class="page-title">Lịch</h1><button class="link-btn" data-act="goto-today">Hôm nay</button></header>
+    ${monthNav(monthLabel(ui.month), 'month')}
+    <section class="card cal"><div class="cal-dow">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => `<span>${d}</span>`).join('')}</div>
+      <div class="cal-grid">${grid}</div></section>
+    <section class="card"><div class="section-head"><h2>${dayLabel(ui.day)}</h2>
+        <span class="num small">${exp ? `<span class="exp">−${short(exp)}</span>` : ''} ${inc ? `<span class="inc">+${short(inc)}</span>` : ''}</span></div>
+      ${events.map(e => eventRow(e)).join('')}${list.map(txRow).join('')}
+      ${!events.length && !list.length ? '<p class="muted small">Ngày này chưa có khoản thu chi hay sự kiện.</p>' : ''}
+      <div class="split" style="margin-top:12px"><button class="btn" data-act="add-tx">${icon('plus', 18)} Thu chi</button>
+        <button class="btn" data-act="add-event"><span style="color:var(--star)">${icon('star', 18)}</span> Ghi chú</button></div>
+    </section>`;
+}
+
+Object.assign(viewActions, {
+  day: el => { ui.day = el.dataset.k; ui.month = ui.day.slice(0, 7); render(); },
+  'goto-today': () => { ui.day = today(); ui.month = ui.day.slice(0, 7); render(); },
+  'add-tx': () => txSheet(null, { date: ui.day }),
+  'add-event': () => eventSheet(null, { date: ui.day }),
+});
+
+// swipe left/right on the month grid
+let swipe = null;
+function bindSwipe(root) {
+  root.addEventListener('touchstart', e => {
+    swipe = e.target.closest('.cal') ? [e.touches[0].clientX, e.touches[0].clientY] : null;
+  }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (!swipe) return;
+    const dx = e.changedTouches[0].clientX - swipe[0], dy = e.changedTouches[0].clientY - swipe[1];
+    swipe = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) viewActions.month({ dataset: { v: dx < 0 ? 1 : -1 } });
+  }, { passive: true });
+}
+// ---------- analysis ----------
+const periodPrefix = () => ui.anaMode === 'month' ? ui.month : ui.month.slice(0, 4);
+const periodLabel = () => ui.anaMode === 'month' ? monthLabel(ui.month) : `Năm ${ui.month.slice(0, 4)}`;
+function niceMax(v) {
+  if (v <= 0) return 1e6;
+  const p = 10 ** Math.floor(Math.log10(v));
+  return [1, 2, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v);
+}
+function barPath(x, y, w, h, color) {
+  if (h <= 0) return '';
+  const r = Math.min(3, h, w / 2);
+  return `<path style="fill:${color}" d="M${x},${y + h}v${r - h}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}v${h - r}z"/>`;
+}
+const monthSums = mk => { const l = txIn(mk); return { mk, inc: total(l, 'income'), exp: total(l, 'expense') }; };
+const tipHTML = d => `<b>${monthLabel(d.mk)}</b><span class="inc">Thu ${money(d.inc)}</span><span class="exp">Chi ${money(d.exp)}</span>`;
+
+function trendCard() {
+  const year = ui.anaMode === 'year';
+  const data = Array.from({ length: year ? 12 : 6 }, (_, i) =>
+    monthSums(year ? `${ui.month.slice(0, 4)}-${pad(i + 1)}` : addMonths(ui.month, i - 5)));
+  const max = niceMax(Math.max(...data.map(d => Math.max(d.inc, d.exp))));
+  const W = 340, H = 168, L = 36, T = 8, plot = 140, gw = (W - L) / data.length, bw = Math.min(16, gw * .34);
+  const y = v => T + plot - v / max * plot;
+  const sel = year ? (data.find(d => d.mk === ui.month) || data[0]).mk : ui.month;
+  let marks = '', hits = '';
+  for (const v of [0, max / 2, max]) marks += `<line class="grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 5}" y="${y(v) + 3.5}" text-anchor="end">${v ? short(v) : 0}</text>`;
+  data.forEach((d, i) => {
+    const cx = L + gw * i + gw / 2;
+    marks += barPath(cx - bw - 1, y(d.inc), bw, T + plot - y(d.inc), 'var(--income)')
+      + barPath(cx + 1, y(d.exp), bw, T + plot - y(d.exp), 'var(--expense)')
+      + `<text x="${cx}" y="${H - 6}" text-anchor="middle">T${Number(d.mk.slice(5))}</text>`;
+    hits += `<rect class="hit${d.mk === sel ? ' on' : ''}" data-act="tip" data-mk="${d.mk}" x="${L + gw * i}" y="0" width="${gw}" height="${H}" rx="6"><title>${monthLabel(d.mk)}: thu ${money(d.inc)}, chi ${money(d.exp)}</title></rect>`;
+  });
+  return `<section class="card"><div class="section-head"><h2>Thu và chi theo tháng</h2></div>
+    <div class="legend"><span><i style="background:var(--income)"></i>Thu</span><span><i style="background:var(--expense)"></i>Chi</span></div>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ cột thu và chi theo tháng">${marks}${hits}</svg>
+    <div class="tip num" id="tip">${tipHTML(data.find(d => d.mk === sel))}</div>
+    <details><summary>Xem bảng số</summary><table class="data"><tr><th>Tháng</th><th>Thu</th><th>Chi</th></tr>
+      ${data.map(d => `<tr><td>${Number(d.mk.slice(5))}/${d.mk.slice(0, 4)}</td><td>${fmt(d.inc)}</td><td>${fmt(d.exp)}</td></tr>`).join('')}</table></details></section>`;
+}
+
+function factsCard(list, inc, exp) {
+  if (!list.length) return '';
+  const year = ui.anaMode === 'year', now = today();
+  const current = now.startsWith(periodPrefix());
+  const prev = year ? String(Number(ui.month.slice(0, 4)) - 1) : addMonths(ui.month, -1);
+  // while the period is still running, compare with the same stretch of the previous one
+  const prevList = txIn(prev).filter(t => !current || (year ? t.date.slice(5) <= now.slice(5) : t.date.slice(8) <= now.slice(8)));
+  const before = total(prevList, 'expense');
+  const span = year ? (current ? Number(now.slice(5, 7)) : 12) : (current ? Number(now.slice(8)) : daysIn(ui.month));
+  const facts = [[year ? 'Chi trung bình mỗi tháng' : 'Chi trung bình mỗi ngày', money(exp / span)]];
+  if (before) {
+    const diff = exp - before;
+    facts.push([`So với ${current ? 'cùng kỳ ' : ''}${year ? 'năm' : 'tháng'} trước`,
+      diff === 0 ? 'Bằng nhau' : `${diff > 0 ? 'Chi nhiều hơn' : 'Chi ít hơn'} ${short(Math.abs(diff))} (${Math.round(Math.abs(diff) / before * 100)}%)`]);
+  }
+  const top = byCat(list, 'expense')[0];
+  if (top) facts.push(['Mục tốn nhất', `${esc(top.cat.name)} · ${Math.round(top.amount / exp * 100)}%`]);
+  const big = list.filter(t => t.type === 'expense').sort((a, b) => b.amount - a.amount)[0];
+  if (big) facts.push(['Khoản chi lớn nhất', `${esc(big.note || catById(big.cat).name)} · ${short(big.amount)}`]);
+  if (inc) facts.push(['Tỷ lệ để dành', inc >= exp ? `${Math.round((inc - exp) / inc * 100)}% thu nhập` : `Âm ${short(exp - inc)}`]);
+  return `<section class="card"><div class="section-head"><h2>Nhận xét</h2></div>
+    <ul class="facts">${facts.map(([a, b]) => `<li><span>${a}</span><b class="num">${b}</b></li>`).join('')}</ul></section>`;
+}
+
+function analysisView() {
+  const list = txIn(periodPrefix()), inc = total(list, 'income'), exp = total(list, 'expense');
+  const rows = byCat(list, ui.anaType), sum = ui.anaType === 'income' ? inc : exp;
+  return `<header class="page-head"><h1 class="page-title">Phân tích</h1></header>
+    ${seg('ana-mode', [['month', 'Theo tháng'], ['year', 'Theo năm']], ui.anaMode)}
+    ${monthNav(periodLabel(), 'period')}
+    <div class="tiles"><div class="tile"><span>Thu</span><b class="inc">${short(inc)}</b></div>
+      <div class="tile"><span>Chi</span><b class="exp">${short(exp)}</b></div>
+      <div class="tile"><span>Chênh lệch</span><b class="${inc < exp ? 'exp' : ''}">${inc > exp ? '+' : ''}${short(inc - exp)}</b></div></div>
+    <section class="card">${seg('ana-type', [['expense', 'Chi tiêu'], ['income', 'Thu nhập']], ui.anaType)}
+      <div style="height:8px"></div>
+      ${rows.map(({ cat, amount }) => `<button class="bar-row" data-act="cat-detail" data-id="${cat.id}">${badge(cat)}<span class="bar-main">
+        <span class="bar-top"><b>${esc(cat.name)}</b><span class="num">${money(amount)} <span class="muted">${Math.round(amount / sum * 100)}%</span></span></span>
+        <span class="bar-track" style="display:block"><span class="bar-fill" style="display:block;width:${amount / rows[0].amount * 100}%;background:var(--${ui.anaType})"></span></span></span></button>`).join('')
+        || `<div class="empty">Chưa có khoản ${ui.anaType === 'income' ? 'thu' : 'chi'} nào trong kỳ này.</div>`}
+    </section>
+    ${trendCard()}
+    ${factsCard(list, inc, exp)}`;
+}
+
+function categorySheet(id) {
+  const type = ui.anaType, c = catById(id, type);
+  const list = txIn(periodPrefix()).filter(t => t.type === type && catById(t.cat, type).id === id);
+  const s = openSheet(`${sheetHead(esc(c.name))}<div class="sheet-body"><p class="muted small">${periodLabel()} · ${list.length} khoản · ${money(total(list, type))}</p>
+    <div>${txList(list)}</div></div>`, { tall: true });
+  sheetActions(s, { tx: el => { closeSheet(); txSheet(findTx(el.dataset.id)); } });
+}
+
+Object.assign(viewActions, {
+  'ana-mode': el => { ui.anaMode = el.dataset.v; render(); },
+  'ana-type': el => { ui.anaType = el.dataset.v; render(); },
+  period: el => viewActions.month({ dataset: { v: Number(el.dataset.v) * (ui.anaMode === 'year' ? 12 : 1) } }),
+  'cat-detail': el => categorySheet(el.dataset.id),
+  tip: el => {
+    $('#tip').innerHTML = tipHTML(monthSums(el.dataset.mk));
+    el.parentNode.querySelectorAll('.hit').forEach(r => r.classList.toggle('on', r === el));
+  },
+});
+// ---------- trial budget (never counted as real money) ----------
+const SCENARIOS = [['low', 'Tiết kiệm'], ['mid', 'Vừa phải'], ['high', 'Thoải mái']];
+const scenarioName = id => SCENARIOS.find(s => s[0] === id)[1];
+const emptyPlan = () => ({ pick: 'mid', s: { low: { inc: [], exp: [] }, mid: { inc: [], exp: [] }, high: { inc: [], exp: [] } } });
+const peekPlan = () => state.plans[ui.planMonth] || emptyPlan();
+function editPlan() { const p = state.plans[ui.planMonth] ||= emptyPlan(); delete p.sample; return p; }
+const planRows = kind => { const p = state.plans[ui.planMonth] ||= emptyPlan(); return p.s[p.pick][kind]; };
+const findRow = el => { const { kind, id } = el.closest('.plan-row').dataset; return { kind, row: planRows(kind).find(r => r.id === id) }; };
+const sumRows = rows => rows.reduce((s, r) => s + r.amount, 0);
+const rowType = kind => kind === 'inc' ? 'income' : 'expense';
+const copyRows = rows => rows.map(r => ({ id: uid(), name: r.name, cat: r.cat, amount: r.amount, expr: r.expr }));
+const commit = () => { save(); render(); };
+
+function planRow(r, kind) {
+  const c = catById(r.cat, rowType(kind));
+  return `<div class="plan-row" data-kind="${kind}" data-id="${r.id}">
+    <button class="badge" style="color:${c.color};background:${c.color}22" data-act="row-cat" aria-label="Danh mục: ${esc(c.name)}">${icon(c.icon, 18)}</button>
+    <input value="${esc(r.name)}" placeholder="${esc(c.name)}" maxlength="60" aria-label="Tên khoản" enterkeyhint="done">
+    <button class="cell-btn" data-act="row-amount">${money(r.amount)}</button>
+    <button class="del" data-act="row-del" aria-label="Xóa dòng">${icon('x', 16)}</button></div>
+    ${/[+−×÷]/.test(r.expr) ? `<div class="plan-expr num">${prettyExpr(r.expr)}</div>` : ''}`;
+}
+function planSection(title, kind, rows) {
+  return `<section class="card"><div class="section-head"><h2>${title}</h2><b class="num ${kind === 'inc' ? 'inc' : 'exp'}">${money(sumRows(rows))}</b></div>
+    ${rows.map(r => planRow(r, kind)).join('')}
+    <button class="add-row" data-act="row-add" data-v="${kind}">+ Thêm khoản ${kind === 'inc' ? 'thu' : 'chi'}</button></section>`;
+}
+
+function planView() {
+  const p = peekPlan(), { inc, exp } = p.s[p.pick], totalIn = sumRows(inc), totalOut = sumRows(exp), left = totalIn - totalOut;
+  const note = !inc.length && !exp.length ? 'Thêm từng khoản, hoặc lấy số thực tế của tháng này rồi sửa lại.'
+    : left < 0 ? `Phần chi đang vượt thu ${money(-left)}.`
+    : totalIn ? `Để dành được ${Math.round(left / totalIn * 100)}% thu nhập.` : '';
+  return `<header class="page-head"><h1 class="page-title">Dự trù</h1></header>
+    <p class="plan-note">Bảng tính thử, không ghi vào chi tiêu thật.</p>
+    ${monthNav(monthLabel(ui.planMonth), 'plan-month')}
+    ${seg('scenario', SCENARIOS, p.pick)}
+    <section class="card"><div class="balance-label">Còn lại dự kiến</div>
+      <div class="balance-value ${left < 0 ? 'exp' : ''}">${money(left)}</div>
+      <div class="split"><div><span>Thu dự kiến</span><b class="inc">${money(totalIn)}</b></div><div><span>Chi dự kiến</span><b class="exp">${money(totalOut)}</b></div></div>
+      ${note ? `<p class="small ${left < 0 ? 'exp' : 'muted'}" style="margin-top:10px">${note}</p>` : ''}</section>
+    ${planSection('Thu dự kiến', 'inc', inc)}
+    ${planSection('Chi dự kiến', 'exp', exp)}
+    <section class="card stack"><button class="btn" data-act="plan-fill">Lấy số thực tế tháng ${Number(today().slice(5, 7))}</button>
+      <button class="btn" data-act="plan-copy">Chép từ phương án khác</button>
+      <button class="btn" data-act="plan-limits">Dùng phần chi làm hạn mức</button></section>
+    <section class="card"><div class="section-head"><h2>So sánh phần còn lại</h2></div><div class="compare">
+      ${SCENARIOS.map(([id, name]) => { const d = sumRows(p.s[id].inc) - sumRows(p.s[id].exp); return `<button class="${id === p.pick ? 'on' : ''}" data-act="scenario" data-v="${id}"><span>${name}</span><b class="${d < 0 ? 'exp' : ''}">${short(d)}</b></button>`; }).join('')}
+    </div></section>`;
+}
+
+const pickButton = (c, on) => `<button type="button" class="pick${on ? ' on' : ''}" data-act="pick" data-id="${c.id}">${badge(c)}<span>${esc(c.name)}</span></button>`;
+function pickCategory(type, current, onPick) {
+  const s = openSheet(`${sheetHead('Chọn danh mục')}<div class="sheet-body"><div class="pick-grid">${catsOf(type).map(c => pickButton(c, c.id === current)).join('')}</div></div>`);
+  sheetActions(s, { pick: el => { closeSheet(); onPick(el.dataset.id); } });
+}
+function removeRow(kind, id) {
+  const rows = planRows(kind), i = rows.findIndex(r => r.id === id);
+  if (i < 0) return;
+  editPlan();
+  const [row] = rows.splice(i, 1);
+  commit();
+  toast('Đã xóa dòng.', 'Hoàn tác', () => { rows.splice(i, 0, row); commit(); });
+}
+function editRowAmount(kind, row) {
+  numberSheet({
+    title: row.name || catById(row.cat, rowType(kind)).name,
+    expr: row.expr || (row.amount ? String(row.amount) : ''),
+    onDone: (value, expr) => { editPlan(); row.amount = value; row.expr = expr; commit(); },
+    removeLabel: 'Xóa dòng này', onRemove: () => removeRow(kind, row.id),
+  });
+}
+function replaceScenario(rows) {
+  const p = editPlan(), pick = p.pick, old = p.s[pick], had = old.inc.length + old.exp.length;
+  p.s[pick] = rows;
+  commit();
+  toast(`Đã điền phương án ${scenarioName(pick)}.`, had ? 'Hoàn tác' : '', () => { p.s[pick] = old; commit(); });
+}
+
+Object.assign(viewActions, {
+  'plan-month': el => { ui.planMonth = addMonths(ui.planMonth, Number(el.dataset.v)); render(); },
+  scenario: el => { (state.plans[ui.planMonth] ||= emptyPlan()).pick = el.dataset.v; commit(); },
+  'row-add': el => {
+    const kind = el.dataset.v;
+    pickCategory(rowType(kind), '', cat => {
+      const row = { id: uid(), name: '', cat, amount: 0, expr: '' };
+      editPlan();
+      planRows(kind).push(row);
+      commit();
+      editRowAmount(kind, row);
+    });
+  },
+  'row-cat': el => { const { kind, row } = findRow(el); pickCategory(rowType(kind), row.cat, cat => { editPlan(); row.cat = cat; commit(); }); },
+  'row-amount': el => { const { kind, row } = findRow(el); editRowAmount(kind, row); },
+  'row-del': el => { const { kind, row } = findRow(el); removeRow(kind, row.id); },
+  'plan-fill': () => {
+    const list = txIn(today().slice(0, 7));
+    if (!list.length) return toast('Tháng này chưa có khoản nào để lấy.');
+    const make = type => byCat(list, type).map(({ cat, amount }) => ({ id: uid(), name: '', cat: cat.id, amount, expr: '' }));
+    replaceScenario({ inc: make('income'), exp: make('expense') });
+  },
+  'plan-copy': () => {
+    const p = peekPlan(), sources = SCENARIOS.filter(([id]) => id !== p.pick).map(([id, name]) => ({ name, rows: p.s[id] }));
+    const prev = Object.keys(state.plans).filter(k => k < ui.planMonth).sort().pop();
+    if (prev) sources.push(...SCENARIOS.map(([id, name]) => ({ name: `${name} · ${monthLabel(prev)}`, rows: state.plans[prev].s[id] })));
+    const usable = sources.filter(x => x.rows.inc.length + x.rows.exp.length);
+    if (!usable.length) return toast('Chưa có phương án nào khác để chép.');
+    const s = openSheet(`${sheetHead('Chép từ')}<div class="sheet-body"><div>${usable.map((x, i) => `<button class="list-btn" data-act="from" data-i="${i}">
+      <span class="row-main"><span class="row-title">${x.name}</span><span class="row-sub">Thu ${short(sumRows(x.rows.inc))} · Chi ${short(sumRows(x.rows.exp))}</span></span></button>`).join('')}</div></div>`);
+    sheetActions(s, { from: el => { const { rows } = usable[el.dataset.i]; closeSheet(); replaceScenario({ inc: copyRows(rows.inc), exp: copyRows(rows.exp) }); } });
+  },
+  'plan-limits': () => {
+    const p = peekPlan(), rows = p.s[p.pick].exp.filter(r => r.amount);
+    if (!rows.length) return toast('Phần chi dự kiến đang trống.');
+    const cats = {};
+    for (const r of rows) { const id = catById(r.cat).id; if (id) cats[id] = (cats[id] || 0) + r.amount; }
+    const sum = sumRows(rows);
+    confirmSheet({
+      title: 'Đặt hạn mức', ok: 'Đặt làm hạn mức hằng tháng',
+      text: `Hạn mức chi tháng sẽ là ${money(sum)}, chia cho ${Object.keys(cats).length} mục theo phương án ${scenarioName(p.pick)}. Hạn mức đang có sẽ được thay.`,
+      onOk: () => { state.limits = { total: sum, cats }; state.meta.sampleLimits = false; save(); toast('Đã đặt hạn mức. Xem ở Tổng quan.'); },
+    });
+  },
+});
+
+function bindPlanInputs(root) {
+  root.addEventListener('input', e => {
+    if (!e.target.closest('.plan-row')) return;
+    editPlan();
+    findRow(e.target).row.name = e.target.value;
+    save();
+  });
+  root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+}
+// ---------- add / edit money entry ----------
+function txSheet(existing, preset = {}) {
+  const draft = existing ? { ...existing }
+    : { type: 'expense', cat: '', date: today(), time: nowTime(), note: '', amount: 0, ...preset };
+  let type = draft.type, cat = draft.cat;
+  const s = openSheet(`<div class="sheet-head"><button type="button" data-act="close">Đóng</button>
+      ${seg('type', [['expense', 'Chi tiêu'], ['income', 'Thu nhập']], type)}<button type="button" class="strong" data-act="save">Lưu</button></div>
+    <div class="sheet-body compact">${amountHTML()}<div class="pick-grid"></div>
+      <div class="two"><input class="input" type="date" id="f-date" aria-label="Ngày" value="${draft.date}"><input class="input" type="time" id="f-time" aria-label="Giờ" value="${draft.time}"></div>
+      <input class="input" id="f-note" maxlength="120" aria-label="Ghi chú" placeholder="Ghi chú (VD: Cơm trưa)" value="${esc(draft.note)}" enterkeyhint="done">
+      ${existing ? '<button type="button" class="btn btn-danger" data-act="delete">Xóa khoản này</button>' : ''}</div>
+    <div class="sheet-foot">${keypadHTML()}<button type="button" class="btn btn-primary btn-block" data-act="save">Lưu</button></div>`, { tall: true });
+  const amount = bindAmount(s, draft.amount ? String(draft.amount) : '');
+
+  const drawCats = () => {
+    const cats = catsOf(type);
+    if (!cats.some(c => c.id === cat)) cat = cats.some(c => c.id === state.meta.lastCat[type]) ? state.meta.lastCat[type] : cats[0]?.id || '';
+    $('.pick-grid', s).innerHTML = cats.map(c => pickButton(c, c.id === cat)).join('');
+  };
+  drawCats();
+  bindTyping(s);
+
+  sheetActions(s, {
+    type: el => {
+      type = el.dataset.v;
+      el.parentNode.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); });
+      drawCats();
+    },
+    pick: el => { cat = el.dataset.id; drawCats(); },
+    save: () => {
+      if (!amount.value) return toast('Nhập số tiền trước đã.');
+      const item = { id: existing?.id || uid(), type, cat, amount: amount.value, note: $('#f-note', s).value.trim(),
+        date: $('#f-date', s).value || draft.date, time: $('#f-time', s).value || draft.time };
+      const i = state.tx.findIndex(t => t.id === item.id);
+      if (i >= 0) state.tx[i] = item; else state.tx.push(item);
+      state.meta.lastCat[type] = cat;
+      save();
+      if (!existing && (ui.tab === 'home' || ui.tab === 'cal')) { ui.month = item.date.slice(0, 7); ui.day = item.date; }
+      closeSheet();
+      render();
+      const moved = existing && existing.date.slice(0, 7) !== item.date.slice(0, 7);
+      toast(limitWarning(item) || (!existing ? 'Đã thêm.' : moved ? `Đã chuyển sang ${monthLabel(item.date.slice(0, 7))}.` : 'Đã lưu thay đổi.'));
+    },
+    delete: () => {
+      const i = state.tx.findIndex(t => t.id === existing.id);
+      const [gone] = state.tx.splice(i, 1);
+      commit();
+      closeSheet();
+      toast('Đã xóa khoản này.', 'Hoàn tác', () => { state.tx.push(gone); commit(); });
+    },
+  });
+}
+
+function limitWarning(item) {
+  if (item.type !== 'expense') return '';
+  const list = txIn(item.date.slice(0, 7)), c = catById(item.cat);
+  const checks = [[c.name, total(list.filter(t => t.cat === item.cat), 'expense'), state.limits.cats[item.cat]],
+    ['Tổng chi tháng', total(list, 'expense'), state.limits.total]].filter(x => x[2]);
+  const over = checks.find(([, used, limit]) => used > limit);
+  if (over) return `${over[0]} đã vượt hạn mức ${money(over[1] - over[2])}.`;
+  const near = checks.find(([, used, limit]) => used >= limit * .8);
+  return near ? `${near[0]} đã dùng ${Math.round(near[1] / near[2] * 100)}% hạn mức.` : '';
+}
+
+// hide the keypad while the phone keyboard is in use
+function bindTyping(sheet) {
+  const isText = el => el.matches('input:not([type=date]):not([type=time]), textarea');
+  sheet.addEventListener('focusin', e => { if (isText(e.target)) sheet.classList.add('typing'); });
+  sheet.addEventListener('focusout', e => { if (isText(e.target)) sheet.classList.remove('typing'); });
+  sheet.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+}
+
+// ---------- event note ----------
+function eventSheet(existing, preset = {}) {
+  const draft = existing ? { ...existing } : { title: '', note: '', time: '', amount: 0, repeat: 'none', date: today(), ...preset };
+  let repeat = draft.repeat, amount = draft.amount;
+  const s = openSheet(`${sheetHead(existing ? 'Sửa sự kiện' : 'Sự kiện mới', '<button type="button" class="strong" data-act="save">Lưu</button>')}
+    <div class="sheet-body">
+      <label class="field"><span>Tên sự kiện</span><input class="input" id="f-title" maxlength="80" placeholder="VD: Sinh nhật mẹ" value="${esc(draft.title)}" enterkeyhint="done"></label>
+      <div class="two"><label class="field"><span>Ngày</span><input class="input" type="date" id="f-date" value="${draft.date}"></label>
+        <label class="field"><span>Giờ (nếu có)</span><input class="input" type="time" id="f-time" value="${draft.time}"></label></div>
+      <div class="field"><span>Lặp lại</span>${seg('repeat', [['none', 'Không'], ['month', 'Hằng tháng'], ['year', 'Hằng năm']], repeat)}</div>
+      <div class="field"><span>Dự trù chi (chưa tính vào chi tiêu)</span><button type="button" class="input num" data-act="amount" id="f-amount">${money(amount)}</button></div>
+      <label class="field"><span>Ghi chú</span><textarea class="input" id="f-note" maxlength="500" placeholder="Nội dung cần nhớ">${esc(draft.note)}</textarea></label>
+      ${existing ? `${amount ? '<button type="button" class="btn" data-act="spend">Ghi thành khoản chi</button>' : ''}
+        <button type="button" class="btn btn-danger" data-act="delete">Xóa sự kiện${existing.repeat !== 'none' ? ' (mọi lần lặp)' : ''}</button>` : ''}
+    </div>`, { tall: true });
+  bindTyping(s);
+  sheetActions(s, {
+    repeat: el => { repeat = el.dataset.v; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); },
+    amount: () => numberSheet({ title: 'Dự trù chi', expr: amount ? String(amount) : '', onDone: v => { amount = v; $('#f-amount', s).textContent = money(v); } }),
+    save: () => {
+      const title = $('#f-title', s).value.trim();
+      if (!title) return toast('Nhập tên sự kiện trước đã.');
+      const item = { id: existing?.id || uid(), title, repeat, amount, note: $('#f-note', s).value.trim(),
+        date: $('#f-date', s).value || draft.date, time: $('#f-time', s).value };
+      const i = state.events.findIndex(e => e.id === item.id);
+      if (i >= 0) state.events[i] = item; else state.events.push(item);
+      if (ui.tab === 'cal') { ui.day = item.date; ui.month = item.date.slice(0, 7); }
+      closeSheet();
+      commit();
+      toast('Đã lưu sự kiện.');
+    },
+    spend: () => { closeSheet(); txSheet(null, { amount, note: existing.title, date: preset.date || existing.date }); },
+    delete: () => {
+      const i = state.events.findIndex(e => e.id === existing.id);
+      const [gone] = state.events.splice(i, 1);
+      closeSheet();
+      commit();
+      toast('Đã xóa sự kiện.', 'Hoàn tác', () => { state.events.push(gone); commit(); });
+    },
+  });
+}
+// ---------- settings ----------
+const listRow = (act, title, sub = '') => `<button class="list-btn" data-act="${act}"><span class="row-main"><span class="row-title">${title}</span>${sub ? `<span class="row-sub">${sub}</span>` : ''}</span>${icon('right', 16)}</button>`;
+
+function settingsSheet() {
+  const s = openSheet(`${sheetHead('Cài đặt')}<div class="sheet-body"></div>`, { tall: true });
+  const draw = () => {
+    const last = state.meta.lastBackup;
+    const offline = window.APP_PREVIEW ? 'Đây là bản xem thử. Chế độ offline có ở bản cài lên iPhone.'
+      : navigator.serviceWorker?.controller ? '✓ Đã sẵn sàng dùng khi không có mạng.' : 'Mở app một lần khi có mạng để dùng được offline.';
+    $('.sheet-body', s).innerHTML = `<span class="group-title">Chi tiêu</span>
+      <div class="group">${listRow('limits', 'Hạn mức chi tháng')}${listRow('cats', 'Danh mục thu chi')}</div>
+      <span class="group-title">Dữ liệu (chỉ lưu trên máy này)</span>
+      <div class="group">${listRow('backup', 'Xuất file sao lưu', last ? `Lần gần nhất: ${dayLabel(dkey(new Date(last)))}` : 'Chưa sao lưu lần nào')}
+        ${listRow('restore', 'Khôi phục từ file sao lưu')}${listRow('csv', 'Xuất bảng cho Excel (CSV)')}
+        ${hasSample() ? listRow('unsample', 'Xóa dữ liệu mẫu') : listRow('sample', 'Thêm dữ liệu mẫu để xem thử')}
+        ${listRow('wipe', '<span class="exp">Xóa toàn bộ dữ liệu</span>')}</div>
+      <p class="small muted">${offline}</p>`;
+  };
+  draw();
+  sheetActions(s, {
+    limits: () => limitsSheet(),
+    cats: () => catsSheet(),
+    backup: async () => { await exportBackup(); draw(); },
+    restore: () => document.getElementById('importFile').click(),
+    csv: () => exportCSV(),
+    sample: () => { loadSample(); commit(); draw(); toast('Đã thêm dữ liệu mẫu.'); },
+    unsample: () => { removeSample(); commit(); draw(); toast('Đã xóa dữ liệu mẫu.'); },
+    wipe: () => confirmSheet({
+      title: 'Xóa toàn bộ dữ liệu', ok: 'Xóa hết',
+      text: 'Mọi khoản thu chi, sự kiện, dự trù và hạn mức sẽ bị xóa và không lấy lại được. Hãy xuất file sao lưu trước nếu còn cần.',
+      onOk: () => { state = emptyState(); save(); closeSheet(true); render(); toast('Đã xóa toàn bộ dữ liệu.'); },
+    }),
+  });
+}
+
+function limitsSheet() {
+  const s = openSheet(`${sheetHead('Hạn mức chi tháng')}<div class="sheet-body"></div>`, { tall: true });
+  const shown = v => v ? money(v) : 'Không đặt';
+  const draw = () => {
+    $('.sheet-body', s).innerHTML = `<p class="muted small">Mức bạn muốn chi tối đa mỗi tháng. Chạm vào từng dòng để đặt.</p>
+      <div class="group"><button class="list-btn" data-act="total"><span class="row-main"><b>Tổng chi cả tháng</b></span><span class="num">${shown(state.limits.total)}</span></button></div>
+      <div class="group">${catsOf('expense').map(c => `<button class="list-btn" data-act="cat" data-id="${c.id}">${badge(c)}<span class="row-main"><span class="row-title">${esc(c.name)}</span></span><span class="num ${state.limits.cats[c.id] ? '' : 'muted'}">${shown(state.limits.cats[c.id])}</span></button>`).join('')}</div>`;
+  };
+  const edit = (title, value, set) => {
+    const apply = v => { set(v); state.meta.sampleLimits = false; commit(); draw(); };
+    numberSheet({ title, expr: value ? String(value) : '', onDone: apply, removeLabel: value ? 'Bỏ hạn mức' : '', onRemove: () => apply(0) });
+  };
+  draw();
+  sheetActions(s, {
+    total: () => edit('Tổng chi cả tháng', state.limits.total, v => { state.limits.total = v; }),
+    cat: el => {
+      const c = catById(el.dataset.id);
+      edit(c.name, state.limits.cats[c.id], v => { if (v) state.limits.cats[c.id] = v; else delete state.limits.cats[c.id]; });
+    },
+  });
+}
+
+function catsSheet() {
+  let type = 'expense';
+  const s = openSheet(`${sheetHead('Danh mục')}<div class="sheet-body"></div>`, { tall: true });
+  const draw = () => {
+    $('.sheet-body', s).innerHTML = `${seg('type', [['expense', 'Chi tiêu'], ['income', 'Thu nhập']], type)}
+      <div class="group">${catsOf(type).map(c => `<button class="list-btn" data-act="edit" data-id="${c.id}">${badge(c)}<span class="row-main"><span class="row-title">${esc(c.name)}</span></span>${icon('right', 16)}</button>`).join('')}</div>
+      <button class="add-row" data-act="add">+ Thêm danh mục</button>`;
+  };
+  draw();
+  sheetActions(s, {
+    type: el => { type = el.dataset.v; draw(); },
+    edit: el => catEditSheet(state.cats.find(c => c.id === el.dataset.id), type, draw),
+    add: () => catEditSheet(null, type, draw),
+  });
+}
+
+const SWATCHES = ['#E8833A', '#E5484D', '#D9468C', '#9B59B6', '#8B6FE8', '#4F6BD8', '#3B82F6', '#0E9AAE', '#0F8A6D', '#17A05D', '#C99200', '#C2703D', '#7A8294'];
+function catEditSheet(cat, type, done) {
+  let color = cat?.color || SWATCHES[0], pic = cat?.icon || 'dots';
+  const s = openSheet(`${sheetHead(cat ? 'Sửa danh mục' : 'Danh mục mới', '<button type="button" class="strong" data-act="save">Lưu</button>')}
+    <div class="sheet-body"><label class="field"><span>Tên</span><input class="input" id="f-name" maxlength="24" value="${esc(cat?.name || '')}" placeholder="VD: Cà phê" enterkeyhint="done"></label>
+      <div class="field"><span>Màu</span><div class="swatches"></div></div><div class="field"><span>Biểu tượng</span><div class="icon-pick"></div></div>
+      ${cat && catsOf(type).length > 1 ? '<button type="button" class="btn btn-danger" data-act="delete">Xóa danh mục</button>' : ''}</div>`, { tall: true });
+  const draw = () => {
+    $('.swatches', s).innerHTML = SWATCHES.map((c, i) => `<button type="button" class="sw${c === color ? ' on' : ''}" style="background:${c}" data-act="color" data-v="${c}" aria-label="Màu ${i + 1}" aria-pressed="${c === color}"></button>`).join('');
+    $('.icon-pick', s).innerHTML = CAT_ICONS.map(n => `<button type="button" class="${n === pic ? 'on' : ''}" data-act="pic" data-v="${n}" aria-label="Biểu tượng ${n}" aria-pressed="${n === pic}">${icon(n)}</button>`).join('');
+  };
+  draw();
+  bindTyping(s);
+  sheetActions(s, {
+    color: el => { color = el.dataset.v; draw(); },
+    pic: el => { pic = el.dataset.v; draw(); },
+    save: () => {
+      const name = $('#f-name', s).value.trim();
+      if (!name) return toast('Nhập tên danh mục trước đã.');
+      if (cat) Object.assign(cat, { name, color, icon: pic });
+      else state.cats.push({ id: uid(), type, name, color, icon: pic });
+      closeSheet(); commit(); done();
+    },
+    delete: () => confirmSheet({
+      title: 'Xóa danh mục', ok: `Xóa "${cat.name}"`, text: 'Các khoản đã ghi trong mục này được giữ lại và chuyển sang "Khác".',
+      onOk: () => {
+        const other = state.cats.find(c => c.id === (type === 'income' ? 'other-in' : 'other') && c !== cat)?.id || '';
+        for (const t of state.tx) if (t.cat === cat.id) t.cat = other;
+        for (const p of Object.values(state.plans)) for (const sc of Object.values(p.s)) for (const r of [...sc.inc, ...sc.exp]) if (r.cat === cat.id) r.cat = other;
+        delete state.limits.cats[cat.id];
+        state.cats = state.cats.filter(c => c !== cat);
+        closeSheet(); commit(); done();
+      },
+    }),
+  });
+}
+
+// ---------- backup, restore, export ----------
+function copySheet(name, text) {
+  const s = openSheet(`${sheetHead('Nội dung file')}<div class="sheet-body"><p class="small muted">Bản xem thử không tải file được. Bản cài trên iPhone sẽ lưu <b>${esc(name)}</b> vào app Tệp. Ở đây bạn có thể sao chép nội dung.</p>
+    <textarea class="input copy-box" readonly></textarea></div><div class="sheet-foot"><button class="btn btn-primary btn-block" data-act="copy">Sao chép</button></div>`, { tall: true });
+  $('textarea', s).value = text;
+  sheetActions(s, {
+    copy: async () => {
+      try { await navigator.clipboard.writeText(text); toast('Đã sao chép.'); }
+      catch (e) { $('textarea', s).select(); toast('Hãy giữ vào ô chữ rồi chọn Sao chép.'); }
+    },
+  });
+}
+async function deliverFile(name, text, type) {
+  if (window.APP_PREVIEW) { copySheet(name, text); return false; }
+  try {
+    const file = new File([text], name, { type });
+    if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }); return true; }
+  } catch (e) { if (e.name === 'AbortError') return false; }
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  return true;
+}
+async function exportBackup() {
+  if (!await deliverFile(`so-chi-tieu-${today()}.json`, JSON.stringify(state), 'application/json')) return;
+  state.meta.lastBackup = Date.now();
+  commit();
+  toast('Đã xuất file sao lưu.');
+}
+function exportCSV() {
+  const q = v => `"${String(v).replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;
+  const rows = [['Ngày', 'Giờ', 'Loại', 'Danh mục', 'Số tiền', 'Ghi chú'],
+    ...[...state.tx].sort(newestFirst).map(t => [t.date, t.time, t.type === 'income' ? 'Thu' : 'Chi', catById(t.cat, t.type).name, t.amount, t.note])];
+  deliverFile(`so-chi-tieu-${today()}.csv`, '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
+}
+function bindImport(input) {
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    let data = null;
+    try { data = normalize(JSON.parse(await file.text())); } catch (e) { data = null; }
+    if (!data) return toast('File này không phải bản sao lưu của Sổ chi tiêu.');
+    confirmSheet({
+      title: 'Khôi phục dữ liệu', ok: 'Thay bằng file này',
+      text: `File có ${data.tx.length} khoản thu chi và ${data.events.length} sự kiện. Dữ liệu đang có trong app sẽ được thay bằng file này.`,
+      onOk: () => { state = data; save(); closeSheet(true); render(); toast('Đã khôi phục.'); },
+    });
+  });
+}
+// ---------- sample data: flagged, removable in one tap ----------
+function loadSample() {
+  const t = today(), cur = t.slice(0, 7);
+  let seed = 7;
+  const rnd = (a, b) => { seed = (seed * 9301 + 49297) % 233280; return Math.round((a + seed / 233280 * (b - a)) / 1000) * 1000; };
+  const tx = (date, time, type, cat, amount, note) => { if (date <= t) state.tx.push({ id: uid(), type, cat, amount, date, time, note, sample: true }); };
+  for (let back = 5; back >= 0; back--) {
+    const mk = addMonths(cur, -back), d = n => `${mk}-${pad(n)}`;
+    tx(d(1), '09:00', 'income', 'salary', 18000000, 'Lương tháng');
+    if (back % 2 === 0) tx(d(12), '20:15', 'income', 'side', rnd(1500000, 3200000), 'Thiết kế thêm');
+    if (back === 3) tx(d(15), '10:00', 'income', 'bonus', 3000000, 'Thưởng quý');
+    tx(d(5), '08:30', 'expense', 'home', 4500000, 'Tiền nhà');
+    tx(d(10), '19:40', 'expense', 'bill', rnd(450000, 720000), 'Điện nước');
+    tx(d(11), '19:45', 'expense', 'bill', 220000, 'Internet');
+    if (back % 2 === 0) tx(d(3), '12:30', 'expense', 'gift', 500000, 'Mừng cưới đồng nghiệp');
+    tx(d(8), '18:20', 'expense', 'shop', rnd(350000, 520000), 'Áo khoác');
+    tx(d(18), '20:00', 'expense', 'shop', rnd(150000, 420000), 'Đồ dùng trong nhà');
+    tx(d(7), '20:30', 'expense', 'fun', rnd(120000, 260000), 'Xem phim');
+    tx(d(20), '21:00', 'expense', 'fun', rnd(250000, 450000), 'Đi chơi cuối tuần');
+    if (back % 3 === 0) tx(d(13), '16:00', 'expense', 'health', rnd(150000, 400000), 'Thuốc và khám');
+    for (let day = 1; day <= daysIn(mk); day++) {
+      tx(d(day), '12:05', 'expense', 'food', rnd(35000, 70000), 'Cơm trưa');
+      if (day % 2) tx(d(day), '08:10', 'expense', 'food', rnd(20000, 45000), 'Cà phê sáng');
+      if (day % 3 === 0) tx(d(day), '19:15', 'expense', 'food', rnd(80000, 180000), 'Ăn tối');
+      if (day % 5 === 2) tx(d(day), '07:45', 'expense', 'move', rnd(60000, 90000), 'Đổ xăng');
+    }
+  }
+  const ev = (date, title, extra) => state.events.push({ id: uid(), date, title, time: '', note: '', amount: 0, repeat: 'none', sample: true, ...extra });
+  ev(`${addMonths(cur, -5)}-05`, 'Đóng tiền nhà', { repeat: 'month', amount: 4500000, note: 'Chuyển khoản cho chủ nhà' });
+  ev(addDays(t, -4), 'Họp lớp', { time: '18:30' });
+  ev(addDays(t, 5), 'Sinh nhật mẹ', { repeat: 'year', amount: 800000, note: 'Mua hoa và bánh' });
+  ev(addDays(t, 9), 'Đám cưới bạn thân', { time: '11:00', amount: 1000000 });
+  if (!state.limits.total && !Object.keys(state.limits.cats).length) {
+    state.limits = { total: 13000000, cats: { food: 3500000, move: 600000, shop: 500000, fun: 800000, gift: 400000 } };
+    state.meta.sampleLimits = true;
+  }
+  const next = addMonths(cur, 1);
+  if (!state.plans[next]) {
+    const row = (name, cat, amount, expr = '') => ({ id: uid(), name, cat, amount, expr });
+    const plan = (meal, shop, fun) => ({
+      inc: [row('Lương', 'salary', 18000000), row('Làm thêm', 'side', 2000000)],
+      exp: [row('Tiền nhà', 'home', 4500000), row('Ăn uống', 'food', meal * 30, `${meal}×30`), row('Xăng xe', 'move', 500000),
+        row('Điện nước, mạng', 'bill', 850000), row('Mua sắm', 'shop', shop), row('Đi chơi', 'fun', fun)],
+    });
+    state.plans[next] = { pick: 'mid', sample: true, s: { low: plan(90000, 500000, 300000), mid: plan(130000, 1200000, 800000), high: plan(180000, 3000000, 2000000) } };
+  }
+}
+function removeSample() {
+  state.tx = state.tx.filter(t => !t.sample);
+  state.events = state.events.filter(e => !e.sample);
+  for (const [k, p] of Object.entries(state.plans)) if (p.sample) delete state.plans[k];
+  if (state.meta.sampleLimits) { state.limits = { total: 0, cats: {} }; state.meta.sampleLimits = false; }
+}
+// ---------- start ----------
+const VIEWS = { home: homeView, cal: calendarView, ana: analysisView, plan: planView };
+function render() {
+  $('#view').innerHTML = VIEWS[ui.tab]();
+  for (const b of document.querySelectorAll('.tab')) {
+    const on = b.dataset.tab === ui.tab;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
+}
+function start() {
+  if (window.APP_PREVIEW) document.documentElement.classList.add('preview');
+  if (!load() && window.APP_PREVIEW) loadSample();
+  for (const el of document.querySelectorAll('[data-icon]')) el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 22);
+  actions($('#view'), viewActions);
+  bindSwipe($('#view'));
+  bindPlanInputs($('#view'));
+  bindImport(document.getElementById('importFile'));
+  actions($('.tabbar'), {
+    tab: el => { ui.tab = el.dataset.tab; render(); window.scrollTo(0, 0); },
+    add: () => txSheet(null, ui.tab === 'cal' ? { date: ui.day } : {}),
+  });
+  document.addEventListener('touchstart', () => {}, { passive: true }); // lets :active work on iOS
+  let seen = today();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || seen === today()) return;
+    seen = today(); ui.day = seen; ui.month = seen.slice(0, 7); render();
+  });
+  window.addEventListener('storage', e => { if (e.key === KEY) { load(); render(); } });
+  render();
+  if (!window.APP_PREVIEW && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.storage?.persist?.().catch(() => {});
+  }
+}
+start();
+})();
+</script>
+</body>
+</html>
