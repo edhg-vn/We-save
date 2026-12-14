@@ -1,5 +1,5 @@
-const CACHE = 'sochitieu-d0789a408f';
-const FILES = ['./index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'sochitieu-b83d7d2880';
+const FILES = ['./index.html', './manifest.webmanifest', './wesave-180.png', './wesave-192.png', './wesave-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
