@@ -21,7 +21,7 @@
   --ink:#171B26; --ink-2:#596072; --ink-3:#868D9E;
   --accent:#1D2433; --on-accent:#FFFFFF;
   --income:#0F8A6D; --income-ink:#0B7A60; --expense:#E4572E; --expense-ink:#C2421B;
-  --star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00;
+  --star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --holiday:#D6336C; --holiday-ink:#C2255C;
   --shadow:0 1px 2px rgba(23,27,38,.06);
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --num:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -31,18 +31,18 @@
   --ink:#EDEFF4; --ink-2:#AAB0BF; --ink-3:#7F8697;
   --accent:#EDEFF4; --on-accent:#12151C;
   --income:#24A184; --income-ink:#43C7A5; --expense:#E8644A; --expense-ink:#FF8A6E;
-  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --shadow:none; color-scheme:dark;
+  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --holiday:#F06595; --holiday-ink:#FF8CB3; --shadow:none; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#0E1015; --surface:#171A20; --surface-2:#222630; --line:#2A2F3A;
   --ink:#EDEFF4; --ink-2:#AAB0BF; --ink-3:#7F8697;
   --accent:#EDEFF4; --on-accent:#12151C;
   --income:#24A184; --income-ink:#43C7A5; --expense:#E8644A; --expense-ink:#FF8A6E;
-  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --shadow:none; color-scheme:dark;
+  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --holiday:#F06595; --holiday-ink:#FF8CB3; --shadow:none; color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--body);min-height:100%}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--body);min-height:100%;display:flex;flex-direction:column}
 html.sheet-open{overflow:hidden} /* not on body too: that would unstick the top bar */
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -57,7 +57,8 @@ svg{flex:none;display:block}
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 html.preview .bar{top:env(safe-area-inset-top,0px);padding-top:4px}
 html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
-#view{max-width:520px;margin:0 auto;padding-top:6px;overflow-x:clip;
+/* #view reaches the bottom of the screen even when the page is short, so a swipe can start in the empty space */
+#view{width:100%;max-width:520px;flex:1 0 auto;margin:0 auto;padding-top:6px;overflow-x:clip;touch-action:pan-y pinch-zoom;
   padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;flex-direction:column;gap:14px}
@@ -89,7 +90,7 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 .muted{color:var(--ink-3)}
 .small{font-size:13px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:var(--surface-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:var(--surface-2);color:var(--ink);text-decoration:none}
 .btn:active{filter:brightness(.94)}
 .btn-primary{background:var(--accent);color:var(--on-accent)}
 .btn-danger{color:var(--expense-ink)}
@@ -132,6 +133,8 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 
 .banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--star) 16%,var(--surface));border-radius:14px;padding:10px 14px;font-size:13px}
 .banner button{font-weight:700;white-space:nowrap;padding:6px 0}
+.banner .lines{display:flex;flex-direction:column;gap:3px;min-width:0}
+.banner svg{display:inline;vertical-align:-2px;color:var(--warn-ink)}
 .empty{text-align:center;color:var(--ink-3);padding:14px 8px;display:flex;flex-direction:column;gap:10px;align-items:center}
 
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
@@ -152,10 +155,25 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 .cell{position:relative;height:58px;border-radius:10px;display:flex;flex-direction:column;align-items:center;padding-top:5px;gap:1px;overflow:hidden}
 .cell .d{font:600 14px/22px var(--num);width:24px;height:22px;text-align:center;border-radius:8px}
 .cell.other{opacity:.35}
+.cell.hol .d{color:var(--holiday-ink)}
+.cell.off{background:color-mix(in srgb,var(--holiday) 9%,transparent)}
+.cell .flag{position:absolute;top:6px;left:5px;width:6px;height:6px;border-radius:50%;background:var(--holiday)}
 .cell.today .d{background:var(--accent);color:var(--on-accent)}
 .cell.sel{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cell .star{position:absolute;top:3px;right:2px;color:var(--star)}
 .cell .a{font:600 10px/12px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+
+.cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px 4px 2px;font-size:11.5px;color:var(--ink-3)}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px}
+.cal-legend .lg-dot{width:6px;height:6px;border-radius:50%;background:var(--holiday)}
+.cal-legend .lg-off{width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--holiday) 18%,transparent)}
+.cal-legend .lg-star{color:var(--star)}
+.flag-badge{color:var(--holiday-ink);background:color-mix(in srgb,var(--holiday) 14%,transparent);font-weight:700}
+.row-static{display:flex;align-items:center;gap:12px;padding:9px 0}
+.lunar{display:block;font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.tag{display:inline-block;font:700 11px/1.5 var(--body);padding:0 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.tag.off{background:color-mix(in srgb,var(--holiday) 14%,transparent);color:var(--holiday-ink)}
+.row-amt.bell{display:inline-flex;align-items:center;gap:6px}
 
 /* analysis */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -253,6 +271,17 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 .list-btn:last-child{border-bottom:0}
 .group-title{font-size:13px;font-weight:700;color:var(--ink-3)}
 .group{background:var(--surface-2);border-radius:14px;padding:2px 12px}
+.group .input{background:var(--surface)}
+.group .seg{background:color-mix(in srgb,var(--ink) 7%,var(--surface-2))}
+.group .seg button.on{background:var(--surface)}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line)}
+.opt-col{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.opt-row .input{width:auto;min-width:112px;min-height:38px;text-align:center;padding-block:5px}
+.stepper{display:inline-flex;align-items:center;background:var(--surface);border-radius:12px;padding:2px}
+.stepper button{width:42px;height:36px;border-radius:10px;font-size:22px;font-weight:600;line-height:1;color:var(--ink-2)}
+.stepper button:active{background:var(--surface-2)}
+.stepper b{min-width:92px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+.steps{display:flex;flex-direction:column;gap:6px;padding-left:20px}
 .swatches{display:flex;flex-wrap:wrap;gap:8px}
 .sw{width:34px;height:34px;border-radius:50%}
 .sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
@@ -338,7 +367,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 // ---------- calculator used by the keypad ----------
 const OPS = '+−×÷';
-const APP_VERSION = '3';
+const APP_VERSION = '4';
 // Auto-thousands: when every number in a term is under 1.000, one of them (the largest
 // that is not a divisor) counts as thousands. 50 → 50000, 35×22 → 35000×22, 100000+50 → 100000+50000.
 function expandExpr(expr, auto) {
@@ -393,13 +422,24 @@ const DEFAULT_CATS = [
   ['present', 'income', 'Được tặng', 'mail', '#D9468C'], ['other-in', 'income', 'Khác', 'dots', '#7A8294'],
 ].map(([id, type, name, icon, color]) => ({ id, type, name, icon, color }));
 
+// reminders: how many days ahead and at what time, separately for events and holidays
+const remindDefaults = () => ({ events: { on: false, days: 1, time: '20:00' }, holidays: { on: false, days: 1, time: '20:00', scope: 'off' } });
 const emptyState = () => ({
   v: 1, tx: [], events: [], cats: DEFAULT_CATS.map(c => ({ ...c })),
-  limits: { total: 0, cats: {} }, plans: {}, meta: { lastBackup: 0, lastCat: {} },
+  limits: { total: 0, cats: {} }, plans: {}, meta: { lastBackup: 0, lastCat: {}, remind: remindDefaults(), seen: {} },
 });
 
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
 const num = v => Math.max(0, Math.min(Math.round(Number(v) || 0), 999999999999));
+const isTime = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const cleanRemind = (r, base) => ({ ...base, ...r, on: !!r?.on,
+  days: Number.isInteger(r?.days) && r.days >= 0 && r.days <= 30 ? r.days : base.days,
+  time: isTime(r?.time) ? r.time : base.time });
+// an event follows the general setting unless it says otherwise ('none' or its own days and time)
+function eventRemindField(r) {
+  if (r === 'none') return 'none';
+  return r && Number.isInteger(r.days) && r.days >= 0 && r.days <= 30 && isTime(r.time) ? { days: r.days, time: r.time } : undefined;
+}
 // Accepts stored or imported data and returns a safe, complete state (or null).
 function normalize(d) {
   if (!d || typeof d !== 'object' || !Array.isArray(d.tx)) return null;
@@ -412,7 +452,7 @@ function normalize(d) {
   s.events = (Array.isArray(d.events) ? d.events : []).filter(e => e && isDate(e.date)).map(e => ({
     ...e, id: safeId(e.id), title: String(e.title || 'Sự kiện'), note: String(e.note || ''),
     time: /^\d{2}:\d{2}$/.test(e.time) ? e.time : '', amount: num(e.amount),
-    repeat: ['month', 'year'].includes(e.repeat) ? e.repeat : 'none' }));
+    repeat: ['month', 'year'].includes(e.repeat) ? e.repeat : 'none', remind: eventRemindField(e.remind) }));
   if (Array.isArray(d.cats) && d.cats.length) s.cats = d.cats.filter(c => c && c.name).map(c => ({
     id: safeId(c.id), type: type(c.type), name: String(c.name), icon: String(c.icon || 'dots'),
     color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#7A8294' }));
@@ -430,6 +470,10 @@ function normalize(d) {
   s.meta = { ...s.meta, ...(d.meta || {}) };
   s.meta.lastBackup = Number(s.meta.lastBackup) || 0;
   s.meta.lastCat = { ...(s.meta.lastCat || {}) };
+  const base = remindDefaults(), remind = d.meta?.remind;
+  s.meta.remind = { events: cleanRemind(remind?.events, base.events), holidays: cleanRemind(remind?.holidays, base.holidays) };
+  s.meta.remind.holidays.scope = remind?.holidays?.scope === 'all' ? 'all' : 'off';
+  s.meta.seen = { ...(d.meta?.seen || {}) };
   return s;
 }
 
@@ -474,6 +518,118 @@ function upcoming(days = 30) {
   }
   return out;
 }
+// ---------- Vietnamese lunar calendar (Hồ Ngọc Đức's astronomical algorithm, UTC+7) ----------
+const INT = Math.floor, RAD = Math.PI / 180, TZ = 7;
+function julianDay(d, m, y) {
+  const a = INT((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+  return d + INT((153 * mm + 2) / 5) + 365 * yy + INT(yy / 4) - INT(yy / 100) + INT(yy / 400) - 32045;
+}
+function newMoonDay(k) {
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T;
+  const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  const Mp = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  const jd = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3
+    + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * RAD);
+  const c = (0.1734 - 0.000393 * T) * Math.sin(M * RAD) + 0.0021 * Math.sin(2 * M * RAD)
+    - 0.4068 * Math.sin(Mp * RAD) + 0.0161 * Math.sin(2 * Mp * RAD) - 0.0004 * Math.sin(3 * Mp * RAD)
+    + 0.0104 * Math.sin(2 * F * RAD) - 0.0051 * Math.sin((M + Mp) * RAD) - 0.0074 * Math.sin((M - Mp) * RAD)
+    + 0.0004 * Math.sin((2 * F + M) * RAD) - 0.0004 * Math.sin((2 * F - M) * RAD) - 0.0006 * Math.sin((2 * F + Mp) * RAD)
+    + 0.0010 * Math.sin((2 * F - Mp) * RAD) + 0.0005 * Math.sin((2 * Mp + M) * RAD);
+  const deltaT = -0.000278 + 0.000265 * T + 0.000262 * T2;
+  return INT(jd + c - deltaT + 0.5 + TZ / 24);
+}
+// which twelfth of the zodiac the sun is in at the start of a day (0-11)
+function sunSector(jdn) {
+  const T = (jdn - 2451545.5 - TZ / 24) / 36525, T2 = T * T;
+  const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+  const DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(M * RAD)
+    + (0.019993 - 0.000101 * T) * Math.sin(2 * M * RAD) + 0.000290 * Math.sin(3 * M * RAD);
+  const L = (L0 + DL) / 360;
+  return INT((L - INT(L)) * 12);
+}
+// first day of the 11th lunar month of year y (the month holding the winter solstice)
+function month11(y) {
+  const k = INT((julianDay(31, 12, y) - 2415021) / 29.530588853);
+  const nm = newMoonDay(k);
+  return sunSector(nm) >= 9 ? newMoonDay(k - 1) : nm;
+}
+function leapOffset(a11) {
+  const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  let last, i = 1, arc = sunSector(newMoonDay(k + i));
+  do { last = arc; i++; arc = sunSector(newMoonDay(k + i)); } while (arc !== last && i < 14);
+  return i - 1;
+}
+function solarToLunar(d, m, y) {
+  const day = julianDay(d, m, y), k = INT((day - 2415021.076998695) / 29.530588853);
+  let start = newMoonDay(k + 1);
+  if (start > day) start = newMoonDay(k);
+  let a11 = month11(y), b11 = a11, year;
+  if (a11 >= start) { year = y; a11 = month11(y - 1); } else { year = y + 1; b11 = month11(y + 1); }
+  const diff = INT((start - a11) / 29);
+  let month = diff + 11, leap = false;
+  if (b11 - a11 > 365) {
+    const at = leapOffset(a11);
+    if (diff >= at) { month = diff + 10; leap = diff === at; }
+  }
+  if (month > 12) month -= 12;
+  if (month >= 11 && diff < 4) year -= 1;
+  return { d: day - start + 1, m: month, y: year, leap };
+}
+const lunarMemo = new Map();
+function lunarOf(k) {
+  if (!lunarMemo.has(k)) lunarMemo.set(k, solarToLunar(Number(k.slice(8)), Number(k.slice(5, 7)), Number(k.slice(0, 4))));
+  return lunarMemo.get(k);
+}
+
+// ---------- holidays ----------
+// [name, year from which it is a paid day off in Vietnam (1 = always, nothing = not a day off)]
+const SOLAR_DAYS = {
+  '01-01': ['Tết Dương lịch', 1], '02-03': ['Thành lập Đảng Cộng sản Việt Nam'], '02-14': ['Lễ Tình nhân (Valentine)'],
+  '02-27': ['Ngày Thầy thuốc Việt Nam'], '03-08': ['Quốc tế Phụ nữ'], '04-30': ['Ngày Giải phóng miền Nam', 1],
+  '05-01': ['Quốc tế Lao động', 1], '05-07': ['Chiến thắng Điện Biên Phủ'], '05-19': ['Sinh nhật Chủ tịch Hồ Chí Minh'],
+  '06-01': ['Quốc tế Thiếu nhi'], '06-28': ['Ngày Gia đình Việt Nam'], '07-27': ['Ngày Thương binh, Liệt sĩ', 2027],
+  '08-19': ['Cách mạng Tháng Tám'], '09-02': ['Quốc khánh', 1], '10-20': ['Ngày Phụ nữ Việt Nam'], '10-31': ['Halloween'],
+  '11-20': ['Ngày Nhà giáo Việt Nam'], '11-24': ['Ngày Văn hóa Việt Nam', 2026], '12-22': ['Thành lập Quân đội Nhân dân'],
+  '12-24': ['Đêm Giáng sinh'], '12-25': ['Lễ Giáng sinh'], '12-31': ['Đêm giao thừa dương lịch'],
+};
+const LUNAR_DAYS = { // "day/month" of the lunar calendar
+  '1/1': ['Mùng 1 Tết Nguyên đán', 1], '2/1': ['Mùng 2 Tết', 1], '3/1': ['Mùng 3 Tết', 1], '4/1': ['Mùng 4 Tết', 1],
+  '15/1': ['Rằm tháng Giêng'], '3/3': ['Tết Hàn thực'], '10/3': ['Giỗ Tổ Hùng Vương', 1], '15/4': ['Lễ Phật Đản'],
+  '5/5': ['Tết Đoan Ngọ'], '15/7': ['Lễ Vu Lan'], '15/8': ['Tết Trung Thu'], '23/12': ['Ông Công, Ông Táo'],
+};
+const holidayMemo = new Map();
+function holidaysOn(k) {
+  if (holidayMemo.has(k)) return holidayMemo.get(k);
+  const y = Number(k.slice(0, 4)), m = Number(k.slice(5, 7)), d = Number(k.slice(8)), out = [];
+  const add = (name, since, tet = false, lunar = false) => out.push({ name, off: !!since && y >= since, tet, lunar });
+  const solar = SOLAR_DAYS[k.slice(5)];
+  if (solar && !(k.slice(5) === '11-24' && y < 2026)) add(...solar);
+  const weekOfSunday = new Date(y, m - 1, d).getDay() === 0 ? Math.ceil(d / 7) : 0;
+  if (m === 5 && weekOfSunday === 2) add('Ngày của Mẹ');
+  if (m === 6 && weekOfSunday === 3) add('Ngày của Cha');
+  const l = lunarOf(k), lunar = !l.leap && LUNAR_DAYS[`${l.d}/${l.m}`];
+  if (lunar) add(lunar[0], lunar[1], l.m === 1 && l.d <= 4, true);
+  const next = lunarOf(addDays(k, 1));
+  if (next.d === 1 && next.m === 1 && !next.leap) add('Giao thừa', 1, true, true);
+  holidayMemo.set(k, out);
+  return out;
+}
+// holidays between two dates as blocks; the days of Tết make one block
+function holidayBlocks(from, to, scope) {
+  const out = [];
+  let tet = null;
+  for (let k = from; k <= to; k = addDays(k, 1)) {
+    for (const h of holidaysOn(k)) {
+      if (scope === 'off' && !h.off) continue;
+      if (!h.tet) out.push({ name: h.name, start: k, end: k, off: h.off, lunar: h.lunar });
+      else if (tet && addDays(tet.end, 1) === k) tet.end = k;
+      else out.push(tet = { name: 'Tết Nguyên đán', start: k, end: k, off: true, lunar: true, tet: true });
+    }
+  }
+  return out;
+}
 // ---------- icons (24×24 line paths) ----------
 const ICONS = {
   food: 'M6 3v5a3 3 0 0 0 6 0V3M9 3v18M18 21V3c-2.2 1.6-3 4.200-3 7.500V14h3',
@@ -505,6 +661,8 @@ const ICONS = {
   gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM10.300 3h3.400l.5 2.600 1.700 1 2.500-.9 1.700 3-2 1.700v2l2 1.700-1.700 3-2.500-.9-1.700 1-.5 2.600h-3.400l-.5-2.600-1.700-1-2.500.9-1.700-3 2-1.700v-2l-2-1.700 1.700-3 2.500.9 1.700-1z',
   down: 'M6 9.500l6 6 6-6', left: 'M14.500 5l-7 7 7 7', right: 'M9.500 5l7 7-7 7', x: 'M7 7l10 10M17 7L7 17',
   star: 'M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.9z',
+  bell: 'M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9zM10 19.500a2.200 2.200 0 0 0 4 0',
+  flag: 'M5.500 21V4M5.500 4.500h12l-2.500 4 2.500 4h-12',
 };
 const CAT_ICONS = ['food', 'coffee', 'scooter', 'car', 'bag', 'shirt', 'house', 'receipt', 'phone', 'heart', 'book', 'game',
   'gift', 'plane', 'paw', 'wallet', 'trophy', 'briefcase', 'trend', 'mail', 'dots'];
@@ -604,12 +762,14 @@ const monthNav = (label, act, pickable = true) => `<div class="month-nav"${picka
   ${pickable ? `<button type="button" class="month-label" data-act="pick-month" data-for="${act}" aria-haspopup="dialog">${label}${icon('down', 14)}</button>` : `<strong>${label}</strong>`}
   <button type="button" class="icon-btn" data-act="${act}" data-v="1" aria-label="Sau">${icon('right', 18)}</button></div>`;
 
-// horizontal swipes: dir is 1 for a leftward swipe (next), -1 for rightward (previous)
-function onSwipe(root, selector, done) {
+// horizontal swipes: dir is 1 for a leftward swipe (next), -1 for rightward (previous).
+// zones is a selector, or a function that returns the zone a touch belongs to
+function onSwipe(root, zones, done) {
+  const find = typeof zones === 'function' ? zones : e => e.target.closest(zones);
   let from = null, blocked = false;
   root.addEventListener('pointerdown', e => {
-    const zone = e.target.closest(selector);
-    from = zone && e.isPrimary && !e.target.closest('input,textarea,.keypad') ? { x: e.clientX, y: e.clientY, zone } : null;
+    const zone = e.isPrimary && !e.target.closest('input,textarea,select,.keypad') && find(e);
+    from = zone ? { x: e.clientX, y: e.clientY, zone } : null;
   });
   root.addEventListener('pointercancel', () => { from = null; });
   root.addEventListener('pointerup', e => {
@@ -636,20 +796,36 @@ function slide(el, dir = 0) {
   }
 }
 
+// month (or year) chooser. Tapping the year turns the grid into years, a dozen at a time
 function monthPicker({ selected, marked, yearOnly, onPick }) {
-  const now = today().slice(0, yearOnly ? 4 : 7);
-  let year = Number(selected.slice(0, 4));
+  const now = today().slice(0, yearOnly ? 4 : 7), markedYears = new Set([...marked].map(v => v.slice(0, 4)));
+  let year = Number(selected.slice(0, 4)), years = !!yearOnly, first = year - 5; // first year of the shown dozen
   const s = openSheet(`${sheetHead(yearOnly ? 'Chọn năm' : 'Chọn tháng')}<div class="sheet-body picker"></div>
     <div class="sheet-foot"><button type="button" class="btn btn-block" data-act="choose" data-v="${now}">${yearOnly ? 'Năm nay' : 'Tháng này'}</button></div>`);
-  const cell = (v, label) => `<button type="button" class="m-cell${v === selected ? ' on' : ''}${v === now ? ' now' : ''}" data-act="choose" data-v="${v}">${label}<i class="${marked.has(v) ? 'dot' : ''}"></i></button>`;
+  const cell = (act, v, label, on, current, dot) => `<button type="button" class="m-cell${on ? ' on' : ''}${current ? ' now' : ''}" data-act="${act}" data-v="${v}">${label}<i class="${dot ? 'dot' : ''}"></i></button>`;
+  const head = (label, act) => `<div class="month-nav"><button type="button" class="icon-btn" data-act="page" data-v="-1" aria-label="Trước">${icon('left', 18)}</button>
+    ${act ? `<button type="button" class="month-label" data-act="${act}">${label}${icon('down', 14)}</button>` : `<strong>${label}</strong>`}
+    <button type="button" class="icon-btn" data-act="page" data-v="1" aria-label="Sau">${icon('right', 18)}</button></div>`;
   const draw = () => {
-    $('.picker', s).innerHTML = (yearOnly ? '' : monthNav(`Năm ${year}`, 'year', false))
-      + `<div class="m-grid">${Array.from({ length: 12 }, (_, i) => yearOnly ? cell(String(year - 8 + i), year - 8 + i) : cell(`${year}-${pad(i + 1)}`, `Tháng ${i + 1}`)).join('')}</div>
-      <p class="muted small" style="text-align:center">Dấu chấm xanh là đã có dữ liệu</p>`;
+    const thisYear = today().slice(0, 4);
+    const grid = years
+      ? Array.from({ length: 12 }, (_, i) => String(first + i)).map(y =>
+        cell(yearOnly ? 'choose' : 'year', y, y, Number(y) === year, y === thisYear, markedYears.has(y)))
+      : Array.from({ length: 12 }, (_, i) => `${year}-${pad(i + 1)}`).map((v, i) =>
+        cell('choose', v, `Tháng ${i + 1}`, v === selected, v === now, marked.has(v)));
+    $('.picker', s).innerHTML = (years ? head(`${first} – ${first + 11}`, yearOnly ? '' : 'months') : head(`Năm ${year}`, 'years'))
+      + `<div class="m-grid">${grid.join('')}</div><p class="muted small" style="text-align:center">Dấu chấm xanh là đã có dữ liệu</p>`;
   };
   draw();
-  const move = dir => { if (yearOnly) return; year += dir; draw(); slide($('.m-grid', s), dir); };
-  sheetActions(s, { year: el => move(Number(el.dataset.v)), choose: el => { closeSheet(); onPick(el.dataset.v); } });
+  const move = dir => { if (years) first += 12 * dir; else year += dir; draw(); slide($('.m-grid', s), dir); };
+  const show = list => { years = list; if (list) first = year - 5; draw(); slide($('.m-grid', s)); };
+  sheetActions(s, {
+    page: el => move(Number(el.dataset.v)),
+    years: () => show(true),
+    months: () => show(false),
+    year: el => { year = Number(el.dataset.v); show(false); },
+    choose: el => { closeSheet(); onPick(el.dataset.v); },
+  });
   onSwipe(s, '.picker', move);
 }
 
@@ -722,7 +898,7 @@ function eventRow(e, sub) {
   const info = [sub, e.time, REPEAT[e.repeat], e.note].filter(Boolean).join(' · ');
   return `<button class="row-btn" data-act="event" data-id="${e.id}"><span class="badge star-badge">${icon('star', 18)}</span>
     <span class="row-main"><span class="row-title">${esc(e.title)}</span><span class="row-sub">${esc(info)}</span></span>
-    ${e.amount ? `<span class="row-amt muted">${money(e.amount)}</span>` : ''}</button>`;
+    ${e.amount || remindOf(e) ? `<span class="row-amt bell muted">${e.amount ? money(e.amount) : ''}${remindOf(e) ? icon('bell', 15) : ''}</span>` : ''}</button>`;
 }
 // ---------- app view state ----------
 const ui = {
@@ -826,6 +1002,7 @@ function homeView() {
   const stale = real >= 10 && Date.now() - state.meta.lastBackup > 30 * 864e5;
   return `${hasSample() ? '<div class="banner"><span>Đang hiển thị dữ liệu mẫu để bạn xem thử.</span><button data-act="clear-sample">Xóa mẫu</button></div>' : ''}
     ${stale ? '<div class="banner"><span>Hơn 30 ngày chưa sao lưu dữ liệu.</span><button data-act="backup">Sao lưu</button></div>' : ''}
+    ${remindBanner()}
     <section class="card"><div class="balance-label">Còn lại trong tháng</div>
       <div class="balance-value ${left < 0 ? 'exp' : ''}">${money(left)}</div>
       <div class="split"><div><span>Thu</span><b class="inc">${money(inc)}</b></div><div><span>Chi</span><b class="exp">${money(exp)}</b></div></div>
@@ -860,6 +1037,27 @@ Object.assign(viewActions, {
 // ---------- calendar ----------
 const calendarBar = () => `<div class="page-head"><h1 class="page-title">Lịch</h1><button class="link-btn" data-act="goto-today">Hôm nay</button></div>
   ${monthNav(monthLabel(ui.month), 'month')}`;
+
+const lunarText = k => { const l = lunarOf(k); return `${l.d}/${l.m}${l.leap ? ' nhuận' : ''}`; };
+// "6/2" for one day, "5–9/2" for a stretch of days
+function spanLabel(b) {
+  const s = parseD(b.start), e = parseD(b.end), one = n => `${n.getDate()}/${n.getMonth() + 1}`;
+  return b.start === b.end ? one(s) : s.getMonth() === e.getMonth() ? `${s.getDate()}–${one(e)}` : `${one(s)}–${one(e)}`;
+}
+const holidayRow = h => `<div class="row-static"><span class="badge flag-badge">${icon('flag', 18)}</span><span class="row-main">
+  <span class="row-title">${esc(h.name)}</span><span class="row-sub">${h.off ? 'Nghỉ lễ' : 'Ngày lễ'}</span></span></div>`;
+
+// every holiday of the shown month in one list; a tap selects that day
+function monthHolidays() {
+  const blocks = holidayBlocks(ui.month + '-01', `${ui.month}-${pad(daysIn(ui.month))}`, 'all');
+  if (!blocks.length) return '';
+  const sub = b => [spanLabel(b), b.tet ? 'từ Giao thừa đến mùng 4' : b.lunar ? `âm lịch ${lunarText(b.start)}` : ''].filter(Boolean).join(' · ');
+  return `<section class="card"><div class="section-head"><h2>Ngày lễ trong tháng</h2></div>
+    ${blocks.map(b => `<button class="row-btn" data-act="day-top" data-k="${b.start}"><span class="badge flag-badge num">${Number(b.start.slice(8))}</span>
+      <span class="row-main"><span class="row-title">${esc(b.name)}${b.off ? '<i class="tag off">Nghỉ</i>' : ''}</span><span class="row-sub">${sub(b)}</span></span></button>`).join('')}
+    <p class="muted small" style="margin-top:8px">Ngày nghỉ bù và ngày nghỉ liền kề Quốc khánh do Nhà nước công bố từng năm, app chưa tự thêm.</p></section>`;
+}
+
 function calendarView() {
   const first = parseD(ui.month + '-01'), lead = (first.getDay() + 6) % 7; // weeks start on Monday
   const cells = Math.ceil((lead + daysIn(ui.month)) / 7) * 7, sums = new Map();
@@ -870,28 +1068,31 @@ function calendarView() {
   }
   let grid = '';
   for (let i = 0; i < cells; i++) {
-    const k = addDays(ui.month + '-01', i - lead), s = sums.get(k), stars = eventsOn(k).length;
-    const cls = ['cell', k.startsWith(ui.month) ? '' : 'other', k === today() ? 'today' : '', k === ui.day ? 'sel' : ''].join(' ');
-    const label = `${parseD(k).getDate()} tháng ${parseD(k).getMonth() + 1}${s?.expense ? `, chi ${money(s.expense)}` : ''}${s?.income ? `, thu ${money(s.income)}` : ''}${stars ? ', có sự kiện' : ''}`;
-    grid += `<button class="${cls}" data-act="day" data-k="${k}" aria-label="${label}">
-      <span class="d">${parseD(k).getDate()}</span>${stars ? `<span class="star">${icon('star', 11)}</span>` : ''}
+    const k = addDays(ui.month + '-01', i - lead), s = sums.get(k), stars = eventsOn(k).length, hol = holidaysOn(k), off = hol.some(h => h.off);
+    const cls = ['cell', k.startsWith(ui.month) ? '' : 'other', k === today() ? 'today' : '', k === ui.day ? 'sel' : '', hol.length ? 'hol' : '', off ? 'off' : ''].join(' ');
+    const label = `${parseD(k).getDate()} tháng ${parseD(k).getMonth() + 1}${hol.length ? `, ${hol.map(h => h.name).join(', ')}` : ''}${s?.expense ? `, chi ${money(s.expense)}` : ''}${s?.income ? `, thu ${money(s.income)}` : ''}${stars ? ', có sự kiện' : ''}`;
+    grid += `<button class="${cls}" data-act="day" data-k="${k}" aria-label="${esc(label)}">
+      <span class="d">${parseD(k).getDate()}</span>${hol.length ? '<span class="flag"></span>' : ''}${stars ? `<span class="star">${icon('star', 11)}</span>` : ''}
       ${s?.expense ? `<span class="a exp">−${short(s.expense)}</span>` : ''}${s?.income ? `<span class="a inc">+${short(s.income)}</span>` : ''}</button>`;
   }
-  const events = eventsOn(ui.day), list = state.tx.filter(t => t.date === ui.day).sort(newestFirst);
+  const events = eventsOn(ui.day), list = state.tx.filter(t => t.date === ui.day).sort(newestFirst), hol = holidaysOn(ui.day);
   const inc = total(list, 'income'), exp = total(list, 'expense');
   return `<section class="card cal"><div class="cal-dow">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => `<span>${d}</span>`).join('')}</div>
-      <div class="cal-grid">${grid}</div></section>
-    <section class="card"><div class="section-head"><h2>${dayLabel(ui.day)}</h2>
+      <div class="cal-grid">${grid}</div>
+      <div class="cal-legend"><span><i class="lg-dot"></i>Ngày lễ</span><span><i class="lg-off"></i>Nghỉ lễ</span><span><b class="lg-star">${icon('star', 11)}</b>Ghi chú</span></div></section>
+    <section class="card"><div class="section-head"><div><h2>${dayLabel(ui.day)}</h2><span class="lunar">Âm lịch ${lunarText(ui.day)}</span></div>
         <span class="num small">${exp ? `<span class="exp">−${short(exp)}</span>` : ''} ${inc ? `<span class="inc">+${short(inc)}</span>` : ''}</span></div>
-      ${events.map(e => eventRow(e)).join('')}${list.map(txRow).join('')}
+      ${hol.map(holidayRow).join('')}${events.map(e => eventRow(e)).join('')}${list.map(txRow).join('')}
       ${!events.length && !list.length ? '<p class="muted small">Ngày này chưa có khoản thu chi hay sự kiện.</p>' : ''}
       <div class="split" style="margin-top:12px"><button class="btn" data-act="add-tx">${icon('plus', 18)} Thu chi</button>
         <button class="btn" data-act="add-event"><span style="color:var(--star)">${icon('star', 18)}</span> Ghi chú</button></div>
-    </section>`;
+    </section>
+    ${monthHolidays()}`;
 }
 
 Object.assign(viewActions, {
   day: el => { ui.day = el.dataset.k; ui.month = ui.day.slice(0, 7); render(); },
+  'day-top': el => { viewActions.day(el); window.scrollTo({ top: 0, behavior: 'smooth' }); },
   'goto-today': () => goMonth(today().slice(0, 7)),
   'add-tx': () => txSheet(null, { date: ui.day }),
   'add-event': () => eventSheet(null, { date: ui.day }),
@@ -1235,27 +1436,48 @@ function bindTyping(sheet) {
 // ---------- event note ----------
 function eventSheet(existing, preset = {}) {
   const draft = existing ? { ...existing } : { title: '', note: '', time: '', amount: 0, repeat: 'none', date: today(), ...preset };
-  let repeat = draft.repeat, amount = draft.amount;
+  let repeat = draft.repeat, amount = draft.amount, remind = draft.remind; // remind: undefined follows Settings, or 'none', or { days, time }
+  let custom = typeof remind === 'object' ? remind : null;
   const s = openSheet(`${sheetHead(existing ? 'Sửa sự kiện' : 'Sự kiện mới', '<button type="button" class="strong" data-act="save">Lưu</button>')}
     <div class="sheet-body">
       <label class="field"><span>Tên sự kiện</span><input class="input" id="f-title" maxlength="80" placeholder="VD: Sinh nhật mẹ" value="${esc(draft.title)}" enterkeyhint="done"></label>
       <div class="two"><label class="field"><span>Ngày</span><input class="input" type="date" id="f-date" value="${draft.date}"></label>
         <label class="field"><span>Giờ (nếu có)</span><input class="input" type="time" id="f-time" value="${draft.time}"></label></div>
       <div class="field"><span>Lặp lại</span>${seg('repeat', [['none', 'Không'], ['month', 'Hằng tháng'], ['year', 'Hằng năm']], repeat)}</div>
+      <div class="field"><span>Nhắc nhở</span><div id="f-remind" class="stack"></div></div>
       <div class="field"><span>Dự trù chi (chưa tính vào chi tiêu)</span><button type="button" class="input num" data-act="amount" id="f-amount">${money(amount)}</button></div>
       <label class="field"><span>Ghi chú</span><textarea class="input" id="f-note" maxlength="500" placeholder="Nội dung cần nhớ">${esc(draft.note)}</textarea></label>
       ${existing ? `${amount ? '<button type="button" class="btn" data-act="spend">Ghi thành khoản chi</button>' : ''}
         <button type="button" class="btn btn-danger" data-act="delete">Xóa sự kiện${existing.repeat !== 'none' ? ' (mọi lần lặp)' : ''}</button>` : ''}
     </div>`, { tall: true });
   bindTyping(s);
+  const general = () => state.meta.remind.events;
+  const mode = () => remind === 'none' ? 'none' : remind ? 'custom' : 'auto';
+  const drawRemind = () => {
+    $('#f-remind', s).innerHTML = seg('remind', [['auto', 'Theo cài đặt'], ['custom', 'Riêng'], ['none', 'Tắt']], mode())
+      + (mode() === 'custom' ? `<div class="group"><div class="opt-row"><span>Nhắc trước</span>${stepperHTML('r-step', remind.days)}</div>
+          <div class="opt-row"><span>Vào lúc</span><input class="input" type="time" id="f-rtime" value="${remind.time}" aria-label="Giờ nhắc"></div></div>`
+        : `<p class="muted small">${mode() === 'none' ? 'Sự kiện này sẽ không nhắc.' : general().on ? `Theo Cài đặt: nhắc ${remindLine(general())}.` : 'Nhắc sự kiện đang tắt trong Cài đặt.'}</p>`);
+  };
+  drawRemind();
+  s.addEventListener('change', e => { if (e.target.id === 'f-rtime' && isTime(e.target.value)) remind = custom = { ...remind, time: e.target.value }; });
   sheetActions(s, {
+    remind: el => {
+      const m = el.dataset.v;
+      remind = m === 'none' ? 'none' : m === 'custom' ? (custom ||= { days: general().days, time: general().time }) : undefined;
+      drawRemind();
+    },
+    'r-step': el => { remind = custom = { ...remind, days: stepDays(remind.days, Number(el.dataset.v)) }; drawRemind(); },
     repeat: el => { repeat = el.dataset.v; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); },
     amount: () => numberSheet({ title: 'Dự trù chi', expr: amount ? String(amount) : '', onDone: v => { amount = v; $('#f-amount', s).textContent = money(v); } }),
     save: () => {
       const title = $('#f-title', s).value.trim();
       if (!title) return toast('Nhập tên sự kiện trước đã.');
+      const picked = $('#f-rtime', s)?.value;
+      if (mode() === 'custom' && isTime(picked)) remind = { ...remind, time: picked };
       const item = { id: existing?.id || uid(), title, repeat, amount, note: $('#f-note', s).value.trim(),
         date: $('#f-date', s).value || draft.date, time: $('#f-time', s).value };
+      if (remind) item.remind = remind;
       const i = state.events.findIndex(e => e.id === item.id);
       if (i >= 0) state.events[i] = item; else state.events.push(item);
       if (ui.tab === 'cal') { ui.day = item.date; ui.month = item.date.slice(0, 7); }
@@ -1285,6 +1507,8 @@ function settingsSheet() {
     $('.sheet-body', s).innerHTML = `<span class="group-title">Chi tiêu</span>
       <div class="group">${listRow('limits', 'Hạn mức chi tháng')}${listRow('cats', 'Danh mục thu chi')}
         <button class="list-btn" data-act="auto000" role="switch" aria-checked="${state.meta.auto000 !== false}"><span class="row-main"><span class="row-title">Tự thêm 000</span><span class="row-sub">Số dưới 1.000 được tính là nghìn đồng</span></span><span class="switch ${state.meta.auto000 !== false ? 'on' : ''}"></span></button></div>
+      <span class="group-title">Nhắc nhở</span>
+      <div class="group">${listRow('remind', 'Nhắc sự kiện và ngày lễ', remindSummary())}</div>
       <span class="group-title">Dữ liệu (chỉ lưu trên máy này)</span>
       <div class="group">${listRow('backup', 'Xuất file sao lưu', last ? `Lần gần nhất: ${dayLabel(dkey(new Date(last)))}` : 'Chưa sao lưu lần nào')}
         ${listRow('restore', 'Khôi phục từ file sao lưu')}${listRow('csv', 'Xuất bảng cho Excel (CSV)')}
@@ -1296,6 +1520,7 @@ function settingsSheet() {
   sheetActions(s, {
     limits: () => limitsSheet(),
     cats: () => catsSheet(),
+    remind: () => remindSheet(draw),
     auto000: () => { state.meta.auto000 = state.meta.auto000 === false; save(); draw(); },
     backup: async () => { await exportBackup(); draw(); },
     restore: () => document.getElementById('importFile').click(),
@@ -1473,6 +1698,7 @@ function loadSample() {
     state.limits = { total: 13000000, cats: { food: 3500000, move: 600000, shop: 500000, fun: 800000, gift: 400000 } };
     state.meta.sampleLimits = true;
   }
+  if (!state.meta.remind.events.on) { Object.assign(state.meta.remind.events, { on: true, days: 7, time: '20:00' }); state.meta.sampleRemind = true; }
   const next = addMonths(cur, 1);
   if (!state.plans[next]) {
     const row = (name, cat, amount, expr = '') => ({ id: uid(), name, cat, amount, expr });
@@ -1489,6 +1715,207 @@ function removeSample() {
   state.events = state.events.filter(e => !e.sample);
   for (const [k, p] of Object.entries(state.plans)) if (p.sample) delete state.plans[k];
   if (state.meta.sampleLimits) { state.limits = { total: 0, cats: {} }; state.meta.sampleLimits = false; }
+  if (state.meta.sampleRemind) { state.meta.remind.events = remindDefaults().events; state.meta.sampleRemind = false; }
+}
+// ---------- reminders ----------
+// A web app cannot wake the phone by itself once it is closed, so reminders work two ways:
+// a note on the overview when the app is opened, and alerts handed to the iPhone's Calendar app.
+const daysText = n => n === 0 ? 'Đúng ngày' : `${n} ngày trước`;
+const remindLine = r => `${r.days === 0 ? 'đúng ngày' : `${r.days} ngày trước`}, ${r.time}`;
+const stepDays = (n, dir) => Math.max(0, Math.min(30, n + dir));
+const stepperHTML = (act, days, attrs = '') => `<div class="stepper"><button type="button" data-act="${act}" data-v="-1"${attrs} aria-label="Bớt một ngày">−</button><b>${daysText(days)}</b><button type="button" data-act="${act}" data-v="1"${attrs} aria-label="Thêm một ngày">+</button></div>`;
+const toMin = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+
+// an event's own choice, else the general setting; null means no reminder
+function remindOf(e) {
+  if (e.remind === 'none') return null;
+  if (e.remind) return e.remind;
+  const g = state.meta.remind.events;
+  return g.on ? g : null;
+}
+const holidayRemind = () => state.meta.remind.holidays.on ? state.meta.remind.holidays : null;
+
+// ---------- on the overview ----------
+const whenLabel = k => {
+  const n = Math.round((parseD(k) - parseD(today())) / 864e5), d = parseD(k);
+  return n === 0 ? 'hôm nay' : n === 1 ? 'ngày mai' : `${d.getDate()}/${d.getMonth() + 1} (còn ${n} ngày)`;
+};
+// reminders whose time has come and whose day has not passed yet, minus the ones already dismissed
+function dueReminders() {
+  const events = state.events.map(e => [e, remindOf(e)]).filter(x => x[1]), hol = holidayRemind();
+  if (!events.length && !hol) return [];
+  const out = [], now = `${today()} ${nowTime()}`, from = today();
+  const due = (k, r) => `${addDays(k, -r.days)} ${r.time}` <= now;
+  for (let k = from, n = 0; n <= 31; k = addDays(k, 1), n++) {
+    for (const [e, r] of events) if (occursOn(e, k) && due(k, r)) out.push({ key: `${k}|${e.id}`, title: e.title, date: k });
+    if (!hol) continue;
+    const yesterday = holidaysOn(addDays(k, -1));
+    for (const h of holidaysOn(k)) {
+      if ((hol.scope === 'off' && !h.off) || (h.tet && yesterday.some(x => x.tet)) || !due(k, hol)) continue;
+      out.push({ key: `${k}|h:${h.tet ? 'tet' : h.name}`, title: h.tet ? 'Tết Nguyên đán' : h.name, date: k, holiday: true });
+    }
+  }
+  return out.filter(x => !state.meta.seen[x.key]);
+}
+let shownDue = '';
+function remindBanner() {
+  const due = dueReminders();
+  shownDue = due.map(x => x.key).join();
+  if (!due.length) return '';
+  return `<div class="banner"><span class="lines">${due.slice(0, 3).map(d => `<span>${icon('bell', 14)} <b>${esc(d.title)}</b> · ${whenLabel(d.date)}</span>`).join('')}
+    ${due.length > 3 ? `<span class="muted">và ${due.length - 3} nhắc nhở khác</span>` : ''}</span><button data-act="seen">Đã biết</button></div>`;
+}
+const dueSig = () => dueReminders().map(x => x.key).join();
+function dismissReminders() {
+  for (const x of dueReminders()) state.meta.seen[x.key] = 1;
+  const old = addDays(today(), -3); // forget the old ones
+  for (const k of Object.keys(state.meta.seen)) if (k.slice(0, 10) < old) delete state.meta.seen[k];
+  commit();
+}
+viewActions.seen = dismissReminders;
+
+// ---------- the Calendar app: an .ics file with one alert per item ----------
+const icsText = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+function icsFold(line) { // lines are at most 75 bytes; a UTF-8 character is never split
+  const out = [];
+  let cur = '', bytes = 0;
+  for (const ch of line) {
+    const c = ch.codePointAt(0), n = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4;
+    if (bytes + n > (out.length ? 74 : 75)) { out.push(cur); cur = ch; bytes = n; } else { cur += ch; bytes += n; }
+  }
+  out.push(cur);
+  return out.join('\r\n ');
+}
+function icsDuration(min) {
+  if (!min) return 'PT0S';
+  const a = Math.abs(min), d = Math.floor(a / 1440), h = Math.floor(a % 1440 / 60), m = a % 60;
+  const clock = (h ? h + 'H' : '') + (m ? m + 'M' : '');
+  return `${min < 0 ? '-' : ''}P${d ? d + 'D' : ''}${clock ? 'T' + clock : ''}`;
+}
+// minutes from the start of the item to the alert. A whole-day item starts at 00:00, so
+// "the evening before at 20:00" is −4 hours. A timed item never alerts after it has begun.
+function alarmOffset(r, startMin, allDay) {
+  const off = toMin(r.time) - r.days * 1440 - startMin;
+  return allDay ? off : Math.min(0, off);
+}
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36);
+const noDash = k => k.replace(/-/g, '');
+
+function buildICS() {
+  const stamp = new Date().toISOString().replace(/\.\d+Z$/, 'Z').replace(/[-:]/g, ''), from = today(), until = addDays(from, 730);
+  const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//We save//Nhac nho//VI', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:We save'];
+  const item = ({ uid, title, note, date, end, time, rrule, alarm, free }) => {
+    out.push('BEGIN:VEVENT', `UID:${uid}@wesave`, `DTSTAMP:${stamp}`, `SUMMARY:${icsText(title)}`);
+    if (time) { // local time, one hour long
+      const stop = toMin(time) + 60;
+      out.push(`DTSTART:${noDash(date)}T${time.replace(':', '')}00`,
+        `DTEND:${noDash(stop >= 1440 ? addDays(date, 1) : date)}T${pad(Math.floor(stop % 1440 / 60))}${pad(stop % 60)}00`);
+    } else out.push(`DTSTART;VALUE=DATE:${noDash(date)}`, `DTEND;VALUE=DATE:${noDash(addDays(end || date, 1))}`);
+    if (rrule) out.push(`RRULE:${rrule}`);
+    if (note) out.push(`DESCRIPTION:${icsText(note)}`);
+    if (free) out.push('TRANSP:TRANSPARENT');
+    out.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(title)}`, `TRIGGER:${icsDuration(alarm)}`, 'END:VALARM', 'END:VEVENT');
+  };
+  let events = 0, holidays = 0;
+  for (const e of state.events) {
+    const r = remindOf(e);
+    if (!r) continue;
+    const before = out.length, base = { title: e.title, time: e.time, alarm: alarmOffset(r, e.time ? toMin(e.time) : 0, !e.time),
+      note: [e.note, e.amount ? `Dự trù chi: ${money(e.amount)}` : ''].filter(Boolean).join('\n') };
+    if (e.repeat === 'none') { if (e.date >= from) item({ ...base, uid: e.id, date: e.date }); }
+    else if (e.repeat === 'month' ? Number(e.date.slice(8)) <= 28 : e.date.slice(5) !== '02-29') {
+      // repeats cleanly: one item that goes on for ever
+      let first = '';
+      for (let k = from, n = 0; n < 400 && !first; k = addDays(k, 1), n++) if (occursOn(e, k)) first = k;
+      if (first) item({ ...base, uid: e.id, date: first, rrule: e.repeat === 'year' ? 'FREQ=YEARLY' : 'FREQ=MONTHLY' });
+    } else for (let k = from; k <= until; k = addDays(k, 1)) if (occursOn(e, k)) item({ ...base, uid: `${e.id}-${k}`, date: k });
+    if (out.length > before) events++;
+  }
+  const hr = holidayRemind();
+  if (hr) for (const b of holidayBlocks(from, until, hr.scope)) {
+    item({ uid: `h-${b.start}-${hash(b.name)}`, title: b.name + (b.off ? ' (nghỉ lễ)' : ''), date: b.start, end: b.end, free: true,
+      note: b.tet ? '' : b.lunar ? `Âm lịch ${lunarText(b.start)}` : '', alarm: alarmOffset(hr, 0, true) });
+    holidays++;
+  }
+  out.push('END:VCALENDAR');
+  return { text: out.map(icsFold).join('\r\n') + '\r\n', events, holidays };
+}
+
+// The page leaves the file in a cache and the service worker serves it at we-save.ics with the
+// calendar content type, so that opening the link hands it to the Calendar app.
+async function prepareICS() {
+  const built = buildICS();
+  const cache = await caches.open('wesave-ics');
+  await cache.put('we-save.ics', new Response(built.text, { headers: { 'Content-Type': 'text/calendar; charset=utf-8' } }));
+  return built;
+}
+
+function exportSheet() {
+  const built = buildICS(), none = !built.events && !built.holidays;
+  const ready = !window.APP_PREVIEW && !!navigator.serviceWorker?.controller && 'caches' in window;
+  const s = openSheet(`${sheetHead('Đưa vào Lịch iPhone')}<div class="sheet-body">
+      <p>${none ? 'Chưa có gì để thêm. Hãy bật nhắc nhở cho sự kiện hoặc ngày lễ rồi thử lại.'
+        : `Sẽ thêm vào app Lịch <b>${built.events} sự kiện có nhắc</b>${built.holidays ? ` và <b>${built.holidays} ngày lễ</b>` : ''} của 2 năm tới.`}</p>
+      ${none ? '' : `<ol class="steps small"><li>Bấm “Mở trong app Lịch”.</li>
+        <li>Chọn lịch muốn thêm vào, nên tạo trước một lịch riêng tên “We save”, rồi bấm “Thêm tất cả”.</li>
+        <li>Muốn cập nhật sau này: xóa lịch “We save” trong app Lịch rồi thêm lại.</li></ol>
+      <p class="muted small">Báo nhắc do app Lịch phát nên vẫn kêu khi We save đã đóng. Hãy bật thông báo cho Lịch trong Cài đặt của iPhone.</p>`}
+    </div>
+    ${none ? '' : `<div class="sheet-foot">${ready ? '<a class="btn btn-primary btn-block" id="ics-link" target="_self" hidden>Mở trong app Lịch</a>'
+      : `<p class="muted small" style="text-align:center">${window.APP_PREVIEW ? 'Bản xem thử không thêm được vào Lịch. Bản cài trên iPhone có nút này.' : 'Hãy mở app thêm một lần khi có mạng rồi thử lại.'}</p>`}
+      <button type="button" class="btn btn-block" data-act="file">Lưu thành file .ics</button></div>`}`);
+  sheetActions(s, { file: () => deliverFile('we-save-nhac-nho.ics', built.text, 'text/calendar') });
+  if (ready && !none) prepareICS().then(() => {
+    const link = $('#ics-link', s);
+    link.href = `we-save.ics?t=${Date.now()}`;
+    link.hidden = false;
+  }).catch(() => { $('#ics-link', s)?.replaceWith(Object.assign(document.createElement('p'), { className: 'muted small', textContent: 'Không chuẩn bị được file. Hãy dùng nút lưu file bên dưới.' })); });
+}
+
+// ---------- settings sheet ----------
+const remindSummary = () => {
+  const r = state.meta.remind, part = (name, x) => `${name}: ${x.on ? (x.days === 0 ? 'đúng ngày' : `${x.days} ngày trước`) : 'tắt'}`;
+  return `${part('Sự kiện', r.events)} · ${part('Lễ', r.holidays)}`;
+};
+function remindSheet(done) {
+  const s = openSheet(`${sheetHead('Nhắc nhở')}<div class="sheet-body"></div>
+    <div class="sheet-foot"><button type="button" class="btn btn-primary btn-block" data-act="export">Đưa vào Lịch iPhone</button></div>`, { tall: true });
+  const fd = k => `${Number(k.slice(8))}/${Number(k.slice(5, 7))}`;
+  const example = r => { // the 18th of this month, as in "an event on the 18th, reminded the evening before"
+    const day = `${today().slice(0, 7)}-18`;
+    return `Ví dụ: sự kiện ngày ${fd(day)} sẽ nhắc lúc ${r.time} ${r.days ? `ngày ${fd(addDays(day, -r.days))}` : 'cùng ngày'}.`;
+  };
+  const block = (key, title, label, extra = '') => {
+    const x = state.meta.remind[key];
+    return `<span class="group-title">${title}</span><div class="group">
+      <button class="list-btn" data-act="toggle" data-k="${key}" role="switch" aria-checked="${x.on}"><span class="row-main"><span class="row-title">${label}</span></span><span class="switch ${x.on ? 'on' : ''}"></span></button>
+      ${x.on ? `${extra}<div class="opt-row"><span>Nhắc trước</span>${stepperHTML('step', x.days, ` data-k="${key}"`)}</div>
+        <div class="opt-row"><span>Vào lúc</span><input class="input" type="time" data-k="${key}" value="${x.time}" aria-label="Giờ nhắc"></div>
+        <p class="muted small" data-example="${key}" style="padding:8px 0 10px">${example(x)}</p>` : ''}</div>`;
+  };
+  const draw = () => {
+    $('.sheet-body', s).innerHTML = `<p class="muted small">App web không tự báo được khi đã đóng, nên nhắc nhở chạy qua app Lịch của iPhone: bật ở đây, rồi bấm “Đưa vào Lịch iPhone”. Khi mở We save, các nhắc nhở đã đến giờ cũng hiện ở Tổng quan.</p>
+      ${block('events', 'Sự kiện của bạn', 'Nhắc sự kiện')}
+      ${block('holidays', 'Ngày lễ', 'Nhắc ngày lễ', `<div class="opt-col"><span>Áp dụng cho</span>${seg('scope', [['off', 'Ngày nghỉ lễ'], ['all', 'Tất cả ngày lễ']], state.meta.remind.holidays.scope)}</div>`)}
+      <p class="muted small">Mỗi sự kiện cũng có thể nhắc riêng: mở sự kiện và chọn mục Nhắc nhở.</p>`;
+  };
+  const changed = () => { save(); draw(); done?.(); render(); };
+  draw();
+  sheetActions(s, {
+    toggle: el => { const x = state.meta.remind[el.dataset.k]; x.on = !x.on; changed(); },
+    step: el => { const x = state.meta.remind[el.dataset.k]; x.days = stepDays(x.days, Number(el.dataset.v)); changed(); },
+    scope: el => { state.meta.remind.holidays.scope = el.dataset.v; changed(); },
+    export: () => exportSheet(),
+  });
+  s.addEventListener('change', e => { // the time is kept without redrawing, so the picker stays put
+    const key = e.target.dataset?.k;
+    if (e.target.type !== 'time' || !key || !isTime(e.target.value)) return;
+    state.meta.remind[key].time = e.target.value;
+    save();
+    $(`[data-example="${key}"]`, s).textContent = example(state.meta.remind[key]);
+    done?.();
+    render();
+  });
 }
 // ---------- start ----------
 const VIEWS = { home: [homeBar, homeView], cal: [calendarBar, calendarView], ana: [analysisBar, analysisView], plan: [planBar, planView] };
@@ -1502,8 +1929,16 @@ function render() {
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
 }
+// where a sideways swipe means something: a card on the overview, analysis or plan page, or anywhere on the calendar
+function swipeZone(e) {
+  if (ui.tab === 'cal') return $('#view');
+  const card = e.target.closest('.tx-card, .cat-card, .plan-sum'), list = ui.tab === 'home' && $('.tx-card');
+  // the empty space under the transaction list counts as part of the list
+  return card || (list && e.clientY >= list.getBoundingClientRect().top ? list : null);
+}
 function swipeCard(dir, zone) {
-  if (zone.classList.contains('tx-card')) stepFilter(dir);
+  if (ui.tab === 'cal') goMonth(addMonths(ui.month, dir));
+  else if (zone.classList.contains('tx-card')) stepFilter(dir);
   else if (zone.classList.contains('cat-card')) setAnaType(dir > 0 ? 'income' : 'expense');
   else stepScenario(dir);
 }
@@ -1514,7 +1949,7 @@ function start() {
   actions($('#bar'), viewActions);
   actions($('#view'), viewActions);
   onSwipe($('#bar'), '[data-swipe]', (dir, zone) => viewActions[zone.dataset.swipe]({ dataset: { v: dir } }));
-  onSwipe($('#view'), '.tx-card, .cat-card, .plan-sum', swipeCard);
+  onSwipe($('#view'), swipeZone, swipeCard);
   bindPlanInputs($('#view'));
   bindImport(document.getElementById('importFile'));
   const addEntry = preset => txSheet(null, { ...(ui.tab === 'cal' ? { date: ui.day } : {}), ...preset });
@@ -1533,8 +1968,9 @@ function start() {
   document.addEventListener('touchstart', () => {}, { passive: true }); // lets :active work on iOS
   let seen = today();
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden || seen === today()) return;
-    seen = today(); ui.day = seen; ui.month = seen.slice(0, 7); render();
+    if (document.hidden) return;
+    if (seen !== today()) { seen = today(); ui.day = seen; ui.month = seen.slice(0, 7); render(); }
+    else if (ui.tab === 'home' && dueSig() !== shownDue) render(); // a reminder came due while the app was away
   });
   window.addEventListener('storage', e => { if (e.key === KEY) { load(); render(); } });
   render();
