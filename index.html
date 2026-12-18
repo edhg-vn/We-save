@@ -14,39 +14,54 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="wesave-180.png">
 <link rel="icon" href="wesave-192.png">
+<script>try{var m=JSON.parse(localStorage.getItem('sochitieu.v1')).meta,e=document.documentElement;if(m.theme==='light'||m.theme==='dark')e.setAttribute('data-app-theme',m.theme);if(m.palette&&/^[a-z]{2,12}$/.test(m.palette)&&m.palette!=='than')e.setAttribute('data-palette',m.palette)}catch(x){}</script>
 <style>
+:root,[data-palette="than"]{--l-bg:#F3F4F7;--l-surface:#FFFFFF;--l-surface-2:#EEF0F4;--l-line:#E3E6EC;--l-ink:#171B26;--l-ink-2:#596072;--l-ink-3:#6E7485;--l-accent:#1D2433;--l-on-accent:#FFFFFF;--l-brand:#0F8A6D;--l-brand-ink:#0B7A60;--l-income:#0F8A6D;--l-income-ink:#0B7A60;--l-expense:#E4572E;--l-expense-ink:#C2421B;--l-holiday:#D6336C;--l-holiday-ink:#C2255C;--d-bg:#0E1015;--d-surface:#171A20;--d-surface-2:#222630;--d-line:#2A2F3A;--d-ink:#EDEFF4;--d-ink-2:#AAB0BF;--d-ink-3:#7F8697;--d-accent:#EDEFF4;--d-on-accent:#12151C;--d-brand:#24A184;--d-brand-ink:#43C7A5;--d-income:#24A184;--d-income-ink:#43C7A5;--d-expense:#E8644A;--d-expense-ink:#FF8A6E;--d-holiday:#F06595;--d-holiday-ink:#FF8CB3;}
+[data-palette="giay"]{--l-bg:#F6F1E5;--l-surface:#FFFCF6;--l-surface-2:#EEE7D6;--l-line:#E3DAC3;--l-ink:#231911;--l-ink-2:#5E5044;--l-ink-3:#7B6D62;--l-accent:#2D2117;--l-on-accent:#FFFFFF;--l-brand:#5E84B4;--l-brand-ink:#456793;--l-income:#4E8A58;--l-income-ink:#397043;--l-expense:#D65640;--l-expense-ink:#B23D29;--l-holiday:#D94876;--l-holiday-ink:#B72F5E;--d-bg:#120E0A;--d-surface:#1C1813;--d-surface-2:#29231D;--d-line:#352D23;--d-ink:#F2EFE9;--d-ink-2:#B4AEA1;--d-ink-3:#8D8779;--d-accent:#F2EFE9;--d-on-accent:#312D25;--d-brand:#6B8FBD;--d-brand-ink:#89ABD7;--d-income:#5A9763;--d-income-ink:#76BC80;--d-expense:#DA624C;--d-expense-ink:#FD8E79;--d-holiday:#DE6385;--d-holiday-ink:#F88CA6;}
+[data-palette="tuongphan"]{--l-bg:#FFFFFF;--l-surface:#FFFFFF;--l-surface-2:#EBEBEB;--l-line:#8C8C8C;--l-ink:#000000;--l-ink-2:#2E2E2E;--l-ink-3:#4D4D4D;--l-accent:#000000;--l-on-accent:#FFFFFF;--l-brand:#0A3FA8;--l-brand-ink:#0A3FA8;--l-income:#00693A;--l-income-ink:#00693A;--l-expense:#B3001B;--l-expense-ink:#B3001B;--l-holiday:#9C0F62;--l-holiday-ink:#9C0F62;--d-bg:#000000;--d-surface:#0D0D0D;--d-surface-2:#1F1F1F;--d-line:#9A9A9A;--d-ink:#FFFFFF;--d-ink-2:#E3E3E3;--d-ink-3:#BDBDBD;--d-accent:#FFFFFF;--d-on-accent:#000000;--d-brand:#8CB8FF;--d-brand-ink:#8CB8FF;--d-income:#4FE0A0;--d-income-ink:#4FE0A0;--d-expense:#FF8D85;--d-expense-ink:#FF8D85;--d-holiday:#FF8FD0;--d-holiday-ink:#FF8FD0;}
+[data-palette="bien"]{--l-bg:#ECF5FD;--l-surface:#FEFEFF;--l-surface-2:#E2EFFB;--l-line:#D3E4F4;--l-ink:#0F1C2E;--l-ink-2:#455872;--l-ink-3:#61748C;--l-accent:#0069B5;--l-on-accent:#FFFFFF;--l-brand:#2389E2;--l-brand-ink:#006BB9;--l-income:#0F9272;--l-income-ink:#00775C;--l-expense:#E55131;--l-expense-ink:#C03717;--l-holiday:#E53975;--l-holiday-ink:#C62160;--d-bg:#060F1B;--d-surface:#0E1928;--d-surface-2:#15253A;--d-line:#182E4B;--d-ink:#ECEFF5;--d-ink-2:#A8B1BC;--d-ink-3:#7F8894;--d-accent:#89C3FF;--d-on-accent:#292E36;--d-brand:#3590E4;--d-brand-ink:#5DADFD;--d-income:#249C7C;--d-income-ink:#3EC29C;--d-expense:#E3593B;--d-expense-ink:#FF8D73;--d-holiday:#E75983;--d-holiday-ink:#FF88A6;}
+[data-palette="ngoc"]{--l-bg:#EBF7F2;--l-surface:#FDFFFE;--l-surface-2:#E0F2EA;--l-line:#D0E8DE;--l-ink:#07211A;--l-ink-2:#3C5D52;--l-ink-3:#5B7A6F;--l-accent:#007651;--l-on-accent:#FFFFFF;--l-brand:#2C966D;--l-brand-ink:#027853;--l-income:#528F54;--l-income-ink:#3E7541;--l-expense:#E1553D;--l-expense-ink:#BD3B26;--l-holiday:#E14076;--l-holiday-ink:#C22A61;--d-bg:#05110D;--d-surface:#0B1C16;--d-surface-2:#122922;--d-line:#13342A;--d-ink:#EAF1EE;--d-ink-2:#A3B3AD;--d-ink-3:#7B8C86;--d-accent:#84D1AD;--d-on-accent:#26312D;--d-brand:#41A179;--d-brand-ink:#63B992;--d-income:#5A975C;--d-income-ink:#77BE7A;--d-expense:#E05C45;--d-expense-ink:#FF8D77;--d-holiday:#E45D84;--d-holiday-ink:#FE89A6;}
+[data-palette="tim"]{--l-bg:#F7F1FB;--l-surface:#FFFEFF;--l-surface-2:#F2E8F9;--l-line:#E8DCF1;--l-ink:#22152B;--l-ink-2:#604F6E;--l-ink-3:#7C6C89;--l-accent:#8D47B2;--l-on-accent:#FFFFFF;--l-brand:#A862CF;--l-brand-ink:#8C4BB0;--l-income:#2A8F6B;--l-income-ink:#137555;--l-expense:#E05436;--l-expense-ink:#BB3B1E;--l-holiday:#E6424C;--l-holiday-ink:#C52A38;--d-bg:#120A18;--d-surface:#1E1425;--d-surface-2:#2B1E35;--d-line:#372544;--d-ink:#F1EEF3;--d-ink-2:#B2ABB8;--d-ink-3:#8B8491;--d-accent:#DBA3FD;--d-on-accent:#2F2B33;--d-brand:#AD6BD2;--d-brand-ink:#CD90F1;--d-income:#389A76;--d-income-ink:#50BF94;--d-expense:#E05D40;--d-expense-ink:#FF8B70;--d-holiday:#E85F61;--d-holiday-ink:#FF8886;}
+[data-palette="hoanghon"]{--l-bg:#FFF1E8;--l-surface:#FFFEFE;--l-surface-2:#FEE8DA;--l-line:#F7DBC9;--l-ink:#2C140F;--l-ink-2:#6F4D45;--l-ink-3:#8B6A62;--l-accent:#A94A00;--l-on-accent:#FFFFFF;--l-brand:#CC6526;--l-brand-ink:#AB4C06;--l-income:#039275;--l-income-ink:#00755D;--l-expense:#E54C58;--l-expense-ink:#C03241;--l-holiday:#D740A2;--l-holiday-ink:#B92B8A;--d-bg:#170C08;--d-surface:#231510;--d-surface-2:#321F18;--d-line:#41261D;--d-ink:#F4EDEB;--d-ink-2:#BAABA6;--d-ink-3:#93837F;--d-accent:#FDA578;--d-on-accent:#352B28;--d-brand:#D06D35;--d-brand-ink:#EF915E;--d-income:#1E9C7E;--d-income-ink:#38C09E;--d-expense:#E4545D;--d-expense-ink:#FF8A8C;--d-holiday:#DB5DAB;--d-holiday-ink:#F587C8;}
+[data-palette="bachha"]{--l-bg:#E7FBF5;--l-surface:#FAFFFD;--l-surface-2:#D8F6EC;--l-line:#C6EDE1;--l-ink:#08201F;--l-ink-2:#3E5C5A;--l-ink-3:#5D7A77;--l-accent:#187363;--l-on-accent:#FFFFFF;--l-brand:#429584;--l-brand-ink:#257667;--l-income:#558F5E;--l-income-ink:#41754A;--l-expense:#D95E4D;--l-expense-ink:#B54436;--l-holiday:#D84E78;--l-holiday-ink:#BA3963;--d-bg:#07120F;--d-surface:#0E1C19;--d-surface-2:#152924;--d-line:#18342E;--d-ink:#E9F1F0;--d-ink-2:#A3B4B2;--d-ink-3:#7A8C8A;--d-accent:#8DCDBE;--d-on-accent:#253030;--d-brand:#509C8C;--d-brand-ink:#71B7A7;--d-income:#5C9665;--d-income-ink:#7ABC84;--d-expense:#D86453;--d-expense-ink:#FA907F;--d-holiday:#DB6686;--d-holiday-ink:#F68FA8;}
+[data-palette="kem"]{--l-bg:#FBF5DB;--l-surface:#FFFEF9;--l-surface-2:#F8EEC7;--l-line:#EFE1AE;--l-ink:#251904;--l-ink-2:#655438;--l-ink-3:#817156;--l-accent:#866000;--l-on-accent:#FFFFFF;--l-brand:#A87E24;--l-brand-ink:#876200;--l-income:#588E5A;--l-income-ink:#437445;--l-expense:#DA5B4F;--l-expense-ink:#B54137;--l-holiday:#D94B78;--l-holiday-ink:#BB3762;--d-bg:#130F07;--d-surface:#1D190E;--d-surface-2:#2A2415;--d-line:#352D18;--d-ink:#F2EFE9;--d-ink-2:#B6AFA3;--d-ink-3:#8F877B;--d-accent:#DBB878;--d-on-accent:#322D25;--d-brand:#AD8533;--d-brand-ink:#C9A35B;--d-income:#5F9661;--d-income-ink:#7DBC7F;--d-expense:#D96255;--d-expense-ink:#FC8E81;--d-holiday:#DD6586;--d-holiday-ink:#F68DA6;}
+[data-palette="lavender"]{--l-bg:#F4F3FF;--l-surface:#FEFDFF;--l-surface-2:#EDEAFF;--l-line:#E2DDFF;--l-ink:#1A192E;--l-ink-2:#545371;--l-ink-3:#70708D;--l-accent:#665DA4;--l-on-accent:#FFFFFF;--l-brand:#837BC5;--l-brand-ink:#685FA3;--l-income:#3C8E6E;--l-income-ink:#287558;--l-expense:#D75C4B;--l-expense-ink:#B24234;--l-holiday:#D05095;--l-holiday-ink:#B13B7C;--d-bg:#0F0D1A;--d-surface:#191726;--d-surface-2:#252237;--d-line:#2E2947;--d-ink:#EEEEF4;--d-ink-2:#AEAEBC;--d-ink-3:#878795;--d-accent:#BAB5F4;--d-on-accent:#2D2D36;--d-brand:#8981C8;--d-brand-ink:#A7A1E5;--d-income:#469878;--d-income-ink:#62BF99;--d-expense:#D86453;--d-expense-ink:#FA907F;--d-holiday:#D4689F;--d-holiday-ink:#EE8FBD;}
+[data-palette="hongphan"]{--l-bg:#FFF1F4;--l-surface:#FFFDFD;--l-surface-2:#FFE7EB;--l-line:#FFD6DE;--l-ink:#2A1518;--l-ink-2:#6D4E53;--l-ink-3:#896B6F;--l-accent:#A64662;--l-on-accent:#FFFFFF;--l-brand:#C5617D;--l-brand-ink:#A54964;--l-income:#418E69;--l-income-ink:#2D7553;--l-expense:#D6602D;--l-expense-ink:#B2450F;--l-holiday:#A064DB;--l-holiday-ink:#854CBB;--d-bg:#170C0E;--d-surface:#221518;--d-surface-2:#321F23;--d-line:#3F262C;--d-ink:#F4EDEE;--d-ink-2:#BCABAD;--d-ink-3:#958486;--d-accent:#F7A1B6;--d-on-accent:#342A2B;--d-brand:#C96A83;--d-brand-ink:#EA8EA5;--d-income:#4B9872;--d-income-ink:#66BD91;--d-expense:#D76738;--d-expense-ink:#F89269;--d-holiday:#A877DC;--d-holiday-ink:#C49AF3;}
+[data-palette="rung"]{--l-bg:#EAF5EA;--l-surface:#F9FEF9;--l-surface-2:#DFEFDF;--l-line:#D0E5D0;--l-ink:#0D2114;--l-ink-2:#415B49;--l-ink-3:#5E7766;--l-accent:#2F7346;--l-on-accent:#FFFFFF;--l-brand:#4E9162;--l-brand-ink:#337348;--l-income:#618A4A;--l-income-ink:#4C7137;--l-expense:#DB573A;--l-expense-ink:#B73E23;--l-holiday:#DD4677;--l-holiday-ink:#BC2E5F;--d-bg:#081009;--d-surface:#101A12;--d-surface-2:#18271B;--d-line:#1D3222;--d-ink:#EBF1ED;--d-ink-2:#A4B1A8;--d-ink-3:#7D8A81;--d-accent:#97CDA5;--d-on-accent:#28302A;--d-brand:#5D9D6F;--d-brand-ink:#7AB589;--d-income:#6B9453;--d-income-ink:#8ABA6F;--d-expense:#DC6045;--d-expense-ink:#FD8C72;--d-holiday:#E06185;--d-holiday-ink:#FA8AA6;}
+[data-palette="dat"]{--l-bg:#F7EEE7;--l-surface:#FFFCF9;--l-surface-2:#F2E5DB;--l-line:#E8D7CA;--l-ink:#29170C;--l-ink-2:#674D3E;--l-ink-3:#836A5B;--l-accent:#9F5023;--l-on-accent:#FFFFFF;--l-brand:#BF6C41;--l-brand-ink:#9B5027;--l-income:#498B59;--l-income-ink:#347044;--l-expense:#DA5251;--l-expense-ink:#B53739;--l-holiday:#BF4FB9;--l-holiday-ink:#A1389B;--d-bg:#140D08;--d-surface:#1F1610;--d-surface-2:#2D2118;--d-line:#39291D;--d-ink:#F4EEEA;--d-ink-2:#B9ABA4;--d-ink-3:#92847C;--d-accent:#F2AB88;--d-on-accent:#352C27;--d-brand:#C4754D;--d-brand-ink:#E29670;--d-income:#559765;--d-income-ink:#71BD82;--d-expense:#DD5D5A;--d-expense-ink:#FF8B85;--d-holiday:#C869C1;--d-holiday-ink:#E18FDA;}
+[data-palette="suong"]{--l-bg:#E8F2F5;--l-surface:#F7FDFE;--l-surface-2:#DDEDF1;--l-line:#CCE2E7;--l-ink:#0A1F26;--l-ink-2:#3E5863;--l-ink-3:#5C747E;--l-accent:#316E7A;--l-on-accent:#FFFFFF;--l-brand:#518D99;--l-brand-ink:#366F7A;--l-income:#388E6D;--l-income-ink:#247457;--l-expense:#D55A3E;--l-expense-ink:#B24027;--l-holiday:#D94B78;--l-holiday-ink:#B7335F;--d-bg:#061013;--d-surface:#0E1A1D;--d-surface-2:#16262B;--d-line:#193137;--d-ink:#EAF0F3;--d-ink-2:#A2B1B8;--d-ink-3:#798990;--d-accent:#97C7D1;--d-on-accent:#253034;--d-brand:#5E96A2;--d-brand-ink:#7CB0BB;--d-income:#449977;--d-income-ink:#5DBD96;--d-expense:#D96449;--d-expense-ink:#FA8F76;--d-holiday:#DD6586;--d-holiday-ink:#F68DA6;}
+[data-palette="amoled"]{--l-bg:#FFFFFF;--l-surface:#F5F5F6;--l-surface-2:#E7E7EC;--l-line:#D8D8DE;--l-ink:#1B1B20;--l-ink-2:#525259;--l-ink-3:#6E6E75;--l-accent:#23232A;--l-on-accent:#FFFFFF;--l-brand:#008F95;--l-brand-ink:#007176;--l-income:#218E6E;--l-income-ink:#007356;--l-expense:#DB5032;--l-expense-ink:#B73719;--l-holiday:#E03E75;--l-holiday-ink:#BE255D;--d-bg:#000000;--d-surface:#0E0E11;--d-surface-2:#1B1B20;--d-line:#26262C;--d-ink:#EEEFF3;--d-ink-2:#A4A5AF;--d-ink-3:#7F7F89;--d-accent:#EEEFF3;--d-on-accent:#2D2D34;--d-brand:#199FA5;--d-brand-ink:#46B1B6;--d-income:#329B7A;--d-income-ink:#47BC96;--d-expense:#E05D40;--d-expense-ink:#F88267;--d-holiday:#E45D84;--d-holiday-ink:#F984A2;}
+[data-palette="nuadem"]{--l-bg:#EDF2FF;--l-surface:#FDFEFF;--l-surface-2:#E3EBFF;--l-line:#D4DFFB;--l-ink:#131B31;--l-ink-2:#495574;--l-ink-3:#64708F;--l-accent:#4860BE;--l-on-accent:#FFFFFF;--l-brand:#647EE0;--l-brand-ink:#4A61BA;--l-income:#1D9072;--l-income-ink:#00765B;--l-expense:#E05436;--l-expense-ink:#BA391C;--l-holiday:#E14076;--l-holiday-ink:#C12860;--d-bg:#050A1E;--d-surface:#0C142D;--d-surface-2:#141F42;--d-line:#192758;--d-ink:#EDEFF5;--d-ink-2:#A7ACB9;--d-ink-3:#7F8592;--d-accent:#A4BBFF;--d-on-accent:#2A2E36;--d-brand:#6B85E2;--d-brand-ink:#86A1F9;--d-income:#2E9B7C;--d-income-ink:#43BD99;--d-expense:#E05D40;--d-expense-ink:#FE876C;--d-holiday:#E45D84;--d-holiday-ink:#FA85A3;}
+[data-palette="tet"]{--l-bg:#FBF1E4;--l-surface:#FFFDFC;--l-surface-2:#F8E8D5;--l-line:#EFDAC2;--l-ink:#2E1211;--l-ink-2:#724B48;--l-ink-3:#8E6865;--l-accent:#BB3538;--l-on-accent:#FFFFFF;--l-brand:#A77E17;--l-brand-ink:#846100;--l-income:#488E59;--l-income-ink:#337344;--l-expense:#D45E00;--l-expense-ink:#A94A00;--l-holiday:#D84497;--l-holiday-ink:#B72C7D;--d-bg:#190909;--d-surface:#261112;--d-surface-2:#371B1C;--d-line:#472022;--d-ink:#F4EDEC;--d-ink-2:#BBAAA8;--d-ink-3:#948381;--d-accent:#E9BD63;--d-on-accent:#362B2A;--d-brand:#AD852C;--d-brand-ink:#C8A355;--d-income:#529863;--d-income-ink:#6CBC7E;--d-expense:#DB640E;--d-expense-ink:#FA8F54;--d-holiday:#DB5FA1;--d-holiday-ink:#F488BD;}
+[data-palette="sen"]{--l-bg:#FFEFF4;--l-surface:#FFFEFE;--l-surface-2:#FEE5ED;--l-line:#F8D6E2;--l-ink:#291420;--l-ink-2:#6B4C5D;--l-ink-3:#876979;--l-accent:#B23778;--l-on-accent:#FFFFFF;--l-brand:#46936A;--l-brand-ink:#29734E;--l-income:#4B8E57;--l-income-ink:#387443;--l-expense:#DD561F;--l-expense-ink:#B83E00;--l-holiday:#9B61EA;--l-holiday-ink:#8149C9;--d-bg:#180A0F;--d-surface:#231319;--d-surface-2:#331D25;--d-line:#41232F;--d-ink:#F3EDF0;--d-ink-2:#B8AAB1;--d-ink-3:#91838A;--d-accent:#FF98C7;--d-on-accent:#32292E;--d-brand:#569E76;--d-brand-ink:#73B690;--d-income:#559860;--d-income-ink:#6FBC7B;--d-expense:#DE602F;--d-expense-ink:#FF8C64;--d-holiday:#A376E9;--d-holiday-ink:#BF9AFE;}
+:root,.pv{--bg:var(--l-bg);--surface:var(--l-surface);--surface-2:var(--l-surface-2);--line:var(--l-line);--ink:var(--l-ink);--ink-2:var(--l-ink-2);--ink-3:var(--l-ink-3);--accent:var(--l-accent);--on-accent:var(--l-on-accent);--brand:var(--l-brand);--brand-ink:var(--l-brand-ink);--income:var(--l-income);--income-ink:var(--l-income-ink);--expense:var(--l-expense);--expense-ink:var(--l-expense-ink);--holiday:var(--l-holiday);--holiday-ink:var(--l-holiday-ink);--star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --toast-act:#F2B100;
+--shadow:0 1px 2px rgba(23,27,38,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]),:root:not([data-theme="light"]) .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--accent:var(--d-accent);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
+--shadow:none;
+color-scheme:dark}}
+:root[data-theme="dark"],:root[data-theme="dark"] .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--accent:var(--d-accent);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
+--shadow:none;
+color-scheme:dark;}
+:root[data-app-theme="light"],:root[data-app-theme="light"] .pv{--bg:var(--l-bg);--surface:var(--l-surface);--surface-2:var(--l-surface-2);--line:var(--l-line);--ink:var(--l-ink);--ink-2:var(--l-ink-2);--ink-3:var(--l-ink-3);--accent:var(--l-accent);--on-accent:var(--l-on-accent);--brand:var(--l-brand);--brand-ink:var(--l-brand-ink);--income:var(--l-income);--income-ink:var(--l-income-ink);--expense:var(--l-expense);--expense-ink:var(--l-expense-ink);--holiday:var(--l-holiday);--holiday-ink:var(--l-holiday-ink);--star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --toast-act:#F2B100;
+--shadow:0 1px 2px rgba(23,27,38,.06);
+color-scheme:light;}
+:root[data-app-theme="dark"],:root[data-app-theme="dark"] .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--accent:var(--d-accent);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
+--shadow:none;
+color-scheme:dark;}
 /* We save: one phone-width column, a solid top bar, bottom tabs, sheets for every edit */
 :root{
-  --bg:#F3F4F7; --surface:#FFFFFF; --surface-2:#EEF0F4; --line:#E3E6EC;
-  --ink:#171B26; --ink-2:#596072; --ink-3:#868D9E;
-  --accent:#1D2433; --on-accent:#FFFFFF;
-  --income:#0F8A6D; --income-ink:#0B7A60; --expense:#E4572E; --expense-ink:#C2421B;
-  --star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --holiday:#D6336C; --holiday-ink:#C2255C;
-  --shadow:0 1px 2px rgba(23,27,38,.06);
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --num:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E1015; --surface:#171A20; --surface-2:#222630; --line:#2A2F3A;
-  --ink:#EDEFF4; --ink-2:#AAB0BF; --ink-3:#7F8697;
-  --accent:#EDEFF4; --on-accent:#12151C;
-  --income:#24A184; --income-ink:#43C7A5; --expense:#E8644A; --expense-ink:#FF8A6E;
-  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --holiday:#F06595; --holiday-ink:#FF8CB3; --shadow:none; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#0E1015; --surface:#171A20; --surface-2:#222630; --line:#2A2F3A;
-  --ink:#EDEFF4; --ink-2:#AAB0BF; --ink-3:#7F8697;
-  --accent:#EDEFF4; --on-accent:#12151C;
-  --income:#24A184; --income-ink:#43C7A5; --expense:#E8644A; --expense-ink:#FF8A6E;
-  --star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --holiday:#F06595; --holiday-ink:#FF8CB3; --shadow:none; color-scheme:dark;
-}
+/* the color tokens (:root, dark mode, data-app-theme) are generated from themes.css and placed before this file */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--body);min-height:100%;display:flex;flex-direction:column}
 html.sheet-open{overflow:hidden} /* not on body too: that would unstick the top bar */
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--income);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 [hidden]{display:none!important}
 svg{flex:none;display:block}
 
@@ -65,7 +80,7 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 
 .page-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px}
 .page-title{font-size:26px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.brand span{color:var(--income-ink)}
+.brand span{color:var(--brand-ink)}
 .head-actions{display:flex;align-items:center;gap:8px}
 .page-head .seg{width:150px}
 .icon-btn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2)}
@@ -86,7 +101,7 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 .card{background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .section-head h2{font-size:15px;font-weight:650}
-.link-btn{font-size:14px;font-weight:600;color:var(--income-ink);padding:4px 2px}
+.link-btn{font-size:14px;font-weight:600;color:var(--brand-ink);padding:4px 2px}
 .muted{color:var(--ink-3)}
 .small{font-size:13px}
 
@@ -112,7 +127,7 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 
 .badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
 .meter{height:7px;border-radius:99px;background:var(--surface-2);overflow:hidden}
-.meter span{display:block;height:100%;border-radius:99px;background:var(--income);transition:width .35s ease}
+.meter span{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .35s ease}
 .meter.warn span{background:var(--warn)} .meter.over span{background:var(--expense)}
 .status{font-size:12px;color:var(--ink-3)}
 .status.warn{color:var(--warn-ink);font-weight:600} .status.over{color:var(--expense-ink);font-weight:600}
@@ -140,7 +155,7 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
   background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 4px)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--ink-3);min-height:48px;justify-content:center}
-.tab.on{color:var(--ink)}
+.tab.on{color:var(--accent)}
 .fab{justify-self:center;width:54px;height:54px;border-radius:18px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin-bottom:2px;touch-action:none}
 .fab:active{transform:scale(.94)}
 @media (min-width:520px){.tabbar{left:50%;width:520px;margin-left:-260px;border-radius:18px 18px 0 0}}
@@ -230,7 +245,7 @@ summary{color:var(--ink-2);cursor:pointer;padding:4px 0}
 .grab{position:absolute;top:4px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:color-mix(in srgb,var(--ink-3) 40%,transparent)}
 .sheet-head h3{text-align:center;font-size:16px}
 .sheet-head>button{min-height:40px;font-weight:600;color:var(--ink-2);text-align:left;padding:0 4px}
-.sheet-head>button.strong{color:var(--income-ink);font-weight:700;text-align:right}
+.sheet-head>button.strong{color:var(--brand-ink);font-weight:700;text-align:right}
 .sheet-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 16px 16px;display:flex;flex-direction:column;gap:14px}
 .sheet-body>*{flex:none}
 .sheet-foot{padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
@@ -255,14 +270,14 @@ textarea.input{resize:none;min-height:84px}
 .keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .key{min-height:clamp(48px,7.6vh,62px);border-radius:14px;background:var(--surface-2);font:600 27px var(--num);display:grid;place-items:center;-webkit-touch-callout:none}
 .key[data-key="000"]{font-size:23px}
-.key.op{font-size:31px;background:color-mix(in srgb,var(--income) 14%,transparent);color:var(--income-ink)}
+.key.op{font-size:31px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand-ink)}
 .key:active{filter:brightness(.86);transform:scale(.97)}
 @media (max-height:700px){.amount-value{font-size:30px}.amount-sub{min-height:30px}.pick .badge{width:32px;height:32px;border-radius:10px}.pick{padding:3px 0;gap:2px}
   .sheet-body.compact{gap:8px;padding-bottom:8px}.sheet-body.compact .input{min-height:38px;padding-block:5px}
   .key{min-height:47px}.pick-grid{gap:4px}.sheet-head{padding-top:11px;padding-bottom:0}}
 .switch{width:46px;height:28px;border-radius:99px;background:var(--ink-3);position:relative;flex:none;transition:background .2s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
-.switch.on{background:var(--income)}
+.switch.on{background:var(--brand)}
 .switch.on::after{transform:translateX(18px)}
 .sheet-body.compact{gap:10px}
 html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
@@ -292,7 +307,7 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 
 #toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:50;display:flex;justify-content:center;pointer-events:none}
 .toast-in{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:14px;max-width:488px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:up .22s ease}
-.toast-in button{font-weight:800;color:var(--star);white-space:nowrap}
+.toast-in button{font-weight:800;color:var(--toast-act);white-space:nowrap}
 @keyframes up{from{transform:translateY(8px);opacity:0}}
 .plan-expr{font-size:12px;color:var(--ink-3);text-align:right;padding:0 36px 2px 0;overflow-wrap:anywhere}
 .sheet{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
@@ -307,9 +322,9 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 .picker .month-nav{background:var(--surface-2);box-shadow:none}
 .m-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .m-cell{position:relative;min-height:54px;border-radius:12px;background:var(--surface-2);font-weight:600;font-variant-numeric:tabular-nums}
-.m-cell.now{box-shadow:inset 0 0 0 1.5px var(--income)}
+.m-cell.now{box-shadow:inset 0 0 0 1.5px var(--brand)}
 .m-cell.on{background:var(--accent);color:var(--on-accent)}
-.m-cell .dot{position:absolute;bottom:7px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--income)}
+.m-cell .dot{position:absolute;bottom:7px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--brand)}
 .m-cell.on .dot{background:var(--on-accent)}
 
 .from-right{animation:from-right .24s cubic-bezier(.32,.72,0,1)}
@@ -318,6 +333,64 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 @keyframes from-right{from{transform:translateX(28px);opacity:.2}}
 @keyframes from-left{from{transform:translateX(-28px);opacity:.2}}
 @keyframes fade-in{from{opacity:0}}
+
+/* colour concept picker: each card is a tiny app drawn with that concept's own colours (.pv follows its data-palette) */
+.pal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.pal{display:block;min-width:0;text-align:left;padding:6px 6px 10px;border-radius:19px;background:var(--surface-2);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
+.pal.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.pal-name{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 6px 0;font-size:14.5px}
+.pal-check{display:grid;color:var(--accent);min-height:16px}
+.pal-desc{display:block;padding:1px 6px 0;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{position:relative;display:block;height:108px;border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);line-height:1.2;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+.pv-title{position:absolute;left:9px;top:7px;font-size:10.5px;font-weight:800;letter-spacing:-.01em}
+.pv-title b{color:var(--brand-ink)}
+.pv-card{position:absolute;left:8px;right:8px;top:25px;bottom:30px;display:block;padding:8px 9px;border-radius:10px;background:var(--surface);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.pv-num{display:block;font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.pv-meter{display:block;height:4px;margin:7px 0 6px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.pv-meter i{display:block;height:100%;width:62%;border-radius:9px;background:var(--brand)}
+.pv-split{display:flex;justify-content:space-between;font-size:8.5px}
+.pv-split b{font-weight:700}
+.pv-tabs{position:absolute;left:0;right:0;bottom:0;height:23px;display:flex;align-items:center;justify-content:space-evenly;background:var(--surface);box-shadow:0 -1px 0 var(--line)}
+.pv-tabs i{width:9px;height:9px;border-radius:3px;background:var(--ink-3);opacity:.55}
+.pv-tabs i:first-child{background:var(--accent);opacity:1}
+.pv-tabs u{width:20px;height:20px;margin-top:-9px;border-radius:7px;background:var(--accent)}
+.pv-dots{display:flex;flex:none;margin-right:6px}
+.pv-dots i{width:16px;height:16px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--surface),inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.pv-dots i:first-child{margin-left:0}
+
+/* quick entry: the notes used most (under the amount, and as matches while typing a note), date stepper, duplicate */
+.chips.quick{flex:1;min-width:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;margin:0 -16px;padding:1px 16px} /* runs to the sheet edges, so the chip that is cut off shows it scrolls */
+.sheet.typing .chips.quick{visibility:hidden} /* the matches above the note take over while typing */
+.chips.quick::-webkit-scrollbar,.sugg::-webkit-scrollbar{display:none}
+.chips.quick>:first-child{margin-left:auto}.chips.quick>:last-child{margin-right:auto}
+.chip.fav{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:210px;font:600 13px var(--body);color:var(--ink)}
+.chip.fav span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.fav small{font:500 12px var(--num);color:var(--ink-3)}
+.fav-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.chip.fav:active{filter:brightness(.9)}
+.sugg{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;margin:0 -16px;padding:1px 16px}
+.sheet.typing .sugg:not(:empty){display:flex}
+.when{display:grid;grid-template-columns:36px minmax(0,1fr) 36px minmax(0,.62fr);gap:6px}
+.step-btn{border-radius:12px;background:var(--surface-2);color:var(--ink-2);display:grid;place-items:center}
+.step-btn:active{filter:brightness(.9)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* search sheet */
+.search-top{padding:4px 16px 8px;display:flex;flex-direction:column;gap:8px}
+.search-box{position:relative;display:block}
+.search-box>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+.search-box .input{padding-left:38px;padding-right:40px}
+.clear-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;color:var(--ink-3);border-radius:10px}
+.search-sum{display:flex;flex-wrap:wrap;gap:2px 12px;min-height:20px;align-items:baseline}
+.search-sum b{font-weight:650}
+
+/* overview card: hide the amounts, one line about the month's pace */
+.sum-card{position:relative}
+.eye{position:absolute;top:6px;right:6px}
+.eye[aria-pressed="true"]{color:var(--brand-ink)}
+.masked .balance-value,.masked .split b{color:var(--ink-3);letter-spacing:.06em}
+.insight{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -335,6 +408,7 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 <script>
 (() => {
 'use strict';
+const PALETTE_META = {"groups":[["basic","Cơ bản"],["vivid","Tươi sáng"],["pastel","Pastel"],["nature","Thiên nhiên"],["night","Về đêm"],["festive","Lễ hội"]],"list":[["than","Than đá","basic","Xám lạnh, gọn gàng"],["giay","Giấy & mực","basic","Giấy ấm, chữ như mực in"],["tuongphan","Tương phản cao","basic","Đen trắng, rõ nhất"],["bien","Biển xanh","vivid","Xanh dương trong trẻo"],["ngoc","Ngọc lục bảo","vivid","Xanh ngọc sang trọng"],["tim","Tím Huế","vivid","Tím sâu, dịu mắt"],["hoanghon","Hoàng hôn","vivid","Cam san hô, ấm áp"],["bachha","Bạc hà","pastel","Xanh bạc hà mát mắt"],["kem","Kem bơ","pastel","Vàng kem bơ, mềm mại"],["lavender","Lavender","pastel","Tím nhạt, nhẹ nhàng"],["hongphan","Hồng phấn","pastel","Hồng phấn ngọt ngào"],["rung","Rừng thông","nature","Xanh thông, trầm tĩnh"],["dat","Đất nung","nature","Nâu đất nung mộc mạc"],["suong","Sương núi","nature","Xám xanh sương sớm"],["amoled","Đen tuyền","night","Nền đen thật"],["nuadem","Nửa đêm","night","Xanh đêm sâu thẳm"],["tet","Tết","festive","Đỏ đô và vàng đồng"],["sen","Sen hồng","festive","Hồng sen, xanh lá sen"]]};
 // ---------- dates ----------
 const pad = n => String(n).padStart(2, '0');
 const dkey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -364,10 +438,12 @@ function short(n) {
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+// lower case without accents, so "com trua" finds "Cơm trưa" (đ is a letter of its own, not an accented d)
+const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 
 // ---------- calculator used by the keypad ----------
 const OPS = '+−×÷';
-const APP_VERSION = '4';
+const APP_VERSION = '5';
 // Auto-thousands: when every number in a term is under 1.000, one of them (the largest
 // that is not a divisor) counts as thousands. 50 → 50000, 35×22 → 35000×22, 100000+50 → 100000+50000.
 function expandExpr(expr, auto) {
@@ -426,7 +502,10 @@ const DEFAULT_CATS = [
 const remindDefaults = () => ({ events: { on: false, days: 1, time: '20:00' }, holidays: { on: false, days: 1, time: '20:00', scope: 'off' } });
 const emptyState = () => ({
   v: 1, tx: [], events: [], cats: DEFAULT_CATS.map(c => ({ ...c })),
-  limits: { total: 0, cats: {} }, plans: {}, meta: { lastBackup: 0, lastCat: {}, remind: remindDefaults(), seen: {} },
+  limits: { total: 0, cats: {} }, plans: {},
+  // theme: 'auto' follows the iPhone, or 'light' / 'dark'; palette: the colour concept (id from PALETTE_META);
+  // showHolidays: holiday marks on the calendar and in reminders; hide: amounts on the Overview card are masked
+  meta: { lastBackup: 0, lastCat: {}, remind: remindDefaults(), seen: {}, theme: 'auto', palette: 'than', showHolidays: true, hide: false },
 });
 
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
@@ -474,11 +553,17 @@ function normalize(d) {
   s.meta.remind = { events: cleanRemind(remind?.events, base.events), holidays: cleanRemind(remind?.holidays, base.holidays) };
   s.meta.remind.holidays.scope = remind?.holidays?.scope === 'all' ? 'all' : 'off';
   s.meta.seen = { ...(d.meta?.seen || {}) };
+  s.meta.theme = ['light', 'dark'].includes(d.meta?.theme) ? d.meta.theme : 'auto';
+  s.meta.palette = PALETTE_META.list.some(p => p[0] === d.meta?.palette) ? d.meta.palette : 'than';
+  s.meta.showHolidays = d.meta?.showHolidays !== false;
+  s.meta.hide = d.meta?.hide === true;
   return s;
 }
 
 let state = emptyState();
+let monthIndex = null; // see indexed() below
 function load() {
+  monthIndex = null;
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch (e) { return false; }
   if (!raw) return false;
@@ -486,16 +571,100 @@ function load() {
   try { localStorage.setItem(KEY + '.broken', raw); } catch (e) { /* storage full */ }
   return false;
 }
-function save() {
+// Writing the whole book takes long once it holds thousands of entries, so save() only marks it changed and the write
+// follows a moment later, once the sheet has slid away: a tap never waits for it. Several saves in a row become one
+// write, and leaving the app writes at once.
+let dirty = false, queued = false;
+function flush() {
+  queued = false;
+  if (!dirty) return;
+  dirty = false;
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { toast('Không lưu được dữ liệu. Hãy xuất file sao lưu ngay.'); }
 }
+function save() {
+  monthIndex = null;
+  dirty = true;
+  if (queued) return;
+  queued = true;
+  setTimeout(flush, 350);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+window.addEventListener('pagehide', flush);
 
 // ---------- queries ----------
 const catsOf = type => state.cats.filter(c => c.type === type);
 const catById = (id, type = 'expense') => state.cats.find(c => c.id === id) || { id: '', type, name: 'Khác', icon: 'dots', color: '#7A8294' };
-const newestFirst = (a, b) => (b.date + b.time).localeCompare(a.date + a.time);
-const txIn = prefix => state.tx.filter(t => t.date.startsWith(prefix));
+// Dates and times are fixed-width text, so plain string order is time order (and far faster than localeCompare).
+const newestFirst = (a, b) => a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.time < b.time ? 1 : a.time > b.time ? -1 : 0;
+
+// Entries grouped by month, newest first. Built once, dropped by save() and load(); callers only read the lists.
+const EMPTY = Object.freeze([]);
+function indexed() {
+  const tx = state.tx;
+  if (monthIndex && monthIndex.src === tx && monthIndex.n === tx.length) return monthIndex;
+  const months = new Map();
+  let samples = 0;
+  for (const t of tx) {
+    const k = t.date.slice(0, 7), list = months.get(k);
+    if (list) list.push(t); else months.set(k, [t]);
+    if (t.sample) samples++;
+  }
+  return (monthIndex = { src: tx, n: tx.length, months, ordered: new Set(), samples, years: new Map(), all: null });
+}
+// prefix: 'YYYY-MM' for a month, 'YYYY' for a year
+function monthList(ix, k) { // a month's entries are put in order the first time they are asked for
+  const list = ix.months.get(k);
+  if (list && !ix.ordered.has(k)) { list.sort(newestFirst); ix.ordered.add(k); }
+  return list;
+}
+function txIn(prefix) {
+  const ix = indexed();
+  if (prefix.length === 7) return monthList(ix, prefix) || EMPTY;
+  if (prefix.length !== 4) return state.tx.filter(t => t.date.startsWith(prefix)).sort(newestFirst);
+  let year = ix.years.get(prefix);
+  if (!year) {
+    const parts = [];
+    for (let m = 12; m >= 1; m--) { const part = monthList(ix, `${prefix}-${pad(m)}`); if (part) parts.push(part); }
+    ix.years.set(prefix, year = [].concat(...parts));
+  }
+  return year;
+}
+const txOn = day => txIn(day.slice(0, 7)).filter(t => t.date === day);
+const txMonths = () => [...indexed().months.keys()];
+function allTx() { // everything, newest first
+  const ix = indexed();
+  return ix.all || (ix.all = [].concat(...txMonths().sort().reverse().map(k => monthList(ix, k))));
+}
+// The notes a person logs again and again, with the category they usually go in and the latest amount.
+// Reads only the latest entries (newest month first), so it stays quick however long the book grows.
+// Returns [{ note, key, cat, amount, n }]: most used first, the most recent first among equals.
+// A note without accents, capitals or extra spaces: entries sharing it are "the same thing" to the quick-entry chips.
+// Kept per entry object (an edit makes a new object), so opening the sheet again costs nothing.
+const noteKeys = new WeakMap();
+const noteKey = t => { let k = noteKeys.get(t); if (k === undefined) noteKeys.set(t, k = fold(t.note).replace(/\s+/g, ' ').trim()); return k; };
+function favourites(type) {
+  const ix = indexed(), groups = new Map();
+  let seen = 0;
+  for (const mk of txMonths().sort().reverse()) {
+    for (const t of monthList(ix, mk)) {
+      const key = t.type === type && t.note ? noteKey(t) : '';
+      if (!key) continue;
+      let g = groups.get(key);
+      if (!g) groups.set(key, g = { note: t.note, key, cat: t.cat, amount: t.amount, n: 0, cats: new Map() });
+      g.n++; seen++;
+      g.cats.set(t.cat, (g.cats.get(t.cat) || 0) + 1);
+    }
+    if (seen >= 500) break;
+  }
+  const out = [...groups.values()];
+  for (const g of out) { // the usual category is the one used most; the newest wins a tie
+    let best = 0;
+    for (const [cat, n] of g.cats) if (n > best) { best = n; g.cat = cat; }
+    delete g.cats;
+  }
+  return out.sort((a, b) => b.n - a.n);
+}
 const total = (list, type) => list.reduce((s, t) => t.type === type ? s + t.amount : s, 0);
 function byCat(list, type) {
   const m = new Map();
@@ -663,6 +832,11 @@ const ICONS = {
   star: 'M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.100-5.900 3.100 1.200-6.500-4.800-4.600 6.600-.9z',
   bell: 'M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9zM10 19.500a2.200 2.200 0 0 0 4 0',
   flag: 'M5.500 21V4M5.500 4.500h12l-2.500 4 2.500 4h-12',
+  check: 'M5 12.500l4.500 4.500L19 7.500',
+  search: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20',
+  eye: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',
+  eyeoff: 'M3 3l18 18M10.200 5.700A9.600 9.600 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a15 15 0 0 1-2.800 3.600M6.500 7C4 8.700 2.500 12 2.500 12S6 18.500 12 18.500c1.300 0 2.500-.3 3.500-.8M9.900 10A2.500 2.500 0 0 0 14 14',
+  copy: 'M9 9h11v11H9zM5 15V4h11',
 };
 const CAT_ICONS = ['food', 'coffee', 'scooter', 'car', 'bag', 'shirt', 'house', 'receipt', 'phone', 'heart', 'book', 'game',
   'gift', 'plane', 'paw', 'wallet', 'trophy', 'briefcase', 'trend', 'mail', 'dots'];
@@ -675,6 +849,7 @@ function icon(name, size = 22) {
 const badge = (c, size = 20) => `<span class="badge" style="color:${c.color};background:${c.color}22">${icon(c.icon, size)}</span>`;
 // ---------- shared pieces ----------
 const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 function actions(root, map) {
   root.addEventListener('click', e => {
     const el = e.target.closest('[data-act]');
@@ -683,6 +858,7 @@ function actions(root, map) {
 }
 
 const sheets = [];
+const renderHooks = new Set(); // called after every render, e.g. by an open search sheet that must follow edits
 function openSheet(html, { tall = false } = {}) {
   const wrap = document.createElement('div');
   wrap.className = 'sheet-wrap';
@@ -768,7 +944,7 @@ function onSwipe(root, zones, done) {
   const find = typeof zones === 'function' ? zones : e => e.target.closest(zones);
   let from = null, blocked = false;
   root.addEventListener('pointerdown', e => {
-    const zone = e.isPrimary && !e.target.closest('input,textarea,select,.keypad') && find(e);
+    const zone = e.isPrimary && !e.target.closest('input,textarea,select,.keypad,[data-noswipe]') && find(e);
     from = zone ? { x: e.clientX, y: e.clientY, zone } : null;
   });
   root.addEventListener('pointercancel', () => { from = null; });
@@ -844,18 +1020,21 @@ function redrawCard(card, html) {
 const KEYS = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '000', '0', '⌫', '+'];
 const keypadHTML = () => `<div class="keypad">${KEYS.map(k =>
   `<button type="button" class="key${OPS.includes(k) ? ' op' : ''}" data-key="${k}" aria-label="${k === '⌫' ? 'Xóa số' : k}">${k}</button>`).join('')}</div>`;
-const amountHTML = () => '<div class="amount"><div class="amount-value" aria-live="polite"></div><div class="amount-sub"><span class="amount-expr"></span><span class="chips"></span></div></div>';
-function bindAmount(root, initial = '') {
+const amountHTML = () => '<div class="amount"><div class="amount-value" aria-live="polite"></div><div class="amount-sub"><span class="amount-expr"></span><span class="chips" data-noswipe></span></div></div>';
+// idle (optional) returns the chips offered while nothing is typed yet, e.g. the notes used most
+function bindAmount(root, initial = '', { idle } = {}) {
   let expr = String(initial || '');
   // a saved amount under 1.000đ must not turn into thousands just by being opened
   let literal = evalExpr(expr, true) !== evalExpr(expr, false);
   const auto = () => state.meta.auto000 !== false && !literal;
   const draw = () => {
-    const single = /^[1-9]\d*$/.test(expr) ? Number(expr) : 0;
+    const single = /^[1-9]\d*$/.test(expr) ? Number(expr) : 0, quick = !expr && idle ? idle() : '';
     $('.amount-value', root).textContent = money(evalExpr(expr, auto()));
-    $('.amount-expr', root).textContent = /[+−×÷]/.test(expr) ? prettyExpr(expr) : !expr && auto() ? 'Gõ 50 là 50.000đ' : '';
+    $('.amount-expr', root).textContent = /[+−×÷]/.test(expr) ? prettyExpr(expr) : !expr && auto() && !quick ? 'Gõ 50 là 50.000đ' : '';
     const factors = !single ? [] : single < 1000 ? (auto() ? [1e4, 1e5, 1e6] : [1e3, 1e4, 1e5]) : single < 10000 ? [1e3] : [];
-    $('.chips', root).innerHTML = factors.map(m => `<button type="button" class="chip" data-chip="${single * m}">${fmt(single * m)}</button>`).join('');
+    const chips = $('.chips', root);
+    chips.classList.toggle('quick', !!quick);
+    chips.innerHTML = quick || factors.map(m => `<button type="button" class="chip" data-chip="${single * m}">${fmt(single * m)}</button>`).join('');
   };
   const set = next => { expr = next; if (!expr) literal = false; draw(); };
   const press = k => set(pressKey(expr, k));
@@ -873,7 +1052,14 @@ function bindAmount(root, initial = '') {
     if (k) { e.preventDefault(); press(k); }
   });
   draw();
-  return { get value() { return evalExpr(expr, auto()); }, get expr() { return expandExpr(expr, auto()).replace(/[+−×÷]+$/, ''); } };
+  return {
+    get value() { return evalExpr(expr, auto()); },
+    get expr() { return expandExpr(expr, auto()).replace(/[+−×÷]+$/, ''); },
+    get empty() { return !expr; },
+    refresh: draw,
+    // put a whole amount in, as typed in full: 500 stays 500đ (it is not read as thousands)
+    fill(v) { expr = v > 0 ? String(Math.round(v)) : ''; literal = !!expr && evalExpr(expr, true) !== evalExpr(expr, false); draw(); },
+  };
 }
 function numberSheet({ title, expr, onDone, removeLabel, onRemove }) {
   const s = openSheet(`${sheetHead(esc(title))}<div class="sheet-body">${amountHTML()}${keypadHTML()}</div>
@@ -904,6 +1090,7 @@ function eventRow(e, sub) {
 const ui = {
   tab: 'home', month: today().slice(0, 7), day: today(), filter: 'all', allLimits: false,
   anaMode: 'month', anaType: 'expense', planMonth: addMonths(today().slice(0, 7), 1),
+  rows: 0, // how many entries the Overview list has drawn so far (it draws a chunk at a time)
 };
 const viewActions = {};
 
@@ -911,6 +1098,7 @@ const viewActions = {};
 function goMonth(mk, key = 'month') {
   const dir = Math.sign(mk.localeCompare(ui[key]));
   ui[key] = mk;
+  if (key === 'month') ui.rows = 0;
   if (key === 'month') ui.day = today().startsWith(mk) ? today() : mk + '-01';
   render();
   slide($('#view'), dir);
@@ -922,7 +1110,7 @@ function pickMonth(act) {
     return monthPicker({ selected: ui.planMonth, marked: new Set(used), onPick: v => goMonth(v, 'planMonth') });
   }
   const yearOnly = act === 'period' && ui.anaMode === 'year', len = yearOnly ? 4 : 7;
-  monthPicker({ selected: ui.month.slice(0, len), yearOnly, marked: new Set([...state.tx, ...state.events].map(x => x.date.slice(0, len))),
+  monthPicker({ selected: ui.month.slice(0, len), yearOnly, marked: new Set([...txMonths(), ...state.events.map(e => e.date)].map(v => v.slice(0, len))),
     onPick: v => goMonth(yearOnly ? v + ui.month.slice(4) : v) });
 }
 
@@ -932,9 +1120,12 @@ function limitInfo(spent, limit) {
   if (spent >= limit * 0.8) return { cls: 'warn', text: `Sắp hết, còn ${money(limit - spent)}` };
   return { cls: '', text: `Còn ${money(limit - spent)}` };
 }
+// with the amounts hidden the status keeps its meaning but names no figure
+const LIMIT_WORDS = { over: 'Đã vượt hạn mức', warn: 'Sắp hết hạn mức', '': 'Trong hạn mức' };
+const HIDDEN = '•••••';
 const meter = (spent, limit) =>
   `<div class="meter ${limitInfo(spent, limit).cls}"><span style="width:${Math.min(100, spent / limit * 100)}%"></span></div>`;
-const hasSample = () => state.tx.some(t => t.sample) || state.events.some(e => e.sample) || Object.values(state.plans).some(p => p.sample);
+const hasSample = () => indexed().samples > 0 || state.events.some(e => e.sample) || Object.values(state.plans).some(p => p.sample);
 
 function limitsCard(list, spent) {
   const rows = Object.entries(state.limits.cats).map(([id, limit]) => {
@@ -948,8 +1139,8 @@ function limitsCard(list, spent) {
   const shown = ui.allLimits ? rows : rows.slice(0, 3);
   return `<section class="card"><div class="section-head"><h2>Hạn mức theo mục</h2><button class="link-btn" data-act="limits">Sửa</button></div>
     ${shown.map(({ c, limit, used }) => { const st = limitInfo(used, limit); return `<div class="lim">${badge(c)}<div class="lim-main">
-      <div class="lim-top"><b>${esc(c.name)}</b><span class="num muted">${short(used)} / ${short(limit)}</span></div>
-      ${meter(used, limit)}<span class="status ${st.cls}">${st.text}</span></div></div>`; }).join('')}
+      <div class="lim-top"><b>${esc(c.name)}</b><span class="num muted">${state.meta.hide ? '••• / •••' : `${short(used)} / ${short(limit)}`}</span></div>
+      ${meter(used, limit)}<span class="status ${st.cls}">${state.meta.hide ? LIMIT_WORDS[st.cls] : st.text}</span></div></div>`; }).join('')}
     ${rows.length > 3 ? `<button class="more-btn" data-act="more-limits">${ui.allLimits ? 'Thu gọn' : `Xem thêm ${rows.length - 3} mục`}</button>` : ''}</section>`;
 }
 
@@ -961,29 +1152,75 @@ function upcomingCard() {
       .replace('data-act="event"', `data-act="event" data-day="${date}"`)).join('')}</section>`;
 }
 
-function txList(list, filter = 'all') {
-  const shown = list.filter(t => filter === 'all' || t.type === filter).sort(newestFirst);
-  const days = [...new Set(shown.map(t => t.date))];
-  return days.map(k => {
-    const items = shown.filter(t => t.date === k), net = total(items, 'income') - total(items, 'expense');
-    return `<div class="day-head"><span>${dayLabel(k)}</span><span class="num">${net > 0 ? '+' : ''}${money(net)}</span></div>${items.map(txRow).join('')}`;
-  }).join('');
+// Entries drawn day by day. A long list draws its first rows at once and the following days as the end comes near,
+// so a month with hundreds of entries opens as fast as one with ten. `list` is newest first.
+const CHUNK = 80;
+function dayGroups(list) {
+  const groups = [];
+  for (const t of list) {
+    const g = groups[groups.length - 1];
+    if (g && g.k === t.date) g.items.push(t); else groups.push({ k: t.date, items: [t] });
+  }
+  return groups;
+}
+function groupHTML({ k, items }) {
+  let net = 0;
+  for (const t of items) net += t.type === 'income' ? t.amount : -t.amount;
+  return `<div class="day-head"><span>${dayLabel(k)}</span><span class="num">${net > 0 ? '+' : ''}${money(net)}</span></div>${items.map(txRow).join('')}`;
+}
+function drawGroups(groups, from, rows) { // whole days, from group `from`, until at least `rows` entries are drawn
+  let html = '', n = 0, i = from;
+  while (i < groups.length && n < rows) { html += groupHTML(groups[i]); n += groups[i].items.length; i++; }
+  return { html, next: i };
+}
+function leftRows(groups, from) { let n = 0; for (let i = from; i < groups.length; i++) n += groups[i].items.length; return n; }
+function txList(list, filter = 'all', rows = CHUNK) {
+  const groups = dayGroups(filter === 'all' ? list : list.filter(t => t.type === filter)), { html, next } = drawGroups(groups, 0, rows);
+  const more = next < groups.length ? `<button type="button" class="more-btn" data-next="${next}">Xem thêm ${leftRows(groups, next)} khoản</button>` : '';
+  return { html: html + more, groups };
+}
+// draws the next days into `box` when its "Xem thêm" button is tapped or scrolls near
+function watchMore(box, groups, onDraw, root = null) { // root: the scrolling box the list sits in (a sheet), if it is not the page
+  box._io?.disconnect();
+  const btn = $('.more-btn', box);
+  if (!btn) return;
+  let next = Number(btn.dataset.next);
+  const more = () => {
+    const part = drawGroups(groups, next, CHUNK);
+    btn.insertAdjacentHTML('beforebegin', part.html);
+    next = part.next;
+    onDraw?.(next);
+    if (next >= groups.length) { box._io?.disconnect(); btn.remove(); return; }
+    btn.dataset.next = next;
+    btn.textContent = `Xem thêm ${leftRows(groups, next)} khoản`;
+    box._io?.unobserve(btn); box._io?.observe(btn);
+  };
+  btn.addEventListener('click', more);
+  if ('IntersectionObserver' in window) {
+    box._io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) more(); }, { root, rootMargin: '700px 0px' });
+    box._io.observe(btn);
+  }
 }
 
 const FILTERS = [['all', 'Tất cả'], ['expense', 'Chi'], ['income', 'Thu']];
+let rowGroups = [];
 function txCard() {
-  const list = txIn(ui.month), rows = txList(list, ui.filter);
+  const list = txIn(ui.month), { html, groups } = txList(list, ui.filter, Math.max(CHUNK, ui.rows));
+  rowGroups = groups;
   return `<div class="section-head"><h2>Giao dịch</h2></div>
     ${list.length ? seg('filter', FILTERS, ui.filter) : ''}
-    <div class="tx-rows">${rows || `<div class="empty"><span>${list.length ? 'Không có khoản nào thuộc loại này.' : 'Chưa có khoản nào trong tháng này.'}</span>
+    <div class="tx-rows">${html || `<div class="empty"><span>${list.length ? 'Không có khoản nào thuộc loại này.' : 'Chưa có khoản nào trong tháng này.'}</span>
       <button class="btn btn-primary" data-act="new-tx">Thêm khoản thu chi</button>
       ${window.APP_PREVIEW && !state.tx.length && !state.events.length ? '<button class="link-btn" data-act="load-sample">Xem thử với dữ liệu mẫu</button>' : ''}</div>`}</div>`;
 }
+// after the card is on screen: let a long list grow while scrolling, and remember how far it has grown
+const watchRows = () => { const box = $('.tx-rows'); if (box) watchMore(box, rowGroups, next => { ui.rows = rowGroups.slice(0, next).reduce((n, g) => n + g.items.length, 0); }); };
 function setFilter(filter) {
   const ids = FILTERS.map(f => f[0]), dir = ids.indexOf(filter) - ids.indexOf(ui.filter), card = $('.tx-card');
   if (!dir || !card) return;
-  ui.filter = filter;
+  ui.filter = filter; ui.rows = 0;
   redrawCard(card, txCard());
+  watchRows();
   slide($('.tx-rows', card), dir);
 }
 const stepFilter = dir => {
@@ -993,21 +1230,38 @@ const stepFilter = dir => {
 
 const homeBar = () => `<div class="page-head"><h1 class="page-title brand">We <span>save</span></h1><div class="head-actions">
     ${ui.month !== today().slice(0, 7) ? '<button class="link-btn" data-act="this-month">Tháng này</button>' : ''}
+    <button class="icon-btn" data-act="search" aria-label="Tìm giao dịch">${icon('search')}</button>
     <button class="icon-btn" data-act="settings" aria-label="Cài đặt">${icon('gear')}</button></div></div>
   ${monthNav(monthLabel(ui.month), 'month')}`;
 
+// One plain sentence about the month's pace: the daily average, where the month is heading, or what is left to spend each day
+function insightLine(mk, exp, cap) {
+  const now = today(), thisMonth = now.slice(0, 7);
+  if (!exp || mk > thisMonth) return '';
+  const days = daysIn(mk);
+  if (mk < thisMonth) return `Trung bình ${short(exp / days)}/ngày`;
+  const passed = Number(now.slice(8)), ahead = days - passed + 1; // today still counts as a day to spend
+  if (cap > exp) return `Nên chi tối đa ${short((cap - exp) / ahead)}/ngày trong ${ahead} ngày còn lại`;
+  const avg = `Trung bình ${short(exp / passed)}/ngày`;
+  return passed >= 3 && passed < days ? `${avg} · dự kiến cả tháng ${short(exp / passed * days)}` : avg;
+}
+
 function homeView() {
   const list = txIn(ui.month), inc = total(list, 'income'), exp = total(list, 'expense'), left = inc - exp;
-  const cap = state.limits.total, real = state.tx.filter(t => !t.sample).length;
+  const cap = state.limits.total, ix = indexed(), real = ix.n - ix.samples, hide = state.meta.hide, shown = v => hide ? HIDDEN : money(v);
+  const insight = hide ? '' : insightLine(ui.month, exp, cap);
   const stale = real >= 10 && Date.now() - state.meta.lastBackup > 30 * 864e5;
   return `${hasSample() ? '<div class="banner"><span>Đang hiển thị dữ liệu mẫu để bạn xem thử.</span><button data-act="clear-sample">Xóa mẫu</button></div>' : ''}
     ${stale ? '<div class="banner"><span>Hơn 30 ngày chưa sao lưu dữ liệu.</span><button data-act="backup">Sao lưu</button></div>' : ''}
     ${remindBanner()}
-    <section class="card"><div class="balance-label">Còn lại trong tháng</div>
-      <div class="balance-value ${left < 0 ? 'exp' : ''}">${money(left)}</div>
-      <div class="split"><div><span>Thu</span><b class="inc">${money(inc)}</b></div><div><span>Chi</span><b class="exp">${money(exp)}</b></div></div>
-      ${cap ? `<div class="total-lim"><div class="lim-top small"><span>Hạn mức chi tháng</span><span class="num muted">${short(exp)} / ${short(cap)}</span></div>
-        ${meter(exp, cap)}<span class="status ${limitInfo(exp, cap).cls}">${limitInfo(exp, cap).text}</span></div>` : ''}
+    <section class="card sum-card${hide ? ' masked' : ''}">
+      <button type="button" class="icon-btn eye" data-act="toggle-hide" aria-pressed="${hide}" aria-label="${hide ? 'Hiện số dư' : 'Ẩn số dư'}">${icon(hide ? 'eyeoff' : 'eye', 20)}</button>
+      <div class="balance-label">Còn lại trong tháng</div>
+      <div class="balance-value ${left < 0 && !hide ? 'exp' : ''}">${shown(left)}</div>
+      <div class="split"><div><span>Thu</span><b class="inc">${shown(inc)}</b></div><div><span>Chi</span><b class="exp">${shown(exp)}</b></div></div>
+      ${cap ? `<div class="total-lim"><div class="lim-top small"><span>Hạn mức chi tháng</span><span class="num muted">${hide ? '••• / •••' : `${short(exp)} / ${short(cap)}`}</span></div>
+        ${meter(exp, cap)}<span class="status ${limitInfo(exp, cap).cls}">${hide ? LIMIT_WORDS[limitInfo(exp, cap).cls] : limitInfo(exp, cap).text}</span></div>` : ''}
+      ${insight ? `<p class="insight small muted">${insight}</p>` : ''}
     </section>
     ${limitsCard(list, exp)}
     ${upcomingCard()}
@@ -1021,12 +1275,14 @@ Object.assign(viewActions, {
   'pick-month': el => pickMonth(el.dataset.for),
   'more-limits': () => { ui.allLimits = !ui.allLimits; render(); },
   filter: el => setFilter(el.dataset.v),
+  search: () => searchSheet(),
+  'toggle-hide': () => { state.meta.hide = !state.meta.hide; save(); render(); },
   settings: () => settingsSheet(),
   limits: () => limitsSheet(),
   backup: () => exportBackup(),
   tx: el => txSheet(findTx(el.dataset.id)),
   event: el => eventSheet(state.events.find(e => e.id === el.dataset.id), { date: el.dataset.day || ui.day }),
-  'new-tx': () => txSheet(null, ui.month === today().slice(0, 7) ? {} : { date: ui.month + '-01' }),
+  'new-tx': () => txSheet(null, { ...(ui.filter !== 'all' ? { type: ui.filter } : {}), ...(ui.month === today().slice(0, 7) ? {} : { date: ui.month + '-01' }) }),
   'open-cal': () => { ui.tab = 'cal'; ui.month = today().slice(0, 7); ui.day = today(); render(); scrollTo(0, 0); },
   'load-sample': () => { loadSample(); save(); render(); },
   'clear-sample': () => confirmSheet({
@@ -1034,10 +1290,91 @@ Object.assign(viewActions, {
     onOk: () => { removeSample(); save(); render(); },
   }),
 });
+// ---------- search every entry ----------
+// Words are matched from the start of a word, so "an" finds "ăn uống" but not "tháng", and accents never matter.
+const squash = s => fold(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// An entry object is replaced when it is edited, so a note squashed once stays right for as long as the object lives.
+const folded = new WeakMap();
+const foldedNote = t => { let f = folded.get(t); if (f === undefined) folded.set(t, f = ' ' + squash(t.note)); return f; };
+
+// Every word must be found: in the note, in the category name, or (for a number) at the start of the amount.
+// "50" finds 50.000đ (and 500.000đ…), "50.000" and "50k" find exactly that amount, "2tr" finds 2.000.000đ.
+function searchTx(text, type = 'all') {
+  const words = fold(text).split(/\s+/).filter(w => squash(w));
+  if (!words.length) return type === 'all' ? allTx() : allTx().filter(t => t.type === type);
+  const names = new Map(state.cats.map(c => [c.id, ' ' + squash(c.name)]));
+  const exact = w => { // the amount a word like 50k or 1,5tr stands for, or 0
+    const m = /^(\d+(?:[.,]\d+)?)(k|tr)$/.exec(w);
+    return m ? Math.round(Number(m[1].replace(',', '.')) * (m[2] === 'k' ? 1e3 : 1e6)) : 0;
+  };
+  const tests = words.map(raw => {
+    const w = ' ' + squash(raw);
+    // 50.000 (with its thousand dots) is that exact amount, 50 alone is any amount that starts with 50
+    const digits = /^[\d.,]+$/.test(raw) ? raw.replace(/[.,]/g, '') : '', want = exact(raw) || (/^\d{1,3}(\.\d{3})+$/.test(raw) ? Number(digits) : 0);
+    return t => {
+      if (foldedNote(t).includes(w) || (names.get(t.cat) ?? ' khac').includes(w)) return true;
+      return want ? t.amount === want : !!digits && String(t.amount).startsWith(digits);
+    };
+  });
+  const out = [];
+  for (const t of allTx()) if ((type === 'all' || t.type === type) && tests.every(f => f(t))) out.push(t);
+  return out;
+}
+
+function searchSheet() {
+  let type = 'all', rows = CHUNK, groups = [], timer, own = 0;
+  const s = openSheet(`${sheetHead('Tìm giao dịch')}
+    <div class="search-top"><label class="search-box">${icon('search', 18)}
+        <input class="input" id="q" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="Ghi chú, danh mục hoặc số tiền" aria-label="Tìm giao dịch">
+        <button type="button" class="clear-btn" data-act="clear" aria-label="Xóa nội dung tìm" hidden>${icon('x', 16)}</button></label>
+      ${seg('type', FILTERS, type)}
+      <div class="search-sum muted small" aria-live="polite"></div></div>
+    <div class="sheet-body"><div class="tx-rows"></div></div>`, { tall: true });
+  const input = $('#q', s), body = $('.sheet-body', s), box = $('.tx-rows', s), sum = $('.search-sum', s), clear = $('.clear-btn', s);
+
+  const run = keep => { // keep: after an edit, stay where the list was scrolled to
+    if (!keep) rows = CHUNK;
+    const found = searchTx(input.value, type), list = txList(found, 'all', Math.max(CHUNK, rows)), top = body.scrollTop;
+    groups = list.groups;
+    box.innerHTML = list.html || `<div class="empty"><span>${input.value.trim() ? 'Không có khoản nào khớp.' : 'Chưa có khoản nào.'}</span></div>`;
+    watchMore(box, groups, next => { rows = groups.slice(0, next).reduce((n, g) => n + g.items.length, 0); }, body);
+    own = Date.now(); // this scroll is ours, not the finger's
+    body.scrollTop = keep ? top : 0;
+    const inc = total(found, 'income'), exp = total(found, 'expense');
+    sum.innerHTML = found.length ? `<span>${found.length} khoản</span>${exp ? `<span>Chi <b class="exp num">${money(exp)}</b></span>` : ''}${inc ? `<span>Thu <b class="inc num">${money(inc)}</b></span>` : ''}` : '';
+    clear.hidden = !input.value;
+  };
+  run();
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    if (state.tx.length > 3000) timer = setTimeout(run, 120); // a big book: not one search per letter
+    else run();
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+  body.addEventListener('scroll', () => { if (Date.now() - own > 150 && document.activeElement === input) input.blur(); }, { passive: true }); // scrolling the results puts the keyboard away
+
+  // edits made in the sheet on top of this one show up here as soon as it closes
+  const hook = () => { if (!s.isConnected) renderHooks.delete(hook); else run(true); };
+  renderHooks.add(hook);
+
+  sheetActions(s, {
+    type: el => {
+      type = el.dataset.v;
+      s.querySelectorAll('.search-top .seg button').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); });
+      run();
+    },
+    clear: () => { input.value = ''; run(); input.focus(); },
+    tx: el => txSheet(findTx(el.dataset.id)),
+  });
+  input.focus();
+}
 // ---------- calendar ----------
 const calendarBar = () => `<div class="page-head"><h1 class="page-title">Lịch</h1><button class="link-btn" data-act="goto-today">Hôm nay</button></div>
   ${monthNav(monthLabel(ui.month), 'month')}`;
 
+// holiday marks can be switched off in the settings; the lunar date stays
+const calHolidays = k => state.meta.showHolidays ? holidaysOn(k) : [];
 const lunarText = k => { const l = lunarOf(k); return `${l.d}/${l.m}${l.leap ? ' nhuận' : ''}`; };
 // "6/2" for one day, "5–9/2" for a stretch of days
 function spanLabel(b) {
@@ -1049,6 +1386,7 @@ const holidayRow = h => `<div class="row-static"><span class="badge flag-badge">
 
 // every holiday of the shown month in one list; a tap selects that day
 function monthHolidays() {
+  if (!state.meta.showHolidays) return '';
   const blocks = holidayBlocks(ui.month + '-01', `${ui.month}-${pad(daysIn(ui.month))}`, 'all');
   if (!blocks.length) return '';
   const sub = b => [spanLabel(b), b.tet ? 'từ Giao thừa đến mùng 4' : b.lunar ? `âm lịch ${lunarText(b.start)}` : ''].filter(Boolean).join(' · ');
@@ -1061,25 +1399,27 @@ function monthHolidays() {
 function calendarView() {
   const first = parseD(ui.month + '-01'), lead = (first.getDay() + 6) % 7; // weeks start on Monday
   const cells = Math.ceil((lead + daysIn(ui.month)) / 7) * 7, sums = new Map();
-  for (const t of state.tx) {
-    const s = sums.get(t.date) || { income: 0, expense: 0 };
-    s[t.type] += t.amount;
-    sums.set(t.date, s);
+  for (const mk of [addMonths(ui.month, -1), ui.month, addMonths(ui.month, 1)]) { // the grid also shows days of the months around
+    for (const t of txIn(mk)) {
+      const s = sums.get(t.date) || { income: 0, expense: 0 };
+      s[t.type] += t.amount;
+      sums.set(t.date, s);
+    }
   }
   let grid = '';
   for (let i = 0; i < cells; i++) {
-    const k = addDays(ui.month + '-01', i - lead), s = sums.get(k), stars = eventsOn(k).length, hol = holidaysOn(k), off = hol.some(h => h.off);
+    const k = addDays(ui.month + '-01', i - lead), s = sums.get(k), stars = eventsOn(k).length, hol = calHolidays(k), off = hol.some(h => h.off);
     const cls = ['cell', k.startsWith(ui.month) ? '' : 'other', k === today() ? 'today' : '', k === ui.day ? 'sel' : '', hol.length ? 'hol' : '', off ? 'off' : ''].join(' ');
     const label = `${parseD(k).getDate()} tháng ${parseD(k).getMonth() + 1}${hol.length ? `, ${hol.map(h => h.name).join(', ')}` : ''}${s?.expense ? `, chi ${money(s.expense)}` : ''}${s?.income ? `, thu ${money(s.income)}` : ''}${stars ? ', có sự kiện' : ''}`;
     grid += `<button class="${cls}" data-act="day" data-k="${k}" aria-label="${esc(label)}">
       <span class="d">${parseD(k).getDate()}</span>${hol.length ? '<span class="flag"></span>' : ''}${stars ? `<span class="star">${icon('star', 11)}</span>` : ''}
       ${s?.expense ? `<span class="a exp">−${short(s.expense)}</span>` : ''}${s?.income ? `<span class="a inc">+${short(s.income)}</span>` : ''}</button>`;
   }
-  const events = eventsOn(ui.day), list = state.tx.filter(t => t.date === ui.day).sort(newestFirst), hol = holidaysOn(ui.day);
+  const events = eventsOn(ui.day), list = txOn(ui.day), hol = calHolidays(ui.day);
   const inc = total(list, 'income'), exp = total(list, 'expense');
   return `<section class="card cal"><div class="cal-dow">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => `<span>${d}</span>`).join('')}</div>
       <div class="cal-grid">${grid}</div>
-      <div class="cal-legend"><span><i class="lg-dot"></i>Ngày lễ</span><span><i class="lg-off"></i>Nghỉ lễ</span><span><b class="lg-star">${icon('star', 11)}</b>Ghi chú</span></div></section>
+      ${state.meta.showHolidays ? `<div class="cal-legend"><span><i class="lg-dot"></i>Ngày lễ</span><span><i class="lg-off"></i>Nghỉ lễ</span><span><b class="lg-star">${icon('star', 11)}</b>Ghi chú</span></div>` : ''}</section>
     <section class="card"><div class="section-head"><div><h2>${dayLabel(ui.day)}</h2><span class="lunar">Âm lịch ${lunarText(ui.day)}</span></div>
         <span class="num small">${exp ? `<span class="exp">−${short(exp)}</span>` : ''} ${inc ? `<span class="inc">+${short(inc)}</span>` : ''}</span></div>
       ${hol.map(holidayRow).join('')}${events.map(e => eventRow(e)).join('')}${list.map(txRow).join('')}
@@ -1193,8 +1533,10 @@ function analysisView() {
 function categorySheet(id) {
   const type = ui.anaType, c = catById(id, type);
   const list = txIn(periodPrefix()).filter(t => t.type === type && catById(t.cat, type).id === id);
+  const { html, groups } = txList(list);
   const s = openSheet(`${sheetHead(esc(c.name))}<div class="sheet-body"><p class="muted small">${periodLabel()} · ${list.length} khoản · ${money(total(list, type))}</p>
-    <div>${txList(list)}</div></div>`, { tall: true });
+    <div class="tx-rows">${html}</div></div>`, { tall: true });
+  watchMore($('.tx-rows', s), groups, null, $('.sheet-body', s));
   sheetActions(s, { tx: el => { closeSheet(); txSheet(findTx(el.dataset.id)); } });
 }
 
@@ -1360,16 +1702,30 @@ function bindPlanInputs(root) {
 function txSheet(existing, preset = {}) {
   const draft = existing ? { ...existing }
     : { type: 'expense', cat: '', date: today(), time: nowTime(), note: '', amount: 0, ...preset };
-  let type = draft.type, cat = draft.cat;
-  const s = openSheet(`<div class="sheet-head"><button type="button" data-act="close">Đóng</button>
+  let type = draft.type, cat = draft.cat, s;
+  // what this person logs again and again (new entries only): shown under the amount, and as matches while typing a note
+  const pools = {};
+  const pool = () => existing ? [] : (pools[type] ||= favourites(type));
+  const usual = () => { // a note that came back only once is noise once there is enough history to tell
+    const list = pool(), many = list.reduce((n, g) => n + g.n, 0) >= 40;
+    return list.filter(g => g.n >= (many ? 2 : 1)).slice(0, 8);
+  };
+  const favChip = g => `<button type="button" class="chip fav" data-act="fav" data-fav="${esc(g.key)}"><i class="fav-dot" style="background:${catById(g.cat, type).color}"></i><span>${esc(g.note)}</span><small>${short(g.amount)}</small></button>`;
+  s = openSheet(`<div class="sheet-head"><button type="button" data-act="close">Đóng</button>
       ${seg('type', [['expense', 'Chi tiêu'], ['income', 'Thu nhập']], type)}<button type="button" class="strong" data-act="save">Lưu</button></div>
     <div class="sheet-body compact">${amountHTML()}<div class="pick-grid"></div>
-      <div class="two"><input class="input" type="date" id="f-date" aria-label="Ngày" value="${draft.date}"><input class="input" type="time" id="f-time" aria-label="Giờ" value="${draft.time}"></div>
-      <input class="input" id="f-note" maxlength="120" aria-label="Ghi chú" placeholder="Ghi chú (VD: Cơm trưa)" value="${esc(draft.note)}" enterkeyhint="done">
-      ${existing ? '<button type="button" class="btn btn-danger" data-act="delete">Xóa khoản này</button>' : ''}</div>
+      <div class="when"><button type="button" class="step-btn" data-act="day" data-v="-1" aria-label="Lùi một ngày">${icon('left', 18)}</button>
+        <input class="input" type="date" id="f-date" aria-label="Ngày" value="${draft.date}">
+        <button type="button" class="step-btn" data-act="day" data-v="1" aria-label="Tiến một ngày">${icon('right', 18)}</button>
+        <input class="input" type="time" id="f-time" aria-label="Giờ" value="${draft.time}"></div>
+      <div class="sugg" data-noswipe></div>
+      <input class="input" id="f-note" maxlength="120" aria-label="Ghi chú" placeholder="Ghi chú (VD: Cơm trưa)" value="${esc(draft.note)}" enterkeyhint="done" autocomplete="off">
+      ${existing ? `<div class="btns"><button type="button" class="btn" data-act="dup">${icon('copy', 18)}Nhân bản</button>
+        <button type="button" class="btn btn-danger" data-act="delete">Xóa khoản này</button></div>` : ''}</div>
     <div class="sheet-foot">${keypadHTML()}<button type="button" class="btn btn-primary btn-block" data-act="save">Lưu</button></div>`, { tall: true });
-  const amount = bindAmount(s, draft.amount ? String(draft.amount) : '');
+  const amount = bindAmount(s, draft.amount ? String(draft.amount) : '', { idle: () => usual().map(favChip).join('') });
   s.dataset.type = type; // colours the amount so the current side is obvious
+  const note = $('#f-note', s), sugg = $('.sugg', s);
 
   const drawCats = () => {
     const cats = catsOf(type);
@@ -1378,11 +1734,22 @@ function txSheet(existing, preset = {}) {
   };
   drawCats();
   bindTyping(s);
+  // while the note is being typed: past notes that match it (or, still empty, the ones used most)
+  const suggest = () => {
+    const q = fold(note.value).replace(/\s+/g, ' ').trim();
+    const found = !q ? usual() : pool().filter(g => g.key.includes(q)).sort((a, b) => b.key.startsWith(q) - a.key.startsWith(q));
+    sugg.innerHTML = found.slice(0, 6).map(favChip).join('');
+  };
+  note.addEventListener('input', suggest);
+  note.addEventListener('focus', suggest);
+  sugg.addEventListener('mousedown', e => e.preventDefault()); // a tap on a match must not take the focus (and the keyboard) away first
   const setType = next => {
     if (next === type) return;
     type = s.dataset.type = next;
     s.querySelectorAll('.sheet-head .seg button').forEach(b => { b.classList.toggle('on', b.dataset.v === next); b.setAttribute('aria-pressed', b.dataset.v === next); });
     drawCats();
+    amount.refresh();
+    suggest();
     slide($('.pick-grid', s), next === 'income' ? 1 : -1);
   };
   onSwipe(s, '.sheet-head, .sheet-body', dir => setType(dir > 0 ? 'income' : 'expense'));
@@ -1390,9 +1757,24 @@ function txSheet(existing, preset = {}) {
   sheetActions(s, {
     type: el => setType(el.dataset.v),
     pick: el => { cat = el.dataset.id; drawCats(); },
+    fav: el => { // one tap: the note, the usual category and (if none is typed yet) the usual amount
+      const g = pool().find(x => x.key === el.dataset.fav);
+      if (!g) return;
+      note.value = g.note;
+      if (catsOf(type).some(c => c.id === g.cat)) { cat = g.cat; drawCats(); }
+      if (amount.empty) amount.fill(g.amount); else amount.refresh();
+      sugg.innerHTML = '';
+      note.blur();
+    },
+    day: el => { $('#f-date', s).value = addDays($('#f-date', s).value || draft.date, Number(el.dataset.v)); },
+    dup: () => { // a new entry like this one, dated now
+      const copy = { type, cat, amount: amount.value, note: note.value.trim() };
+      closeSheet();
+      txSheet(null, copy);
+    },
     save: () => {
       if (!amount.value) return toast('Nhập số tiền trước đã.');
-      const item = { id: existing?.id || uid(), type, cat, amount: amount.value, note: $('#f-note', s).value.trim(),
+      const item = { id: existing?.id || uid(), type, cat, amount: amount.value, note: note.value.trim(),
         date: $('#f-date', s).value || draft.date, time: $('#f-time', s).value || draft.time };
       const i = state.tx.findIndex(t => t.id === item.id);
       if (i >= 0) state.tx[i] = item; else state.tx.push(item);
@@ -1495,6 +1877,55 @@ function eventSheet(existing, preset = {}) {
     },
   });
 }
+// ---------- appearance ----------
+// Two separate choices. The colour concept (state.meta.palette, one of PALETTE_META) sits on <html> as data-palette; the mode
+// 'auto' follows the iPhone, 'light' or 'dark' overrides it (data-app-theme). A page that hosts the app may already set
+// data-theme, so that attribute is left alone. The browser's top bar color follows both choices.
+const themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')].map(m => [m, m.getAttribute('content')]);
+function applyTheme() {
+  const { theme: t, palette: p } = state.meta, root = document.documentElement;
+  if (t === 'light' || t === 'dark') root.setAttribute('data-app-theme', t); else root.removeAttribute('data-app-theme');
+  if (p === 'than') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', p);
+  const cs = getComputedStyle(root), light = cs.getPropertyValue('--l-bg').trim(), dark = cs.getPropertyValue('--d-bg').trim();
+  for (const [m, own] of themeMetas) {
+    const night = t === 'dark' || (t !== 'light' && /dark/.test(m.getAttribute('media') || ''));
+    m.setAttribute('content', (night ? dark : light) || own);
+  }
+}
+const THEME_MODES = [['auto', 'Tự động'], ['light', 'Sáng'], ['dark', 'Tối']];
+const themeNote = t => t === 'auto' ? 'Tự động đổi theo chế độ sáng hoặc tối của iPhone.'
+  : 'Thanh giờ và pin trên cùng vẫn theo chế độ của iPhone, nên có thể khác màu app.';
+const paletteInfo = id => PALETTE_META.list.find(p => p[0] === id) || PALETTE_META.list[0];
+const paletteGroup = id => PALETTE_META.groups.find(g => g[0] === paletteInfo(id)[2])[1];
+
+// each card is a tiny app drawn with that concept's own colours (.pv takes them from its data-palette)
+const palettePreview = id => `<span class="pv" data-palette="${id}" aria-hidden="true"><span class="pv-title">We <b>save</b></span>
+  <span class="pv-card"><span class="pv-num num">12,4tr</span><span class="pv-meter"><i></i></span>
+    <span class="pv-split"><b class="inc">+18tr</b><b class="exp">−5,6tr</b></span></span>
+  <span class="pv-tabs"><i></i><i></i><u></u><i></i><i></i></span></span>`;
+const paletteCard = ([id, name, , desc], on) => `<button type="button" class="pal${on ? ' on' : ''}" data-act="palette" data-v="${id}" aria-pressed="${on}" aria-label="${esc(name)}. ${esc(desc)}">
+  ${palettePreview(id)}<span class="pal-name"><b>${name}</b><span class="pal-check">${on ? icon('check', 16) : ''}</span></span><span class="pal-desc">${desc}</span></button>`;
+
+function paletteSheet(changed) {
+  const s = openSheet(`${sheetHead('Bộ màu')}<div class="sheet-body"></div>`, { tall: true });
+  const draw = () => {
+    $('.sheet-body', s).innerHTML = `<div class="opt-col"><span>Màu giao diện</span>${seg('theme', THEME_MODES, state.meta.theme)}<p class="muted small">${themeNote(state.meta.theme)}</p></div>
+      ${PALETTE_META.groups.map(([gid, gname]) => `<span class="group-title">${gname}</span>
+        <div class="pal-grid">${PALETTE_META.list.filter(p => p[2] === gid).map(p => paletteCard(p, p[0] === state.meta.palette)).join('')}</div>`).join('')}`;
+  };
+  draw();
+  sheetActions(s, {
+    theme: el => { state.meta.theme = el.dataset.v; applyTheme(); save(); draw(); changed?.(); },
+    palette: el => { // only the ticked card changes, so the list keeps its place while you try concepts one after another
+      state.meta.palette = el.dataset.v; applyTheme(); save(); changed?.();
+      for (const b of $$('.pal', s)) {
+        const on = b.dataset.v === state.meta.palette;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); $('.pal-check', b).innerHTML = on ? icon('check', 16) : '';
+      }
+    },
+  });
+}
+
 // ---------- settings ----------
 const listRow = (act, title, sub = '') => `<button class="list-btn" data-act="${act}"><span class="row-main"><span class="row-title">${title}</span>${sub ? `<span class="row-sub">${sub}</span>` : ''}</span>${icon('right', 16)}</button>`;
 
@@ -1504,7 +1935,13 @@ function settingsSheet() {
     const last = state.meta.lastBackup;
     const offline = window.APP_PREVIEW ? 'Đây là bản xem thử. Chế độ offline có ở bản cài lên iPhone.'
       : navigator.serviceWorker?.controller ? '✓ Đã sẵn sàng dùng khi không có mạng.' : 'Mở app một lần khi có mạng để dùng được offline.';
-    $('.sheet-body', s).innerHTML = `<span class="group-title">Chi tiêu</span>
+    const switchRow = (act, on, title, sub) => `<button class="list-btn" data-act="${act}" role="switch" aria-checked="${on}"><span class="row-main"><span class="row-title">${title}</span><span class="row-sub">${sub}</span></span><span class="switch ${on ? 'on' : ''}"></span></button>`;
+    $('.sheet-body', s).innerHTML = `<span class="group-title">Giao diện</span>
+      <div class="group"><button class="list-btn" data-act="palette-open"><span class="row-main"><span class="row-title">Bộ màu</span><span class="row-sub">${paletteInfo(state.meta.palette)[1]} · ${paletteGroup(state.meta.palette)}</span></span>
+          <span class="pv-dots"><i style="background:var(--bg)"></i><i style="background:var(--accent)"></i><i style="background:var(--brand)"></i><i style="background:var(--expense)"></i></span>${icon('right', 16)}</button>
+        <div class="opt-col"><span>Màu giao diện</span>${seg('theme', THEME_MODES, state.meta.theme)}<p class="muted small">${themeNote(state.meta.theme)}</p></div>
+        ${switchRow('holidays', state.meta.showHolidays, 'Hiện ngày lễ trên lịch', 'Chấm lễ, ngày nghỉ và danh sách lễ')}</div>
+      <span class="group-title">Chi tiêu</span>
       <div class="group">${listRow('limits', 'Hạn mức chi tháng')}${listRow('cats', 'Danh mục thu chi')}
         <button class="list-btn" data-act="auto000" role="switch" aria-checked="${state.meta.auto000 !== false}"><span class="row-main"><span class="row-title">Tự thêm 000</span><span class="row-sub">Số dưới 1.000 được tính là nghìn đồng</span></span><span class="switch ${state.meta.auto000 !== false ? 'on' : ''}"></span></button></div>
       <span class="group-title">Nhắc nhở</span>
@@ -1522,6 +1959,9 @@ function settingsSheet() {
     cats: () => catsSheet(),
     remind: () => remindSheet(draw),
     auto000: () => { state.meta.auto000 = state.meta.auto000 === false; save(); draw(); },
+    'palette-open': () => paletteSheet(draw),
+    theme: el => { state.meta.theme = el.dataset.v; applyTheme(); save(); draw(); },
+    holidays: () => { state.meta.showHolidays = !state.meta.showHolidays; commit(); draw(); },
     backup: async () => { await exportBackup(); draw(); },
     restore: () => document.getElementById('importFile').click(),
     csv: () => exportCSV(),
@@ -1530,7 +1970,12 @@ function settingsSheet() {
     wipe: () => confirmSheet({
       title: 'Xóa toàn bộ dữ liệu', ok: 'Xóa hết',
       text: 'Mọi khoản thu chi, sự kiện, dự trù và hạn mức sẽ bị xóa và không lấy lại được. Hãy xuất file sao lưu trước nếu còn cần.',
-      onOk: () => { state = emptyState(); save(); closeSheet(true); render(); toast('Đã xóa toàn bộ dữ liệu.'); },
+      onOk: () => { // how the app looks is not data: it stays
+        const keep = { theme: state.meta.theme, palette: state.meta.palette, showHolidays: state.meta.showHolidays, hide: state.meta.hide };
+        state = emptyState();
+        Object.assign(state.meta, keep);
+        save(); closeSheet(true); render(); toast('Đã xóa toàn bộ dữ liệu.');
+      },
     }),
   });
 }
@@ -1644,7 +2089,7 @@ async function exportBackup() {
 function exportCSV() {
   const q = v => `"${String(v).replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;
   const rows = [['Ngày', 'Giờ', 'Loại', 'Danh mục', 'Số tiền', 'Ghi chú'],
-    ...[...state.tx].sort(newestFirst).map(t => [t.date, t.time, t.type === 'income' ? 'Thu' : 'Chi', catById(t.cat, t.type).name, t.amount, t.note])];
+    ...allTx().map(t => [t.date, t.time, t.type === 'income' ? 'Thu' : 'Chi', catById(t.cat, t.type).name, t.amount, t.note])];
   deliverFile(`we-save-${today()}.csv`, '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
 }
 function bindImport(input) {
@@ -1658,7 +2103,10 @@ function bindImport(input) {
     confirmSheet({
       title: 'Khôi phục dữ liệu', ok: 'Thay bằng file này',
       text: `File có ${data.tx.length} khoản thu chi và ${data.events.length} sự kiện. Dữ liệu đang có trong app sẽ được thay bằng file này.`,
-      onOk: () => { state = data; save(); closeSheet(true); render(); toast('Đã khôi phục.'); },
+      onOk: () => { // the look of this phone's app is kept, whatever the file says
+        Object.assign(data.meta, { theme: state.meta.theme, palette: state.meta.palette, showHolidays: state.meta.showHolidays, hide: state.meta.hide });
+        state = data; save(); closeSheet(true); render(); toast('Đã khôi phục.');
+      },
     });
   });
 }
@@ -1733,7 +2181,8 @@ function remindOf(e) {
   const g = state.meta.remind.events;
   return g.on ? g : null;
 }
-const holidayRemind = () => state.meta.remind.holidays.on ? state.meta.remind.holidays : null;
+// holiday reminders need the holidays to be shown: with them switched off in the settings there is nothing to remind about
+const holidayRemind = () => state.meta.showHolidays && state.meta.remind.holidays.on ? state.meta.remind.holidays : null;
 
 // ---------- on the overview ----------
 const whenLabel = k => {
@@ -1874,8 +2323,8 @@ function exportSheet() {
 
 // ---------- settings sheet ----------
 const remindSummary = () => {
-  const r = state.meta.remind, part = (name, x) => `${name}: ${x.on ? (x.days === 0 ? 'đúng ngày' : `${x.days} ngày trước`) : 'tắt'}`;
-  return `${part('Sự kiện', r.events)} · ${part('Lễ', r.holidays)}`;
+  const r = state.meta.remind, part = (name, x, on) => `${name}: ${on ? (x.days === 0 ? 'đúng ngày' : `${x.days} ngày trước`) : 'tắt'}`;
+  return `${part('Sự kiện', r.events, r.events.on)} · ${part('Lễ', r.holidays, !!holidayRemind())}`;
 };
 function remindSheet(done) {
   const s = openSheet(`${sheetHead('Nhắc nhở')}<div class="sheet-body"></div>
@@ -1896,7 +2345,8 @@ function remindSheet(done) {
   const draw = () => {
     $('.sheet-body', s).innerHTML = `<p class="muted small">App web không tự báo được khi đã đóng, nên nhắc nhở chạy qua app Lịch của iPhone: bật ở đây, rồi bấm “Đưa vào Lịch iPhone”. Khi mở We save, các nhắc nhở đã đến giờ cũng hiện ở Tổng quan.</p>
       ${block('events', 'Sự kiện của bạn', 'Nhắc sự kiện')}
-      ${block('holidays', 'Ngày lễ', 'Nhắc ngày lễ', `<div class="opt-col"><span>Áp dụng cho</span>${seg('scope', [['off', 'Ngày nghỉ lễ'], ['all', 'Tất cả ngày lễ']], state.meta.remind.holidays.scope)}</div>`)}
+      ${state.meta.showHolidays ? block('holidays', 'Ngày lễ', 'Nhắc ngày lễ', `<div class="opt-col"><span>Áp dụng cho</span>${seg('scope', [['off', 'Ngày nghỉ lễ'], ['all', 'Tất cả ngày lễ']], state.meta.remind.holidays.scope)}</div>`)
+        : `<span class="group-title">Ngày lễ</span><div class="group"><button class="list-btn" data-act="showhol" role="switch" aria-checked="false"><span class="row-main"><span class="row-title">Hiện ngày lễ trên lịch</span><span class="row-sub">Đang tắt nên không nhắc ngày lễ</span></span><span class="switch"></span></button></div>`}
       <p class="muted small">Mỗi sự kiện cũng có thể nhắc riêng: mở sự kiện và chọn mục Nhắc nhở.</p>`;
   };
   const changed = () => { save(); draw(); done?.(); render(); };
@@ -1905,6 +2355,7 @@ function remindSheet(done) {
     toggle: el => { const x = state.meta.remind[el.dataset.k]; x.on = !x.on; changed(); },
     step: el => { const x = state.meta.remind[el.dataset.k]; x.days = stepDays(x.days, Number(el.dataset.v)); changed(); },
     scope: el => { state.meta.remind.holidays.scope = el.dataset.v; changed(); },
+    showhol: () => { state.meta.showHolidays = true; changed(); },
     export: () => exportSheet(),
   });
   s.addEventListener('change', e => { // the time is kept without redrawing, so the picker stays put
@@ -1918,16 +2369,18 @@ function remindSheet(done) {
   });
 }
 // ---------- start ----------
-const VIEWS = { home: [homeBar, homeView], cal: [calendarBar, calendarView], ana: [analysisBar, analysisView], plan: [planBar, planView] };
+const VIEWS = { home: [homeBar, homeView, watchRows], cal: [calendarBar, calendarView], ana: [analysisBar, analysisView], plan: [planBar, planView] };
 function render() {
-  const [bar, body] = VIEWS[ui.tab];
+  const [bar, body, after] = VIEWS[ui.tab];
   $('#bar').innerHTML = `<div class="bar-in">${bar()}</div>`;
   $('#view').innerHTML = body();
+  after?.();
   for (const b of document.querySelectorAll('.tab')) {
     const on = b.dataset.tab === ui.tab;
     b.classList.toggle('on', on);
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
+  for (const hook of renderHooks) hook();
 }
 // where a sideways swipe means something: a card on the overview, analysis or plan page, or anywhere on the calendar
 function swipeZone(e) {
@@ -1945,6 +2398,7 @@ function swipeCard(dir, zone) {
 function start() {
   if (window.APP_PREVIEW) document.documentElement.classList.add('preview');
   if (!load() && window.APP_PREVIEW) loadSample();
+  applyTheme();
   for (const el of document.querySelectorAll('[data-icon]')) el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 22);
   actions($('#bar'), viewActions);
   actions($('#view'), viewActions);
@@ -1952,7 +2406,9 @@ function start() {
   onSwipe($('#view'), swipeZone, swipeCard);
   bindPlanInputs($('#view'));
   bindImport(document.getElementById('importFile'));
-  const addEntry = preset => txSheet(null, { ...(ui.tab === 'cal' ? { date: ui.day } : {}), ...preset });
+  // the plus button follows what is on screen: with the income filter (or the income analysis) it opens the income side
+  const viewType = () => ui.tab === 'home' && ui.filter !== 'all' ? ui.filter : ui.tab === 'ana' ? ui.anaType : 'expense';
+  const addEntry = preset => txSheet(null, { type: viewType(), ...(ui.tab === 'cal' ? { date: ui.day } : {}), ...preset });
   actions($('.tabbar'), {
     tab: el => {
       if (ui.tab === el.dataset.tab) return window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1963,7 +2419,7 @@ function start() {
     },
     add: () => addEntry(),
   });
-  onSwipe($('.tabbar'), '.fab', () => addEntry({ type: 'income' })); // swipe the plus button: income
+  onSwipe($('.tabbar'), '.fab', () => addEntry({ type: viewType() === 'income' ? 'expense' : 'income' })); // swipe the plus button: the other side
   window.addEventListener('scroll', () => $('#bar').classList.toggle('stuck', window.scrollY > 2), { passive: true });
   document.addEventListener('touchstart', () => {}, { passive: true }); // lets :active work on iOS
   let seen = today();
@@ -1972,7 +2428,7 @@ function start() {
     if (seen !== today()) { seen = today(); ui.day = seen; ui.month = seen.slice(0, 7); render(); }
     else if (ui.tab === 'home' && dueSig() !== shownDue) render(); // a reminder came due while the app was away
   });
-  window.addEventListener('storage', e => { if (e.key === KEY) { load(); render(); } });
+  window.addEventListener('storage', e => { if (e.key === KEY && !dirty) { load(); applyTheme(); render(); } }); // a change waiting to be written wins
   render();
   if (!window.APP_PREVIEW && 'serviceWorker' in navigator) {
     const sw = navigator.serviceWorker, updating = !!sw.controller;

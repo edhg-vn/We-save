@@ -1,4 +1,4 @@
-const CACHE = 'sochitieu-d28a889f74';
+const CACHE = 'sochitieu-7a09bdfb8f';
 const FILES = ['./index.html', './manifest.webmanifest', './wesave-180.png', './wesave-192.png', './wesave-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
