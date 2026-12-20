@@ -14,40 +14,50 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="wesave-180.png">
 <link rel="icon" href="wesave-192.png">
-<script>try{var m=JSON.parse(localStorage.getItem('sochitieu.v1')).meta,e=document.documentElement;if(m.theme==='light'||m.theme==='dark')e.setAttribute('data-app-theme',m.theme);if(m.palette&&/^[a-z]{2,12}$/.test(m.palette)&&m.palette!=='than')e.setAttribute('data-palette',m.palette)}catch(x){}</script>
+<script>try{var m=JSON.parse(localStorage.getItem('sochitieu.v1')).meta,e=document.documentElement,w=function(n,v){e.setAttribute(n,v)};if(m.theme==='light'||m.theme==='dark')w('data-app-theme',m.theme);if(m.palette&&/^[a-z]{2,12}$/.test(m.palette)&&m.palette!=='than')w('data-palette',m.palette);if(m.style&&/^[a-z]{2,12}$/.test(m.style)&&m.style!=='sach')w('data-style',m.style);if(m.density==='compact')w('data-density','compact');if(m.text==='s'||m.text==='l')w('data-text',m.text);if(m.fx==='full'||m.fx==='lite'||m.fx==='off')w('data-fx',m.fx)}catch(x){}</script>
 <style>
-:root,[data-palette="than"]{--l-bg:#F3F4F7;--l-surface:#FFFFFF;--l-surface-2:#EEF0F4;--l-line:#E3E6EC;--l-ink:#171B26;--l-ink-2:#596072;--l-ink-3:#6E7485;--l-accent:#1D2433;--l-on-accent:#FFFFFF;--l-brand:#0F8A6D;--l-brand-ink:#0B7A60;--l-income:#0F8A6D;--l-income-ink:#0B7A60;--l-expense:#E4572E;--l-expense-ink:#C2421B;--l-holiday:#D6336C;--l-holiday-ink:#C2255C;--d-bg:#0E1015;--d-surface:#171A20;--d-surface-2:#222630;--d-line:#2A2F3A;--d-ink:#EDEFF4;--d-ink-2:#AAB0BF;--d-ink-3:#7F8697;--d-accent:#EDEFF4;--d-on-accent:#12151C;--d-brand:#24A184;--d-brand-ink:#43C7A5;--d-income:#24A184;--d-income-ink:#43C7A5;--d-expense:#E8644A;--d-expense-ink:#FF8A6E;--d-holiday:#F06595;--d-holiday-ink:#FF8CB3;}
-[data-palette="giay"]{--l-bg:#F6F1E5;--l-surface:#FFFCF6;--l-surface-2:#EEE7D6;--l-line:#E3DAC3;--l-ink:#231911;--l-ink-2:#5E5044;--l-ink-3:#7B6D62;--l-accent:#2D2117;--l-on-accent:#FFFFFF;--l-brand:#5E84B4;--l-brand-ink:#456793;--l-income:#4E8A58;--l-income-ink:#397043;--l-expense:#D65640;--l-expense-ink:#B23D29;--l-holiday:#D94876;--l-holiday-ink:#B72F5E;--d-bg:#120E0A;--d-surface:#1C1813;--d-surface-2:#29231D;--d-line:#352D23;--d-ink:#F2EFE9;--d-ink-2:#B4AEA1;--d-ink-3:#8D8779;--d-accent:#F2EFE9;--d-on-accent:#312D25;--d-brand:#6B8FBD;--d-brand-ink:#89ABD7;--d-income:#5A9763;--d-income-ink:#76BC80;--d-expense:#DA624C;--d-expense-ink:#FD8E79;--d-holiday:#DE6385;--d-holiday-ink:#F88CA6;}
-[data-palette="tuongphan"]{--l-bg:#FFFFFF;--l-surface:#FFFFFF;--l-surface-2:#EBEBEB;--l-line:#8C8C8C;--l-ink:#000000;--l-ink-2:#2E2E2E;--l-ink-3:#4D4D4D;--l-accent:#000000;--l-on-accent:#FFFFFF;--l-brand:#0A3FA8;--l-brand-ink:#0A3FA8;--l-income:#00693A;--l-income-ink:#00693A;--l-expense:#B3001B;--l-expense-ink:#B3001B;--l-holiday:#9C0F62;--l-holiday-ink:#9C0F62;--d-bg:#000000;--d-surface:#0D0D0D;--d-surface-2:#1F1F1F;--d-line:#9A9A9A;--d-ink:#FFFFFF;--d-ink-2:#E3E3E3;--d-ink-3:#BDBDBD;--d-accent:#FFFFFF;--d-on-accent:#000000;--d-brand:#8CB8FF;--d-brand-ink:#8CB8FF;--d-income:#4FE0A0;--d-income-ink:#4FE0A0;--d-expense:#FF8D85;--d-expense-ink:#FF8D85;--d-holiday:#FF8FD0;--d-holiday-ink:#FF8FD0;}
-[data-palette="bien"]{--l-bg:#ECF5FD;--l-surface:#FEFEFF;--l-surface-2:#E2EFFB;--l-line:#D3E4F4;--l-ink:#0F1C2E;--l-ink-2:#455872;--l-ink-3:#61748C;--l-accent:#0069B5;--l-on-accent:#FFFFFF;--l-brand:#2389E2;--l-brand-ink:#006BB9;--l-income:#0F9272;--l-income-ink:#00775C;--l-expense:#E55131;--l-expense-ink:#C03717;--l-holiday:#E53975;--l-holiday-ink:#C62160;--d-bg:#060F1B;--d-surface:#0E1928;--d-surface-2:#15253A;--d-line:#182E4B;--d-ink:#ECEFF5;--d-ink-2:#A8B1BC;--d-ink-3:#7F8894;--d-accent:#89C3FF;--d-on-accent:#292E36;--d-brand:#3590E4;--d-brand-ink:#5DADFD;--d-income:#249C7C;--d-income-ink:#3EC29C;--d-expense:#E3593B;--d-expense-ink:#FF8D73;--d-holiday:#E75983;--d-holiday-ink:#FF88A6;}
-[data-palette="ngoc"]{--l-bg:#EBF7F2;--l-surface:#FDFFFE;--l-surface-2:#E0F2EA;--l-line:#D0E8DE;--l-ink:#07211A;--l-ink-2:#3C5D52;--l-ink-3:#5B7A6F;--l-accent:#007651;--l-on-accent:#FFFFFF;--l-brand:#2C966D;--l-brand-ink:#027853;--l-income:#528F54;--l-income-ink:#3E7541;--l-expense:#E1553D;--l-expense-ink:#BD3B26;--l-holiday:#E14076;--l-holiday-ink:#C22A61;--d-bg:#05110D;--d-surface:#0B1C16;--d-surface-2:#122922;--d-line:#13342A;--d-ink:#EAF1EE;--d-ink-2:#A3B3AD;--d-ink-3:#7B8C86;--d-accent:#84D1AD;--d-on-accent:#26312D;--d-brand:#41A179;--d-brand-ink:#63B992;--d-income:#5A975C;--d-income-ink:#77BE7A;--d-expense:#E05C45;--d-expense-ink:#FF8D77;--d-holiday:#E45D84;--d-holiday-ink:#FE89A6;}
-[data-palette="tim"]{--l-bg:#F7F1FB;--l-surface:#FFFEFF;--l-surface-2:#F2E8F9;--l-line:#E8DCF1;--l-ink:#22152B;--l-ink-2:#604F6E;--l-ink-3:#7C6C89;--l-accent:#8D47B2;--l-on-accent:#FFFFFF;--l-brand:#A862CF;--l-brand-ink:#8C4BB0;--l-income:#2A8F6B;--l-income-ink:#137555;--l-expense:#E05436;--l-expense-ink:#BB3B1E;--l-holiday:#E6424C;--l-holiday-ink:#C52A38;--d-bg:#120A18;--d-surface:#1E1425;--d-surface-2:#2B1E35;--d-line:#372544;--d-ink:#F1EEF3;--d-ink-2:#B2ABB8;--d-ink-3:#8B8491;--d-accent:#DBA3FD;--d-on-accent:#2F2B33;--d-brand:#AD6BD2;--d-brand-ink:#CD90F1;--d-income:#389A76;--d-income-ink:#50BF94;--d-expense:#E05D40;--d-expense-ink:#FF8B70;--d-holiday:#E85F61;--d-holiday-ink:#FF8886;}
-[data-palette="hoanghon"]{--l-bg:#FFF1E8;--l-surface:#FFFEFE;--l-surface-2:#FEE8DA;--l-line:#F7DBC9;--l-ink:#2C140F;--l-ink-2:#6F4D45;--l-ink-3:#8B6A62;--l-accent:#A94A00;--l-on-accent:#FFFFFF;--l-brand:#CC6526;--l-brand-ink:#AB4C06;--l-income:#039275;--l-income-ink:#00755D;--l-expense:#E54C58;--l-expense-ink:#C03241;--l-holiday:#D740A2;--l-holiday-ink:#B92B8A;--d-bg:#170C08;--d-surface:#231510;--d-surface-2:#321F18;--d-line:#41261D;--d-ink:#F4EDEB;--d-ink-2:#BAABA6;--d-ink-3:#93837F;--d-accent:#FDA578;--d-on-accent:#352B28;--d-brand:#D06D35;--d-brand-ink:#EF915E;--d-income:#1E9C7E;--d-income-ink:#38C09E;--d-expense:#E4545D;--d-expense-ink:#FF8A8C;--d-holiday:#DB5DAB;--d-holiday-ink:#F587C8;}
-[data-palette="bachha"]{--l-bg:#E7FBF5;--l-surface:#FAFFFD;--l-surface-2:#D8F6EC;--l-line:#C6EDE1;--l-ink:#08201F;--l-ink-2:#3E5C5A;--l-ink-3:#5D7A77;--l-accent:#187363;--l-on-accent:#FFFFFF;--l-brand:#429584;--l-brand-ink:#257667;--l-income:#558F5E;--l-income-ink:#41754A;--l-expense:#D95E4D;--l-expense-ink:#B54436;--l-holiday:#D84E78;--l-holiday-ink:#BA3963;--d-bg:#07120F;--d-surface:#0E1C19;--d-surface-2:#152924;--d-line:#18342E;--d-ink:#E9F1F0;--d-ink-2:#A3B4B2;--d-ink-3:#7A8C8A;--d-accent:#8DCDBE;--d-on-accent:#253030;--d-brand:#509C8C;--d-brand-ink:#71B7A7;--d-income:#5C9665;--d-income-ink:#7ABC84;--d-expense:#D86453;--d-expense-ink:#FA907F;--d-holiday:#DB6686;--d-holiday-ink:#F68FA8;}
-[data-palette="kem"]{--l-bg:#FBF5DB;--l-surface:#FFFEF9;--l-surface-2:#F8EEC7;--l-line:#EFE1AE;--l-ink:#251904;--l-ink-2:#655438;--l-ink-3:#817156;--l-accent:#866000;--l-on-accent:#FFFFFF;--l-brand:#A87E24;--l-brand-ink:#876200;--l-income:#588E5A;--l-income-ink:#437445;--l-expense:#DA5B4F;--l-expense-ink:#B54137;--l-holiday:#D94B78;--l-holiday-ink:#BB3762;--d-bg:#130F07;--d-surface:#1D190E;--d-surface-2:#2A2415;--d-line:#352D18;--d-ink:#F2EFE9;--d-ink-2:#B6AFA3;--d-ink-3:#8F877B;--d-accent:#DBB878;--d-on-accent:#322D25;--d-brand:#AD8533;--d-brand-ink:#C9A35B;--d-income:#5F9661;--d-income-ink:#7DBC7F;--d-expense:#D96255;--d-expense-ink:#FC8E81;--d-holiday:#DD6586;--d-holiday-ink:#F68DA6;}
-[data-palette="lavender"]{--l-bg:#F4F3FF;--l-surface:#FEFDFF;--l-surface-2:#EDEAFF;--l-line:#E2DDFF;--l-ink:#1A192E;--l-ink-2:#545371;--l-ink-3:#70708D;--l-accent:#665DA4;--l-on-accent:#FFFFFF;--l-brand:#837BC5;--l-brand-ink:#685FA3;--l-income:#3C8E6E;--l-income-ink:#287558;--l-expense:#D75C4B;--l-expense-ink:#B24234;--l-holiday:#D05095;--l-holiday-ink:#B13B7C;--d-bg:#0F0D1A;--d-surface:#191726;--d-surface-2:#252237;--d-line:#2E2947;--d-ink:#EEEEF4;--d-ink-2:#AEAEBC;--d-ink-3:#878795;--d-accent:#BAB5F4;--d-on-accent:#2D2D36;--d-brand:#8981C8;--d-brand-ink:#A7A1E5;--d-income:#469878;--d-income-ink:#62BF99;--d-expense:#D86453;--d-expense-ink:#FA907F;--d-holiday:#D4689F;--d-holiday-ink:#EE8FBD;}
-[data-palette="hongphan"]{--l-bg:#FFF1F4;--l-surface:#FFFDFD;--l-surface-2:#FFE7EB;--l-line:#FFD6DE;--l-ink:#2A1518;--l-ink-2:#6D4E53;--l-ink-3:#896B6F;--l-accent:#A64662;--l-on-accent:#FFFFFF;--l-brand:#C5617D;--l-brand-ink:#A54964;--l-income:#418E69;--l-income-ink:#2D7553;--l-expense:#D6602D;--l-expense-ink:#B2450F;--l-holiday:#A064DB;--l-holiday-ink:#854CBB;--d-bg:#170C0E;--d-surface:#221518;--d-surface-2:#321F23;--d-line:#3F262C;--d-ink:#F4EDEE;--d-ink-2:#BCABAD;--d-ink-3:#958486;--d-accent:#F7A1B6;--d-on-accent:#342A2B;--d-brand:#C96A83;--d-brand-ink:#EA8EA5;--d-income:#4B9872;--d-income-ink:#66BD91;--d-expense:#D76738;--d-expense-ink:#F89269;--d-holiday:#A877DC;--d-holiday-ink:#C49AF3;}
-[data-palette="rung"]{--l-bg:#EAF5EA;--l-surface:#F9FEF9;--l-surface-2:#DFEFDF;--l-line:#D0E5D0;--l-ink:#0D2114;--l-ink-2:#415B49;--l-ink-3:#5E7766;--l-accent:#2F7346;--l-on-accent:#FFFFFF;--l-brand:#4E9162;--l-brand-ink:#337348;--l-income:#618A4A;--l-income-ink:#4C7137;--l-expense:#DB573A;--l-expense-ink:#B73E23;--l-holiday:#DD4677;--l-holiday-ink:#BC2E5F;--d-bg:#081009;--d-surface:#101A12;--d-surface-2:#18271B;--d-line:#1D3222;--d-ink:#EBF1ED;--d-ink-2:#A4B1A8;--d-ink-3:#7D8A81;--d-accent:#97CDA5;--d-on-accent:#28302A;--d-brand:#5D9D6F;--d-brand-ink:#7AB589;--d-income:#6B9453;--d-income-ink:#8ABA6F;--d-expense:#DC6045;--d-expense-ink:#FD8C72;--d-holiday:#E06185;--d-holiday-ink:#FA8AA6;}
-[data-palette="dat"]{--l-bg:#F7EEE7;--l-surface:#FFFCF9;--l-surface-2:#F2E5DB;--l-line:#E8D7CA;--l-ink:#29170C;--l-ink-2:#674D3E;--l-ink-3:#836A5B;--l-accent:#9F5023;--l-on-accent:#FFFFFF;--l-brand:#BF6C41;--l-brand-ink:#9B5027;--l-income:#498B59;--l-income-ink:#347044;--l-expense:#DA5251;--l-expense-ink:#B53739;--l-holiday:#BF4FB9;--l-holiday-ink:#A1389B;--d-bg:#140D08;--d-surface:#1F1610;--d-surface-2:#2D2118;--d-line:#39291D;--d-ink:#F4EEEA;--d-ink-2:#B9ABA4;--d-ink-3:#92847C;--d-accent:#F2AB88;--d-on-accent:#352C27;--d-brand:#C4754D;--d-brand-ink:#E29670;--d-income:#559765;--d-income-ink:#71BD82;--d-expense:#DD5D5A;--d-expense-ink:#FF8B85;--d-holiday:#C869C1;--d-holiday-ink:#E18FDA;}
-[data-palette="suong"]{--l-bg:#E8F2F5;--l-surface:#F7FDFE;--l-surface-2:#DDEDF1;--l-line:#CCE2E7;--l-ink:#0A1F26;--l-ink-2:#3E5863;--l-ink-3:#5C747E;--l-accent:#316E7A;--l-on-accent:#FFFFFF;--l-brand:#518D99;--l-brand-ink:#366F7A;--l-income:#388E6D;--l-income-ink:#247457;--l-expense:#D55A3E;--l-expense-ink:#B24027;--l-holiday:#D94B78;--l-holiday-ink:#B7335F;--d-bg:#061013;--d-surface:#0E1A1D;--d-surface-2:#16262B;--d-line:#193137;--d-ink:#EAF0F3;--d-ink-2:#A2B1B8;--d-ink-3:#798990;--d-accent:#97C7D1;--d-on-accent:#253034;--d-brand:#5E96A2;--d-brand-ink:#7CB0BB;--d-income:#449977;--d-income-ink:#5DBD96;--d-expense:#D96449;--d-expense-ink:#FA8F76;--d-holiday:#DD6586;--d-holiday-ink:#F68DA6;}
-[data-palette="amoled"]{--l-bg:#FFFFFF;--l-surface:#F5F5F6;--l-surface-2:#E7E7EC;--l-line:#D8D8DE;--l-ink:#1B1B20;--l-ink-2:#525259;--l-ink-3:#6E6E75;--l-accent:#23232A;--l-on-accent:#FFFFFF;--l-brand:#008F95;--l-brand-ink:#007176;--l-income:#218E6E;--l-income-ink:#007356;--l-expense:#DB5032;--l-expense-ink:#B73719;--l-holiday:#E03E75;--l-holiday-ink:#BE255D;--d-bg:#000000;--d-surface:#0E0E11;--d-surface-2:#1B1B20;--d-line:#26262C;--d-ink:#EEEFF3;--d-ink-2:#A4A5AF;--d-ink-3:#7F7F89;--d-accent:#EEEFF3;--d-on-accent:#2D2D34;--d-brand:#199FA5;--d-brand-ink:#46B1B6;--d-income:#329B7A;--d-income-ink:#47BC96;--d-expense:#E05D40;--d-expense-ink:#F88267;--d-holiday:#E45D84;--d-holiday-ink:#F984A2;}
-[data-palette="nuadem"]{--l-bg:#EDF2FF;--l-surface:#FDFEFF;--l-surface-2:#E3EBFF;--l-line:#D4DFFB;--l-ink:#131B31;--l-ink-2:#495574;--l-ink-3:#64708F;--l-accent:#4860BE;--l-on-accent:#FFFFFF;--l-brand:#647EE0;--l-brand-ink:#4A61BA;--l-income:#1D9072;--l-income-ink:#00765B;--l-expense:#E05436;--l-expense-ink:#BA391C;--l-holiday:#E14076;--l-holiday-ink:#C12860;--d-bg:#050A1E;--d-surface:#0C142D;--d-surface-2:#141F42;--d-line:#192758;--d-ink:#EDEFF5;--d-ink-2:#A7ACB9;--d-ink-3:#7F8592;--d-accent:#A4BBFF;--d-on-accent:#2A2E36;--d-brand:#6B85E2;--d-brand-ink:#86A1F9;--d-income:#2E9B7C;--d-income-ink:#43BD99;--d-expense:#E05D40;--d-expense-ink:#FE876C;--d-holiday:#E45D84;--d-holiday-ink:#FA85A3;}
-[data-palette="tet"]{--l-bg:#FBF1E4;--l-surface:#FFFDFC;--l-surface-2:#F8E8D5;--l-line:#EFDAC2;--l-ink:#2E1211;--l-ink-2:#724B48;--l-ink-3:#8E6865;--l-accent:#BB3538;--l-on-accent:#FFFFFF;--l-brand:#A77E17;--l-brand-ink:#846100;--l-income:#488E59;--l-income-ink:#337344;--l-expense:#D45E00;--l-expense-ink:#A94A00;--l-holiday:#D84497;--l-holiday-ink:#B72C7D;--d-bg:#190909;--d-surface:#261112;--d-surface-2:#371B1C;--d-line:#472022;--d-ink:#F4EDEC;--d-ink-2:#BBAAA8;--d-ink-3:#948381;--d-accent:#E9BD63;--d-on-accent:#362B2A;--d-brand:#AD852C;--d-brand-ink:#C8A355;--d-income:#529863;--d-income-ink:#6CBC7E;--d-expense:#DB640E;--d-expense-ink:#FA8F54;--d-holiday:#DB5FA1;--d-holiday-ink:#F488BD;}
-[data-palette="sen"]{--l-bg:#FFEFF4;--l-surface:#FFFEFE;--l-surface-2:#FEE5ED;--l-line:#F8D6E2;--l-ink:#291420;--l-ink-2:#6B4C5D;--l-ink-3:#876979;--l-accent:#B23778;--l-on-accent:#FFFFFF;--l-brand:#46936A;--l-brand-ink:#29734E;--l-income:#4B8E57;--l-income-ink:#387443;--l-expense:#DD561F;--l-expense-ink:#B83E00;--l-holiday:#9B61EA;--l-holiday-ink:#8149C9;--d-bg:#180A0F;--d-surface:#231319;--d-surface-2:#331D25;--d-line:#41232F;--d-ink:#F3EDF0;--d-ink-2:#B8AAB1;--d-ink-3:#91838A;--d-accent:#FF98C7;--d-on-accent:#32292E;--d-brand:#569E76;--d-brand-ink:#73B690;--d-income:#559860;--d-income-ink:#6FBC7B;--d-expense:#DE602F;--d-expense-ink:#FF8C64;--d-holiday:#A376E9;--d-holiday-ink:#BF9AFE;}
-:root,.pv{--bg:var(--l-bg);--surface:var(--l-surface);--surface-2:var(--l-surface-2);--line:var(--l-line);--ink:var(--l-ink);--ink-2:var(--l-ink-2);--ink-3:var(--l-ink-3);--accent:var(--l-accent);--on-accent:var(--l-on-accent);--brand:var(--l-brand);--brand-ink:var(--l-brand-ink);--income:var(--l-income);--income-ink:var(--l-income-ink);--expense:var(--l-expense);--expense-ink:var(--l-expense-ink);--holiday:var(--l-holiday);--holiday-ink:var(--l-holiday-ink);--star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --toast-act:#F2B100;
+:root,[data-palette="than"]{--l-bg:#F3F4F7;--l-surface:#FFFFFF;--l-surface-2:#EEF0F4;--l-line:#E3E6EC;--l-ink:#171B26;--l-ink-2:#596072;--l-ink-3:#6E7485;--l-ink-3s:#616676;--l-accent:#1D2433;--l-accent-2:#00755B;--l-on-accent:#FFFFFF;--l-brand:#0F8A6D;--l-brand-ink:#0B7A60;--l-income:#0F8A6D;--l-income-ink:#0B7A60;--l-expense:#E4572E;--l-expense-ink:#C2421B;--l-holiday:#D6336C;--l-holiday-ink:#C2255C;--d-bg:#0E1015;--d-surface:#171A20;--d-surface-2:#222630;--d-line:#2A2F3A;--d-ink:#EDEFF4;--d-ink-2:#AAB0BF;--d-ink-3:#7F8697;--d-ink-3s:#8F95A4;--d-accent:#EDEFF4;--d-accent-2:#4FC2A4;--d-on-accent:#12151C;--d-brand:#24A184;--d-brand-ink:#43C7A5;--d-income:#24A184;--d-income-ink:#43C7A5;--d-expense:#E8644A;--d-expense-ink:#FF8A6E;--d-holiday:#F06595;--d-holiday-ink:#FF8CB3;}
+[data-palette="giay"]{--l-bg:#F6F1E5;--l-surface:#FFFCF6;--l-surface-2:#EEE7D6;--l-line:#E3DAC3;--l-ink:#231911;--l-ink-2:#5E5044;--l-ink-3:#7B6D62;--l-ink-3s:#6A5D53;--l-accent:#2D2117;--l-accent-2:#416593;--l-on-accent:#FFFFFF;--l-brand:#5E84B4;--l-brand-ink:#456793;--l-income:#4E8A58;--l-income-ink:#397043;--l-expense:#D65640;--l-expense-ink:#B23D29;--l-holiday:#D94876;--l-holiday-ink:#B72F5E;--d-bg:#120E0A;--d-surface:#1C1813;--d-surface-2:#29231D;--d-line:#352D23;--d-ink:#F2EFE9;--d-ink-2:#B4AEA1;--d-ink-3:#8D8779;--d-ink-3s:#9B968A;--d-accent:#F2EFE9;--d-accent-2:#9ABAE3;--d-on-accent:#312D25;--d-brand:#6B8FBD;--d-brand-ink:#89ABD7;--d-income:#5A9763;--d-income-ink:#76BC80;--d-expense:#DA624C;--d-expense-ink:#FD8E79;--d-holiday:#DE6385;--d-holiday-ink:#F88CA6;}
+[data-palette="tuongphan"]{--l-bg:#FFFFFF;--l-surface:#FFFFFF;--l-surface-2:#EBEBEB;--l-line:#8C8C8C;--l-ink:#000000;--l-ink-2:#2E2E2E;--l-ink-3:#4D4D4D;--l-ink-3s:#4D4D4D;--l-accent:#000000;--l-accent-2:#0A3FA8;--l-on-accent:#FFFFFF;--l-brand:#0A3FA8;--l-brand-ink:#0A3FA8;--l-income:#00693A;--l-income-ink:#00693A;--l-expense:#B3001B;--l-expense-ink:#B3001B;--l-holiday:#9C0F62;--l-holiday-ink:#9C0F62;--d-bg:#000000;--d-surface:#0D0D0D;--d-surface-2:#1F1F1F;--d-line:#9A9A9A;--d-ink:#FFFFFF;--d-ink-2:#E3E3E3;--d-ink-3:#BDBDBD;--d-ink-3s:#BDBDBD;--d-accent:#FFFFFF;--d-accent-2:#8CB8FF;--d-on-accent:#000000;--d-brand:#8CB8FF;--d-brand-ink:#8CB8FF;--d-income:#4FE0A0;--d-income-ink:#4FE0A0;--d-expense:#FF8D85;--d-expense-ink:#FF8D85;--d-holiday:#FF8FD0;--d-holiday-ink:#FF8FD0;}
+[data-palette="bien"]{--l-bg:#ECF5FD;--l-surface:#FEFEFF;--l-surface-2:#E2EFFB;--l-line:#D3E4F4;--l-ink:#0F1C2E;--l-ink-2:#455872;--l-ink-3:#61748C;--l-ink-3s:#55667D;--l-accent:#0069B5;--l-accent-2:#6158BC;--l-on-accent:#FFFFFF;--l-brand:#2389E2;--l-brand-ink:#006BB9;--l-income:#0F9272;--l-income-ink:#00775C;--l-expense:#E55131;--l-expense-ink:#C03717;--l-holiday:#E53975;--l-holiday-ink:#C62160;--d-bg:#060F1B;--d-surface:#0E1928;--d-surface-2:#15253A;--d-line:#182E4B;--d-ink:#ECEFF5;--d-ink-2:#A8B1BC;--d-ink-3:#7F8894;--d-ink-3s:#8F97A1;--d-accent:#89C3FF;--d-accent-2:#B5B5FF;--d-on-accent:#292E36;--d-brand:#3590E4;--d-brand-ink:#5DADFD;--d-income:#249C7C;--d-income-ink:#3EC29C;--d-expense:#E3593B;--d-expense-ink:#FF8D73;--d-holiday:#E75983;--d-holiday-ink:#FF88A6;}
+[data-palette="ngoc"]{--l-bg:#EBF7F2;--l-surface:#FDFFFE;--l-surface-2:#E0F2EA;--l-line:#D0E8DE;--l-ink:#07211A;--l-ink-2:#3C5D52;--l-ink-3:#5B7A6F;--l-ink-3s:#4D695F;--l-accent:#007651;--l-accent-2:#00787A;--l-on-accent:#FFFFFF;--l-brand:#2C966D;--l-brand-ink:#027853;--l-income:#528F54;--l-income-ink:#3E7541;--l-expense:#E1553D;--l-expense-ink:#BD3B26;--l-holiday:#E14076;--l-holiday-ink:#C22A61;--d-bg:#05110D;--d-surface:#0B1C16;--d-surface-2:#122922;--d-line:#13342A;--d-ink:#EAF1EE;--d-ink-2:#A3B3AD;--d-ink-3:#7B8C86;--d-ink-3s:#8C9A95;--d-accent:#84D1AD;--d-accent-2:#6FD0D2;--d-on-accent:#26312D;--d-brand:#41A179;--d-brand-ink:#63B992;--d-income:#5A975C;--d-income-ink:#77BE7A;--d-expense:#E05C45;--d-expense-ink:#FF8D77;--d-holiday:#E45D84;--d-holiday-ink:#FE89A6;}
+[data-palette="tim"]{--l-bg:#F7F1FB;--l-surface:#FFFEFF;--l-surface-2:#F2E8F9;--l-line:#E8DCF1;--l-ink:#22152B;--l-ink-2:#604F6E;--l-ink-3:#7C6C89;--l-ink-3s:#6B5C76;--l-accent:#8D47B2;--l-accent-2:#A6387C;--l-on-accent:#FFFFFF;--l-brand:#A862CF;--l-brand-ink:#8C4BB0;--l-income:#2A8F6B;--l-income-ink:#137555;--l-expense:#E05436;--l-expense-ink:#BB3B1E;--l-holiday:#E6424C;--l-holiday-ink:#C52A38;--d-bg:#120A18;--d-surface:#1E1425;--d-surface-2:#2B1E35;--d-line:#372544;--d-ink:#F1EEF3;--d-ink-2:#B2ABB8;--d-ink-3:#8B8491;--d-ink-3s:#99939F;--d-accent:#DBA3FD;--d-accent-2:#FC99D0;--d-on-accent:#2F2B33;--d-brand:#AD6BD2;--d-brand-ink:#CD90F1;--d-income:#389A76;--d-income-ink:#50BF94;--d-expense:#E05D40;--d-expense-ink:#FF8B70;--d-holiday:#E85F61;--d-holiday-ink:#FF8886;}
+[data-palette="hoanghon"]{--l-bg:#FFF1E8;--l-surface:#FFFEFE;--l-surface-2:#FEE8DA;--l-line:#F7DBC9;--l-ink:#2C140F;--l-ink-2:#6F4D45;--l-ink-3:#8B6A62;--l-ink-3s:#785A53;--l-accent:#A94A00;--l-accent-2:#AB3F49;--l-on-accent:#FFFFFF;--l-brand:#CC6526;--l-brand-ink:#AB4C06;--l-income:#039275;--l-income-ink:#00755D;--l-expense:#E54C58;--l-expense-ink:#C03241;--l-holiday:#D740A2;--l-holiday-ink:#B92B8A;--d-bg:#170C08;--d-surface:#231510;--d-surface-2:#321F18;--d-line:#41261D;--d-ink:#F4EDEB;--d-ink-2:#BAABA6;--d-ink-3:#93837F;--d-ink-3s:#A0928F;--d-accent:#FDA578;--d-accent-2:#FF9FA2;--d-on-accent:#352B28;--d-brand:#D06D35;--d-brand-ink:#EF915E;--d-income:#1E9C7E;--d-income-ink:#38C09E;--d-expense:#E4545D;--d-expense-ink:#FF8A8C;--d-holiday:#DB5DAB;--d-holiday-ink:#F587C8;}
+[data-palette="bachha"]{--l-bg:#E7FBF5;--l-surface:#FAFFFD;--l-surface-2:#D8F6EC;--l-line:#C6EDE1;--l-ink:#08201F;--l-ink-2:#3E5C5A;--l-ink-3:#5D7A77;--l-ink-3s:#4F6966;--l-accent:#187363;--l-accent-2:#207584;--l-on-accent:#FFFFFF;--l-brand:#429584;--l-brand-ink:#257667;--l-income:#558F5E;--l-income-ink:#41754A;--l-expense:#D95E4D;--l-expense-ink:#B54436;--l-holiday:#D84E78;--l-holiday-ink:#BA3963;--d-bg:#07120F;--d-surface:#0E1C19;--d-surface-2:#152924;--d-line:#18342E;--d-ink:#E9F1F0;--d-ink-2:#A3B4B2;--d-ink-3:#7A8C8A;--d-ink-3s:#8B9A98;--d-accent:#8DCDBE;--d-accent-2:#89CAD7;--d-on-accent:#253030;--d-brand:#509C8C;--d-brand-ink:#71B7A7;--d-income:#5C9665;--d-income-ink:#7ABC84;--d-expense:#D86453;--d-expense-ink:#FA907F;--d-holiday:#DB6686;--d-holiday-ink:#F68FA8;}
+[data-palette="kem"]{--l-bg:#FBF5DB;--l-surface:#FFFEF9;--l-surface-2:#F8EEC7;--l-line:#EFE1AE;--l-ink:#251904;--l-ink-2:#655438;--l-ink-3:#817156;--l-ink-3s:#6F6148;--l-accent:#866000;--l-accent-2:#985523;--l-on-accent:#FFFFFF;--l-brand:#A87E24;--l-brand-ink:#876200;--l-income:#588E5A;--l-income-ink:#437445;--l-expense:#DA5B4F;--l-expense-ink:#B54137;--l-holiday:#D94B78;--l-holiday-ink:#BB3762;--d-bg:#130F07;--d-surface:#1D190E;--d-surface-2:#2A2415;--d-line:#352D18;--d-ink:#F2EFE9;--d-ink-2:#B6AFA3;--d-ink-3:#8F877B;--d-ink-3s:#9D968B;--d-accent:#DBB878;--d-accent-2:#EDAE85;--d-on-accent:#322D25;--d-brand:#AD8533;--d-brand-ink:#C9A35B;--d-income:#5F9661;--d-income-ink:#7DBC7F;--d-expense:#D96255;--d-expense-ink:#FC8E81;--d-holiday:#DD6586;--d-holiday-ink:#F68DA6;}
+[data-palette="lavender"]{--l-bg:#F4F3FF;--l-surface:#FEFDFF;--l-surface-2:#EDEAFF;--l-line:#E2DDFF;--l-ink:#1A192E;--l-ink-2:#545371;--l-ink-3:#70708D;--l-ink-3s:#60607A;--l-accent:#665DA4;--l-accent-2:#85538C;--l-on-accent:#FFFFFF;--l-brand:#837BC5;--l-brand-ink:#685FA3;--l-income:#3C8E6E;--l-income-ink:#287558;--l-expense:#D75C4B;--l-expense-ink:#B24234;--l-holiday:#D05095;--l-holiday-ink:#B13B7C;--d-bg:#0F0D1A;--d-surface:#191726;--d-surface-2:#252237;--d-line:#2E2947;--d-ink:#EEEEF4;--d-ink-2:#AEAEBC;--d-ink-3:#878795;--d-ink-3s:#9696A2;--d-accent:#BAB5F4;--d-accent-2:#D9ABE0;--d-on-accent:#2D2D36;--d-brand:#8981C8;--d-brand-ink:#A7A1E5;--d-income:#469878;--d-income-ink:#62BF99;--d-expense:#D86453;--d-expense-ink:#FA907F;--d-holiday:#D4689F;--d-holiday-ink:#EE8FBD;}
+[data-palette="hongphan"]{--l-bg:#FFF1F4;--l-surface:#FFFDFD;--l-surface-2:#FFE7EB;--l-line:#FFD6DE;--l-ink:#2A1518;--l-ink-2:#6D4E53;--l-ink-3:#896B6F;--l-ink-3s:#765B5F;--l-accent:#A64662;--l-accent-2:#924B86;--l-on-accent:#FFFFFF;--l-brand:#C5617D;--l-brand-ink:#A54964;--l-income:#418E69;--l-income-ink:#2D7553;--l-expense:#D6602D;--l-expense-ink:#B2450F;--l-holiday:#A064DB;--l-holiday-ink:#854CBB;--d-bg:#170C0E;--d-surface:#221518;--d-surface-2:#321F23;--d-line:#3F262C;--d-ink:#F4EDEE;--d-ink-2:#BCABAD;--d-ink-3:#958486;--d-ink-3s:#A29395;--d-accent:#F7A1B6;--d-accent-2:#E7A4D9;--d-on-accent:#342A2B;--d-brand:#C96A83;--d-brand-ink:#EA8EA5;--d-income:#4B9872;--d-income-ink:#66BD91;--d-expense:#D76738;--d-expense-ink:#F89269;--d-holiday:#A877DC;--d-holiday-ink:#C49AF3;}
+[data-palette="rung"]{--l-bg:#EAF5EA;--l-surface:#F9FEF9;--l-surface-2:#DFEFDF;--l-line:#D0E5D0;--l-ink:#0D2114;--l-ink-2:#415B49;--l-ink-3:#5E7766;--l-ink-3s:#506657;--l-accent:#2F7346;--l-accent-2:#007A71;--l-on-accent:#FFFFFF;--l-brand:#4E9162;--l-brand-ink:#337348;--l-income:#618A4A;--l-income-ink:#4C7137;--l-expense:#DB573A;--l-expense-ink:#B73E23;--l-holiday:#DD4677;--l-holiday-ink:#BC2E5F;--d-bg:#081009;--d-surface:#101A12;--d-surface-2:#18271B;--d-line:#1D3222;--d-ink:#EBF1ED;--d-ink-2:#A4B1A8;--d-ink-3:#7D8A81;--d-ink-3s:#8D9991;--d-accent:#97CDA5;--d-accent-2:#7FCFC5;--d-on-accent:#28302A;--d-brand:#5D9D6F;--d-brand-ink:#7AB589;--d-income:#6B9453;--d-income-ink:#8ABA6F;--d-expense:#DC6045;--d-expense-ink:#FD8C72;--d-holiday:#E06185;--d-holiday-ink:#FA8AA6;}
+[data-palette="dat"]{--l-bg:#F7EEE7;--l-surface:#FFFCF9;--l-surface-2:#F2E5DB;--l-line:#E8D7CA;--l-ink:#29170C;--l-ink-2:#674D3E;--l-ink-3:#836A5B;--l-ink-3s:#715B4D;--l-accent:#9F5023;--l-accent-2:#A04B4A;--l-on-accent:#FFFFFF;--l-brand:#BF6C41;--l-brand-ink:#9B5027;--l-income:#498B59;--l-income-ink:#347044;--l-expense:#DA5251;--l-expense-ink:#B53739;--l-holiday:#BF4FB9;--l-holiday-ink:#A1389B;--d-bg:#140D08;--d-surface:#1F1610;--d-surface-2:#2D2118;--d-line:#39291D;--d-ink:#F4EEEA;--d-ink-2:#B9ABA4;--d-ink-3:#92847C;--d-ink-3s:#A0938C;--d-accent:#F2AB88;--d-accent-2:#F6A5A2;--d-on-accent:#352C27;--d-brand:#C4754D;--d-brand-ink:#E29670;--d-income:#559765;--d-income-ink:#71BD82;--d-expense:#DD5D5A;--d-expense-ink:#FF8B85;--d-holiday:#C869C1;--d-holiday-ink:#E18FDA;}
+[data-palette="suong"]{--l-bg:#E8F2F5;--l-surface:#F7FDFE;--l-surface-2:#DDEDF1;--l-line:#CCE2E7;--l-ink:#0A1F26;--l-ink-2:#3E5863;--l-ink-3:#5C747E;--l-ink-3s:#4E646D;--l-accent:#316E7A;--l-accent-2:#4B6D8B;--l-on-accent:#FFFFFF;--l-brand:#518D99;--l-brand-ink:#366F7A;--l-income:#388E6D;--l-income-ink:#247457;--l-expense:#D55A3E;--l-expense-ink:#B24027;--l-holiday:#D94B78;--l-holiday-ink:#B7335F;--d-bg:#061013;--d-surface:#0E1A1D;--d-surface-2:#16262B;--d-line:#193137;--d-ink:#EAF0F3;--d-ink-2:#A2B1B8;--d-ink-3:#798990;--d-ink-3s:#8A989E;--d-accent:#97C7D1;--d-accent-2:#A3C2DE;--d-on-accent:#253034;--d-brand:#5E96A2;--d-brand-ink:#7CB0BB;--d-income:#449977;--d-income-ink:#5DBD96;--d-expense:#D96449;--d-expense-ink:#FA8F76;--d-holiday:#DD6586;--d-holiday-ink:#F68DA6;}
+[data-palette="amoled"]{--l-bg:#FFFFFF;--l-surface:#F5F5F6;--l-surface-2:#E7E7EC;--l-line:#D8D8DE;--l-ink:#1B1B20;--l-ink-2:#525259;--l-ink-3:#6E6E75;--l-ink-3s:#5E5E65;--l-accent:#23232A;--l-accent-2:#007176;--l-on-accent:#FFFFFF;--l-brand:#008F95;--l-brand-ink:#007176;--l-income:#218E6E;--l-income-ink:#007356;--l-expense:#DB5032;--l-expense-ink:#B73719;--l-holiday:#E03E75;--l-holiday-ink:#BE255D;--d-bg:#000000;--d-surface:#0E0E11;--d-surface-2:#1B1B20;--d-line:#26262C;--d-ink:#EEEFF3;--d-ink-2:#A4A5AF;--d-ink-3:#7F7F89;--d-ink-3s:#8F9098;--d-accent:#EEEFF3;--d-accent-2:#6DC9CE;--d-on-accent:#2D2D34;--d-brand:#199FA5;--d-brand-ink:#46B1B6;--d-income:#329B7A;--d-income-ink:#47BC96;--d-expense:#E05D40;--d-expense-ink:#F88267;--d-holiday:#E45D84;--d-holiday-ink:#F984A2;}
+[data-palette="nuadem"]{--l-bg:#EDF2FF;--l-surface:#FDFEFF;--l-surface-2:#E3EBFF;--l-line:#D4DFFB;--l-ink:#131B31;--l-ink-2:#495574;--l-ink-3:#64708F;--l-ink-3s:#58637F;--l-accent:#4860BE;--l-accent-2:#7B50AA;--l-on-accent:#FFFFFF;--l-brand:#647EE0;--l-brand-ink:#4A61BA;--l-income:#1D9072;--l-income-ink:#00765B;--l-expense:#E05436;--l-expense-ink:#BA391C;--l-holiday:#E14076;--l-holiday-ink:#C12860;--d-bg:#050A1E;--d-surface:#0C142D;--d-surface-2:#141F42;--d-line:#192758;--d-ink:#EDEFF5;--d-ink-2:#A7ACB9;--d-ink-3:#7F8592;--d-ink-3s:#8F94A0;--d-accent:#A4BBFF;--d-accent-2:#CEAAFD;--d-on-accent:#2A2E36;--d-brand:#6B85E2;--d-brand-ink:#86A1F9;--d-income:#2E9B7C;--d-income-ink:#43BD99;--d-expense:#E05D40;--d-expense-ink:#FE876C;--d-holiday:#E45D84;--d-holiday-ink:#FA85A3;}
+[data-palette="tet"]{--l-bg:#FBF1E4;--l-surface:#FFFDFC;--l-surface-2:#F8E8D5;--l-line:#EFDAC2;--l-ink:#2E1211;--l-ink-2:#724B48;--l-ink-3:#8E6865;--l-ink-3s:#7B5856;--l-accent:#BB3538;--l-accent-2:#A05000;--l-on-accent:#FFFFFF;--l-brand:#A77E17;--l-brand-ink:#846100;--l-income:#488E59;--l-income-ink:#337344;--l-expense:#D45E00;--l-expense-ink:#A94A00;--l-holiday:#D84497;--l-holiday-ink:#B72C7D;--d-bg:#190909;--d-surface:#261112;--d-surface-2:#371B1C;--d-line:#472022;--d-ink:#F4EDEC;--d-ink-2:#BBAAA8;--d-ink-3:#948381;--d-ink-3s:#A19291;--d-accent:#E9BD63;--d-accent-2:#FFA568;--d-on-accent:#362B2A;--d-brand:#AD852C;--d-brand-ink:#C8A355;--d-income:#529863;--d-income-ink:#6CBC7E;--d-expense:#DB640E;--d-expense-ink:#FA8F54;--d-holiday:#DB5FA1;--d-holiday-ink:#F488BD;}
+[data-palette="sen"]{--l-bg:#FFEFF4;--l-surface:#FFFEFE;--l-surface-2:#FEE5ED;--l-line:#F8D6E2;--l-ink:#291420;--l-ink-2:#6B4C5D;--l-ink-3:#876979;--l-ink-3s:#745968;--l-accent:#B23778;--l-accent-2:#8E44A4;--l-on-accent:#FFFFFF;--l-brand:#46936A;--l-brand-ink:#29734E;--l-income:#4B8E57;--l-income-ink:#387443;--l-expense:#DD561F;--l-expense-ink:#B83E00;--l-holiday:#9B61EA;--l-holiday-ink:#8149C9;--d-bg:#180A0F;--d-surface:#231319;--d-surface-2:#331D25;--d-line:#41232F;--d-ink:#F3EDF0;--d-ink-2:#B8AAB1;--d-ink-3:#91838A;--d-ink-3s:#9F9298;--d-accent:#FF98C7;--d-accent-2:#E2A1F6;--d-on-accent:#32292E;--d-brand:#569E76;--d-brand-ink:#73B690;--d-income:#559860;--d-income-ink:#6FBC7B;--d-expense:#DE602F;--d-expense-ink:#FF8C64;--d-holiday:#A376E9;--d-holiday-ink:#BF9AFE;}
+:root,.pv{--bg:var(--l-bg);--surface:var(--l-surface);--surface-2:var(--l-surface-2);--line:var(--l-line);--ink:var(--l-ink);--ink-2:var(--l-ink-2);--ink-3:var(--l-ink-3);--ink-3s:var(--l-ink-3s);--accent:var(--l-accent);--accent-2:var(--l-accent-2);--on-accent:var(--l-on-accent);--brand:var(--l-brand);--brand-ink:var(--l-brand-ink);--income:var(--l-income);--income-ink:var(--l-income-ink);--expense:var(--l-expense);--expense-ink:var(--l-expense-ink);--holiday:var(--l-holiday);--holiday-ink:var(--l-holiday-ink);--star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --toast-act:#F2B100;
 --shadow:0 1px 2px rgba(23,27,38,.06);
+--lo:rgba(23,27,38,.14); --hi:rgba(255,255,255,.9); --rim:rgba(255,255,255,.72); --veil:rgba(0,0,0,.16);
+--glass:66%; --aura:16%; --hard:var(--ink);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]),:root:not([data-theme="light"]) .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--accent:var(--d-accent);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]),:root:not([data-theme="light"]) .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--ink-3s:var(--d-ink-3s);--accent:var(--d-accent);--accent-2:var(--d-accent-2);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
 --shadow:none;
+--lo:rgba(0,0,0,.55); --hi:rgba(255,255,255,.06); --rim:rgba(255,255,255,.12); --veil:rgba(255,255,255,.2);
+--glass:60%; --aura:26%; --hard:color-mix(in srgb,var(--ink) 62%,var(--bg));
 color-scheme:dark}}
-:root[data-theme="dark"],:root[data-theme="dark"] .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--accent:var(--d-accent);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
+:root[data-theme="dark"],:root[data-theme="dark"] .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--ink-3s:var(--d-ink-3s);--accent:var(--d-accent);--accent-2:var(--d-accent-2);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
 --shadow:none;
+--lo:rgba(0,0,0,.55); --hi:rgba(255,255,255,.06); --rim:rgba(255,255,255,.12); --veil:rgba(255,255,255,.2);
+--glass:60%; --aura:26%; --hard:color-mix(in srgb,var(--ink) 62%,var(--bg));
 color-scheme:dark;}
-:root[data-app-theme="light"],:root[data-app-theme="light"] .pv{--bg:var(--l-bg);--surface:var(--l-surface);--surface-2:var(--l-surface-2);--line:var(--l-line);--ink:var(--l-ink);--ink-2:var(--l-ink-2);--ink-3:var(--l-ink-3);--accent:var(--l-accent);--on-accent:var(--l-on-accent);--brand:var(--l-brand);--brand-ink:var(--l-brand-ink);--income:var(--l-income);--income-ink:var(--l-income-ink);--expense:var(--l-expense);--expense-ink:var(--l-expense-ink);--holiday:var(--l-holiday);--holiday-ink:var(--l-holiday-ink);--star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --toast-act:#F2B100;
+:root[data-app-theme="light"],:root[data-app-theme="light"] .pv{--bg:var(--l-bg);--surface:var(--l-surface);--surface-2:var(--l-surface-2);--line:var(--l-line);--ink:var(--l-ink);--ink-2:var(--l-ink-2);--ink-3:var(--l-ink-3);--ink-3s:var(--l-ink-3s);--accent:var(--l-accent);--accent-2:var(--l-accent-2);--on-accent:var(--l-on-accent);--brand:var(--l-brand);--brand-ink:var(--l-brand-ink);--income:var(--l-income);--income-ink:var(--l-income-ink);--expense:var(--l-expense);--expense-ink:var(--l-expense-ink);--holiday:var(--l-holiday);--holiday-ink:var(--l-holiday-ink);--star:#F2B100; --warn:#E5A100; --warn-ink:#8A5A00; --toast-act:#F2B100;
 --shadow:0 1px 2px rgba(23,27,38,.06);
+--lo:rgba(23,27,38,.14); --hi:rgba(255,255,255,.9); --rim:rgba(255,255,255,.72); --veil:rgba(0,0,0,.16);
+--glass:66%; --aura:16%; --hard:var(--ink);
 color-scheme:light;}
-:root[data-app-theme="dark"],:root[data-app-theme="dark"] .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--accent:var(--d-accent);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
+:root[data-app-theme="dark"],:root[data-app-theme="dark"] .pv{--bg:var(--d-bg);--surface:var(--d-surface);--surface-2:var(--d-surface-2);--line:var(--d-line);--ink:var(--d-ink);--ink-2:var(--d-ink-2);--ink-3:var(--d-ink-3);--ink-3s:var(--d-ink-3s);--accent:var(--d-accent);--accent-2:var(--d-accent-2);--on-accent:var(--d-on-accent);--brand:var(--d-brand);--brand-ink:var(--d-brand-ink);--income:var(--d-income);--income-ink:var(--d-income-ink);--expense:var(--d-expense);--expense-ink:var(--d-expense-ink);--holiday:var(--d-holiday);--holiday-ink:var(--d-holiday-ink);--star:#FFC62E; --warn:#D99A0B; --warn-ink:#F2C14E; --toast-act:#7A4F00;
 --shadow:none;
+--lo:rgba(0,0,0,.55); --hi:rgba(255,255,255,.06); --rim:rgba(255,255,255,.12); --veil:rgba(255,255,255,.2);
+--glass:60%; --aura:26%; --hard:color-mix(in srgb,var(--ink) 62%,var(--bg));
 color-scheme:dark;}
 /* We save: one phone-width column, a solid top bar, bottom tabs, sheets for every edit */
 :root{
@@ -57,7 +67,7 @@ color-scheme:dark;}
 /* the color tokens (:root, dark mode, data-app-theme) are generated from themes.css and placed before this file */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{height:100%;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--body);min-height:100%;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font:calc(15px*var(--fs))/1.4 var(--body);min-height:100%;display:flex;flex-direction:column}
 html.sheet-open{overflow:hidden} /* not on body too: that would unstick the top bar */
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -79,7 +89,7 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
   display:flex;flex-direction:column;gap:14px}
 
 .page-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px}
-.page-title{font-size:26px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.page-title{font-size:calc(26px*var(--fs));font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .brand span{color:var(--brand-ink)}
 .head-actions{display:flex;align-items:center;gap:8px}
 .page-head .seg{width:150px}
@@ -87,11 +97,11 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 .icon-btn:active{background:var(--surface-2)}
 .month-nav{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:14px;padding:2px;box-shadow:var(--shadow);
   touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.month-nav strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.month-label{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.month-nav strong{font-size:calc(15px*var(--fs));font-weight:600;font-variant-numeric:tabular-nums}
+.month-label{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;font-size:calc(15px*var(--fs));font-weight:650;font-variant-numeric:tabular-nums}
 .month-label:active{background:var(--surface-2)}
 .month-label svg{color:var(--ink-3)}
-.more-btn{width:100%;min-height:36px;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.more-btn{width:100%;min-height:36px;margin-top:4px;font-size:calc(13.5px*var(--fs));font-weight:600;color:var(--ink-2)}
 .tx-card .seg{margin-bottom:12px}
 .tx-card,.cat-card,.plan-sum{touch-action:pan-y}
 .tx-card,.cat-card{overflow-x:clip}
@@ -100,10 +110,10 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 
 .card{background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
-.section-head h2{font-size:15px;font-weight:650}
-.link-btn{font-size:14px;font-weight:600;color:var(--brand-ink);padding:4px 2px}
+.section-head h2{font-size:calc(15px*var(--fs));font-weight:650}
+.link-btn{font-size:calc(14px*var(--fs));font-weight:600;color:var(--brand-ink);padding:4px 2px}
 .muted{color:var(--ink-3)}
-.small{font-size:13px}
+.small{font-size:calc(13px*var(--fs))}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:var(--surface-2);color:var(--ink);text-decoration:none}
 .btn:active{filter:brightness(.94)}
@@ -112,41 +122,42 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 .btn-block{width:100%}
 
 .seg{display:flex;background:var(--surface-2);border-radius:12px;padding:3px;gap:2px}
-.seg button{flex:1;min-height:34px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink-2);padding:0 10px;white-space:nowrap}
+.seg button{flex:1;min-height:34px;border-radius:9px;font-size:calc(14px*var(--fs));font-weight:600;color:var(--ink-2);padding:0 10px;white-space:nowrap}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:359px){.seg button{padding:0 5px}}
 
 .num{font-family:var(--num);font-variant-numeric:tabular-nums}
 .inc{color:var(--income-ink)} .exp{color:var(--expense-ink)}
 
-.balance-label{font-size:13px;color:var(--ink-3)}
-.balance-value{font:700 34px/1.15 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:2px 0 14px;overflow-wrap:anywhere}
+.balance-label{font-size:calc(13px*var(--fs));color:var(--ink-3)}
+.balance-value{font:700 calc(34px*var(--fs))/1.15 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:2px 0 14px;overflow-wrap:anywhere}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .split>div{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}
-.split b{display:block;font:650 17px/1.3 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.split span{font-size:12px;color:var(--ink-2)}
+.split b{display:block;font:650 calc(17px*var(--fs))/1.3 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.split span{font-size:calc(12px*var(--fs));color:var(--ink-2)}
 
 .badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
 .meter{height:7px;border-radius:99px;background:var(--surface-2);overflow:hidden}
 .meter span{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .35s ease}
 .meter.warn span{background:var(--warn)} .meter.over span{background:var(--expense)}
-.status{font-size:12px;color:var(--ink-3)}
+.status{font-size:calc(12px*var(--fs));color:var(--ink-3)}
 .status.warn{color:var(--warn-ink);font-weight:600} .status.over{color:var(--expense-ink);font-weight:600}
 .lim{display:flex;gap:12px;align-items:center;padding:8px 0}
 .lim-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.lim-top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.lim-top{display:flex;justify-content:space-between;gap:8px;font-size:calc(14px*var(--fs))}
 .total-lim{margin-top:14px;display:flex;flex-direction:column;gap:6px}
 
-.day-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-3);padding:12px 0 4px;border-bottom:1px solid var(--line)}
+.day-head{display:flex;justify-content:space-between;gap:8px;font-size:calc(13px*var(--fs));color:var(--ink-3);padding:12px 0 4px;border-bottom:1px solid var(--line)}
 .day-head:first-of-type{padding-top:0}
 .row-btn{display:flex;width:100%;align-items:center;gap:12px;padding:9px 0;text-align:left;border-radius:10px}
 .row-btn:active{background:var(--surface-2)}
 .row-main{flex:1;min-width:0}
 .row-title{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row-sub{font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row-amt{font:600 15px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row-sub{font-size:calc(12.5px*var(--fs));color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-amt{font:600 calc(15px*var(--fs)) var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
 .star-badge{color:var(--star);background:color-mix(in srgb,var(--star) 16%,transparent)}
 
-.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--star) 16%,var(--surface));border-radius:14px;padding:10px 14px;font-size:13px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--star) 16%,var(--surface));border-radius:14px;padding:10px 14px;font-size:calc(13px*var(--fs))}
 .banner button{font-weight:700;white-space:nowrap;padding:6px 0}
 .banner .lines{display:flex;flex-direction:column;gap:3px;min-width:0}
 .banner svg{display:inline;vertical-align:-2px;color:var(--warn-ink)}
@@ -154,21 +165,21 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;
   background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 4px)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--ink-3);min-height:48px;justify-content:center}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:calc(11px*var(--fs));font-weight:600;color:var(--ink-3);min-height:48px;justify-content:center}
 .tab.on{color:var(--accent)}
 .fab{justify-self:center;width:54px;height:54px;border-radius:18px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin-bottom:2px;touch-action:none}
 .fab:active{transform:scale(.94)}
 @media (min-width:520px){.tabbar{left:50%;width:520px;margin-left:-260px;border-radius:18px 18px 0 0}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* reduced motion and the Hiệu ứng setting are handled in styles.css */
 .row-title,.row-sub{display:block}
 .sheet:focus{outline:none}
 /* calendar */
 .cal{padding:10px 8px}
 .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.cal-dow span{text-align:center;font-size:11px;font-weight:600;color:var(--ink-3);padding:4px 0 6px}
-.cal-dow span:nth-child(7){color:var(--expense-ink)}
+.cal-dow span{text-align:center;font-size:calc(11px*var(--fs));font-weight:600;color:var(--ink-3);padding:4px 0 6px}
+.cal-dow span.sun{color:var(--expense-ink)}
 .cell{position:relative;height:58px;border-radius:10px;display:flex;flex-direction:column;align-items:center;padding-top:5px;gap:1px;overflow:hidden}
-.cell .d{font:600 14px/22px var(--num);width:24px;height:22px;text-align:center;border-radius:8px}
+.cell .d{font:600 calc(14px*var(--fs))/22px var(--num);width:24px;height:22px;text-align:center;border-radius:8px}
 .cell.other{opacity:.35}
 .cell.hol .d{color:var(--holiday-ink)}
 .cell.off{background:color-mix(in srgb,var(--holiday) 9%,transparent)}
@@ -176,39 +187,39 @@ html.preview body::before{content:"";position:fixed;inset:0 0 auto;height:env(sa
 .cell.today .d{background:var(--accent);color:var(--on-accent)}
 .cell.sel{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cell .star{position:absolute;top:3px;right:2px;color:var(--star)}
-.cell .a{font:600 10px/12px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.cell .a{font:600 calc(10px*var(--fs))/12px var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
 
-.cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px 4px 2px;font-size:11.5px;color:var(--ink-3)}
+.cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px 4px 2px;font-size:calc(11.5px*var(--fs));color:var(--ink-3)}
 .cal-legend span{display:inline-flex;align-items:center;gap:5px}
 .cal-legend .lg-dot{width:6px;height:6px;border-radius:50%;background:var(--holiday)}
 .cal-legend .lg-off{width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--holiday) 18%,transparent)}
 .cal-legend .lg-star{color:var(--star)}
 .flag-badge{color:var(--holiday-ink);background:color-mix(in srgb,var(--holiday) 14%,transparent);font-weight:700}
 .row-static{display:flex;align-items:center;gap:12px;padding:9px 0}
-.lunar{display:block;font-size:12.5px;color:var(--ink-3);margin-top:1px}
-.tag{display:inline-block;font:700 11px/1.5 var(--body);padding:0 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.lunar{display:block;font-size:calc(12.5px*var(--fs));color:var(--ink-3);margin-top:1px}
+.tag{display:inline-block;font:700 calc(11px*var(--fs))/1.5 var(--body);padding:0 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
 .tag.off{background:color-mix(in srgb,var(--holiday) 14%,transparent);color:var(--holiday-ink)}
 .row-amt.bell{display:inline-flex;align-items:center;gap:6px}
 
 /* analysis */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tile{background:var(--surface);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
-.tile span{font-size:12px;color:var(--ink-3)}
-.tile b{display:block;font:700 17px/1.35 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile span{font-size:calc(12px*var(--fs));color:var(--ink-3)}
+.tile b{display:block;font:700 calc(17px*var(--fs))/1.35 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bar-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 0}
 .bar-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.bar-top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bar-top{display:flex;justify-content:space-between;gap:8px;font-size:calc(14px*var(--fs))}
 .bar-track{height:8px;background:var(--surface-2);border-radius:4px}
 .bar-fill{height:8px;border-radius:0 4px 4px 0;min-width:3px}
-.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.legend{display:flex;gap:14px;font-size:calc(12.5px*var(--fs));color:var(--ink-2);margin-bottom:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 .chart{width:100%;height:auto;display:block}
-.chart text{fill:var(--ink-3);font:10.5px var(--body)}
+.chart text{fill:var(--ink-3);font:calc(10.5px*var(--fs)) var(--body)}
 .chart .grid{stroke:var(--line);stroke-width:1}
 .chart .hit{fill:transparent;cursor:pointer}
 .chart .hit.on{fill:var(--ink);fill-opacity:.06}
-.tip{margin-top:8px;background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
-details{margin-top:10px;font-size:13px}
+.tip{margin-top:8px;background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:calc(13px*var(--fs));display:flex;flex-wrap:wrap;gap:4px 14px}
+details{margin-top:10px;font-size:calc(13px*var(--fs))}
 summary{color:var(--ink-2);cursor:pointer;padding:4px 0}
 .data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .data th,.data td{text-align:right;padding:5px 0;border-bottom:1px solid var(--line);font-weight:500}
@@ -218,20 +229,20 @@ summary{color:var(--ink-2);cursor:pointer;padding:4px 0}
 .facts li span{color:var(--ink-2)} .facts li b{text-align:right}
 
 /* trial budget */
-.plan-note{font-size:13px;color:var(--ink-3);text-align:center}
+.plan-note{font-size:calc(13px*var(--fs));color:var(--ink-3s);text-align:center}
 .plan-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto 28px;gap:8px;align-items:center;padding:4px 0}
 .plan-row .badge{width:34px;height:34px;border-radius:10px}
-.plan-row input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;font-size:16px;border-radius:0}
-.cell-btn{font:600 15px var(--num);font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:10px;min-height:38px;min-width:108px;padding:0 10px;text-align:right}
+.plan-row input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;font-size:calc(16px*var(--fs));border-radius:0}
+.cell-btn{font:600 calc(15px*var(--fs)) var(--num);font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:10px;min-height:38px;min-width:108px;padding:0 10px;text-align:right}
 .del{width:28px;height:36px;color:var(--ink-3);display:grid;place-items:center}
 .sum-line{display:flex;justify-content:space-between;font-weight:650}
-.add-row{margin-top:6px;width:100%;min-height:40px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink-2);font-weight:600;font-size:14px}
+.add-row{margin-top:6px;width:100%;min-height:40px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink-2);font-weight:600;font-size:calc(14px*var(--fs))}
 .stack{display:flex;flex-direction:column;gap:8px}
 .compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .compare button{background:var(--surface-2);border-radius:12px;padding:9px 6px;text-align:center}
 .compare button.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
-.compare span{display:block;font-size:12px;color:var(--ink-3)}
-.compare b{font:700 15px var(--num);font-variant-numeric:tabular-nums}
+.compare span{display:block;font-size:calc(12px*var(--fs));color:var(--ink-3)}
+.compare b{font:700 calc(15px*var(--fs)) var(--num);font-variant-numeric:tabular-nums}
 
 /* sheets */
 .sheet-wrap{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
@@ -243,7 +254,7 @@ summary{color:var(--ink-2);cursor:pointer;padding:4px 0}
 .sheet-wrap.show .sheet{transform:none}
 .sheet-head{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;padding:14px 12px 6px;gap:6px;touch-action:none}
 .grab{position:absolute;top:4px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:color-mix(in srgb,var(--ink-3) 40%,transparent)}
-.sheet-head h3{text-align:center;font-size:16px}
+.sheet-head h3{text-align:center;font-size:calc(16px*var(--fs))}
 .sheet-head>button{min-height:40px;font-weight:600;color:var(--ink-2);text-align:left;padding:0 4px}
 .sheet-head>button.strong{color:var(--brand-ink);font-weight:700;text-align:right}
 .sheet-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 16px 16px;display:flex;flex-direction:column;gap:14px}
@@ -251,28 +262,28 @@ summary{color:var(--ink-2);cursor:pointer;padding:4px 0}
 .sheet-foot{padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
 
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.field>span{font-size:12.5px;color:var(--ink-3);font-weight:600}
-.input{width:100%;min-width:0;min-height:44px;background:var(--surface-2);border:0;border-radius:12px;padding:9px 12px;font-size:16px;-webkit-appearance:none;appearance:none;text-align:left}
+.field>span{font-size:calc(12.5px*var(--fs));color:var(--ink-3);font-weight:600}
+.input{width:100%;min-width:0;min-height:44px;background:var(--surface-2);border:0;border-radius:12px;padding:9px 12px;font-size:calc(16px*var(--fs));-webkit-appearance:none;appearance:none;text-align:left}
 input[type=date].input::-webkit-date-and-time-value,input[type=time].input::-webkit-date-and-time-value{text-align:left}
 textarea.input{resize:none;min-height:84px}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
 
 .amount{text-align:center;padding:2px 0;width:100%}
 .amount-sub{min-height:32px;display:flex;align-items:center;justify-content:center}
-.amount-expr{font:13px var(--num);color:var(--ink-3);overflow-wrap:anywhere}
-.amount-value{font:700 36px/1.15 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.amount-expr{font:calc(13px*var(--fs)) var(--num);color:var(--ink-3);overflow-wrap:anywhere}
+.amount-value{font:700 calc(36px*var(--fs))/1.15 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.chip{background:var(--surface-2);border-radius:99px;min-height:34px;padding:0 12px;font:600 13px var(--num)}
+.chip{background:var(--surface-2);border-radius:99px;min-height:34px;padding:0 12px;font:600 calc(13px*var(--fs)) var(--num)}
 .pick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px}
-.pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:12px;font-size:11px;color:var(--ink-2);min-width:0}
+.pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:12px;font-size:calc(11px*var(--fs));color:var(--ink-2);min-width:0}
 .pick span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick.on{background:var(--surface-2);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--accent)}
 .keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.key{min-height:clamp(48px,7.6vh,62px);border-radius:14px;background:var(--surface-2);font:600 27px var(--num);display:grid;place-items:center;-webkit-touch-callout:none}
-.key[data-key="000"]{font-size:23px}
-.key.op{font-size:31px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand-ink)}
+.key{min-height:clamp(48px,7.6vh,62px);border-radius:14px;background:var(--surface-2);font:600 calc(27px*var(--fs)) var(--num);display:grid;place-items:center;-webkit-touch-callout:none}
+.key[data-key="000"]{font-size:calc(23px*var(--fs))}
+.key.op{font-size:calc(31px*var(--fs));background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand-ink)}
 .key:active{filter:brightness(.86);transform:scale(.97)}
-@media (max-height:700px){.amount-value{font-size:30px}.amount-sub{min-height:30px}.pick .badge{width:32px;height:32px;border-radius:10px}.pick{padding:3px 0;gap:2px}
+@media (max-height:700px){.amount-value{font-size:calc(30px*var(--fs))}.amount-sub{min-height:30px}.pick .badge{width:32px;height:32px;border-radius:10px}.pick{padding:3px 0;gap:2px}
   .sheet-body.compact{gap:8px;padding-bottom:8px}.sheet-body.compact .input{min-height:38px;padding-block:5px}
   .key{min-height:47px}.pick-grid{gap:4px}.sheet-head{padding-top:11px;padding-bottom:0}}
 .switch{width:46px;height:28px;border-radius:99px;background:var(--ink-3);position:relative;flex:none;transition:background .2s}
@@ -284,7 +295,7 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 
 .list-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);min-height:52px}
 .list-btn:last-child{border-bottom:0}
-.group-title{font-size:13px;font-weight:700;color:var(--ink-3)}
+.group-title{font-size:calc(13px*var(--fs));font-weight:700;color:var(--ink-3)}
 .group{background:var(--surface-2);border-radius:14px;padding:2px 12px}
 .group .input{background:var(--surface)}
 .group .seg{background:color-mix(in srgb,var(--ink) 7%,var(--surface-2))}
@@ -293,7 +304,7 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 .opt-col{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .opt-row .input{width:auto;min-width:112px;min-height:38px;text-align:center;padding-block:5px}
 .stepper{display:inline-flex;align-items:center;background:var(--surface);border-radius:12px;padding:2px}
-.stepper button{width:42px;height:36px;border-radius:10px;font-size:22px;font-weight:600;line-height:1;color:var(--ink-2)}
+.stepper button{width:42px;height:36px;border-radius:10px;font-size:calc(22px*var(--fs));font-weight:600;line-height:1;color:var(--ink-2)}
 .stepper button:active{background:var(--surface-2)}
 .stepper b{min-width:92px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
 .steps{display:flex;flex-direction:column;gap:6px;padding-left:20px}
@@ -303,13 +314,13 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 .icon-pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .icon-pick button{height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2)}
 .icon-pick button.on{background:var(--accent);color:var(--on-accent)}
-.copy-box{font:12px ui-monospace,Menlo,monospace;min-height:160px}
+.copy-box{font:calc(12px*var(--fs)) ui-monospace,Menlo,monospace;min-height:160px}
 
 #toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:50;display:flex;justify-content:center;pointer-events:none}
-.toast-in{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:14px;max-width:488px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:up .22s ease}
+.toast-in{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:calc(14px*var(--fs));max-width:488px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:up .22s ease}
 .toast-in button{font-weight:800;color:var(--toast-act);white-space:nowrap}
 @keyframes up{from{transform:translateY(8px);opacity:0}}
-.plan-expr{font-size:12px;color:var(--ink-3);text-align:right;padding:0 36px 2px 0;overflow-wrap:anywhere}
+.plan-expr{font-size:calc(12px*var(--fs));color:var(--ink-3);text-align:right;padding:0 36px 2px 0;overflow-wrap:anywhere}
 .sheet{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .sheet.typing .keypad{display:none}
 
@@ -338,17 +349,17 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 .pal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
 .pal{display:block;min-width:0;text-align:left;padding:6px 6px 10px;border-radius:19px;background:var(--surface-2);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
 .pal.on{box-shadow:inset 0 0 0 2px var(--accent)}
-.pal-name{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 6px 0;font-size:14.5px}
+.pal-name{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 6px 0;font-size:calc(14.5px*var(--fs))}
 .pal-check{display:grid;color:var(--accent);min-height:16px}
-.pal-desc{display:block;padding:1px 6px 0;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal-desc{display:block;padding:1px 6px 0;font-size:calc(12px*var(--fs));color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv{position:relative;display:block;height:108px;border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);line-height:1.2;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
-.pv-title{position:absolute;left:9px;top:7px;font-size:10.5px;font-weight:800;letter-spacing:-.01em}
+.pv-title{position:absolute;left:9px;top:7px;font-size:calc(10.5px*var(--fs));font-weight:800;letter-spacing:-.01em}
 .pv-title b{color:var(--brand-ink)}
 .pv-card{position:absolute;left:8px;right:8px;top:25px;bottom:30px;display:block;padding:8px 9px;border-radius:10px;background:var(--surface);box-shadow:var(--shadow),0 0 0 1px var(--line)}
-.pv-num{display:block;font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.pv-num{display:block;font-size:calc(17px*var(--fs));font-weight:800;line-height:1.15;letter-spacing:-.02em}
 .pv-meter{display:block;height:4px;margin:7px 0 6px;border-radius:9px;background:var(--surface-2);overflow:hidden}
 .pv-meter i{display:block;height:100%;width:62%;border-radius:9px;background:var(--brand)}
-.pv-split{display:flex;justify-content:space-between;font-size:8.5px}
+.pv-split{display:flex;justify-content:space-between;font-size:calc(8.5px*var(--fs))}
 .pv-split b{font-weight:700}
 .pv-tabs{position:absolute;left:0;right:0;bottom:0;height:23px;display:flex;align-items:center;justify-content:space-evenly;background:var(--surface);box-shadow:0 -1px 0 var(--line)}
 .pv-tabs i{width:9px;height:9px;border-radius:3px;background:var(--ink-3);opacity:.55}
@@ -364,9 +375,9 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 .sheet.typing .chips.quick{visibility:hidden} /* the matches above the note take over while typing */
 .chips.quick::-webkit-scrollbar,.sugg::-webkit-scrollbar{display:none}
 .chips.quick>:first-child{margin-left:auto}.chips.quick>:last-child{margin-right:auto}
-.chip.fav{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:210px;font:600 13px var(--body);color:var(--ink)}
+.chip.fav{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:210px;font:600 calc(13px*var(--fs)) var(--body);color:var(--ink)}
 .chip.fav span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip.fav small{font:500 12px var(--num);color:var(--ink-3)}
+.chip.fav small{font:500 calc(12px*var(--fs)) var(--num);color:var(--ink-3)}
 .fav-dot{width:8px;height:8px;border-radius:50%;flex:none}
 .chip.fav:active{filter:brightness(.9)}
 .sugg{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;margin:0 -16px;padding:1px 16px}
@@ -391,12 +402,371 @@ html.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 .eye[aria-pressed="true"]{color:var(--brand-ink)}
 .masked .balance-value,.masked .split b{color:var(--ink-3);letter-spacing:.06em}
 .insight{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+
+/* ---------- v6 components (shared by every style; the styles only dress them) ---------- */
+/* overview: the seven-day bars and the biggest categories */
+.duo{display:contents}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:104px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;min-width:0;border-radius:10px;font-size:calc(11px*var(--fs));font-weight:600;color:var(--ink-3)}
+.wd-bar{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.wd-bar i{display:block;width:100%;max-width:26px;min-height:3px;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--expense) 40%,transparent);transform-origin:bottom}
+.wd.today,.wd.on{color:var(--ink)}
+.wd.today .wd-bar i,.wd.on .wd-bar i{background:var(--expense)}
+.week-sum{margin-top:10px;font-size:calc(13px*var(--fs));color:var(--ink-3);min-height:19px}
+.top-row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.top-row .badge{width:30px;height:30px;border-radius:10px}
+.top-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.top-line{display:flex;justify-content:space-between;gap:8px;font-size:calc(13.5px*var(--fs))}
+.top-line b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+/* analysis: the ring, the change since the last period, the day-by-day bars */
+.donut{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;margin:2px 0 10px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16}
+.ring-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px}
+.ring-mid b{font:700 calc(17px*var(--fs))/1.2 var(--num);font-variant-numeric:tabular-nums;max-width:100%}
+.ring-mid span{font-size:calc(11.5px*var(--fs));color:var(--ink-3)}
+.donut-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.donut-info div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.donut-info div>span{font-size:calc(12px*var(--fs));color:var(--ink-3)}
+.donut-info b{font-size:calc(14.5px*var(--fs));font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.delta{display:inline-flex;align-items:center;font:700 calc(11px*var(--fs))/1 var(--num);padding:3px 6px;border-radius:99px;margin-left:6px;vertical-align:1px;white-space:nowrap;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink-2)}
+.delta.bad{color:color-mix(in srgb,var(--expense-ink) 82%,var(--ink));background:color-mix(in srgb,var(--expense) 11%,transparent)}
+.delta.good{color:color-mix(in srgb,var(--income-ink) 82%,var(--ink));background:color-mix(in srgb,var(--income) 11%,transparent)}
+.chart{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chart.days{touch-action:pan-y}
+.chart .avg{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
+.chart .hot{fill:var(--expense)}
+.chart .dim{fill:color-mix(in srgb,var(--expense) 42%,transparent)}
+/* recurring entries and the Overview block list */
+.tag.pause{background:var(--surface-2);color:var(--ink-3)}
+.mini{font-size:calc(12.5px*var(--fs));color:var(--ink-3)}
+.blk{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);min-height:56px}
+.blk:last-child{border-bottom:0}
+.blk .row-main{flex:1;min-width:0}
+.blk-tap{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:56px;text-align:left}
+.rep-slot{display:flex}
+.rep-slot .rep{flex:1}
+.blk.off .row-title{color:var(--ink-3)}
+.mv{display:flex;gap:4px;flex:none}
+.mv button{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface);color:var(--ink-2)}
+.mv button[disabled]{opacity:.28}
+/* add / edit entry: the note and the repeat choice share a row */
+.note-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A90A0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 1.500l4.500 4.500 4.500-4.500'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;text-overflow:ellipsis}
+.rep{width:auto;min-width:112px;padding-left:10px}
+button.rep{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;color:var(--ink-2);min-width:112px}
+/* ============ v6: motion, effects, density, and the six design styles ============
+   This file comes after base.css and parts.css. A style is an attribute on <html> (data-style); "sach" is no attribute at all and
+   is exactly the look of the earlier versions, so nothing below applies to it. Rules are written as [data-style="x"] .part, which
+   beats the plain .part rules by one attribute. Blur (backdrop-filter) is used only where something scrolls underneath: the tab bar,
+   the sheets and the toast. Cards are translucent without blur, which looks the same over a smooth background and costs nothing. */
+
+/* ---------- motion and effects ---------- */
+:root{--fs:1;--spring:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.45,.64,1);--out:cubic-bezier(.22,1,.36,1);
+  --t1:.14s;--t2:.26s;--t3:.45s;--blur:blur(22px) saturate(1.7);--glass-s:84%}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0.000,0.010,0.035,0.074,0.121,0.175,0.232,0.292,0.352,0.411,0.469,0.525,0.577,0.626,0.672,0.714,0.753,0.788,0.820,0.848,0.873,0.895,0.915,0.932,0.946,0.959,0.969,0.978,0.986,0.992,0.997,1.001,1.004,1.007,1.008,1.010,1.011,1.011,1.011,1.011,1.011,1.010,1.010,1.009,1);--pop:linear(0.000,0.024,0.087,0.179,0.289,0.409,0.530,0.648,0.757,0.854,0.937,1.006,1.060,1.099,1.126,1.142,1.148,1.145,1.137,1.124,1.108,1.091,1.073,1.055,1.039,1.024,1.011,1.001,0.992,0.986,0.982,0.979,0.978,0.978,0.979,0.981,0.984,0.986,0.989,0.991,0.994,0.996,0.998,1.000,1)}}
+:root[data-text="s"]{--fs:.93}
+:root[data-text="l"]{--fs:1.12}
+.chart,.pv{--fs:1}
+/* captions on tiles, glass and tinted cards need a little more contrast than on the plain page: the five new styles use ink-3s (Sạch keeps ink-3) */
+:root:root[data-style]{--ink-3:var(--ink-3s)}
+:root:root[data-fx="lite"]{--t1:.08s;--t2:.14s;--t3:.2s;--spring:cubic-bezier(.3,.7,0,1);--pop:cubic-bezier(.3,.7,0,1);--blur:none;--glass:97%;--glass-s:99%}
+:root:root[data-fx="off"]{--blur:none;--glass:97%;--glass-s:99%}
+:root[data-fx="off"] *,:root[data-fx="off"] *::before,:root[data-fx="off"] *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  :root:not([data-fx="full"]) *,:root:not([data-fx="full"]) *::before,:root:not([data-fx="full"]) *::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-transparency:reduce){:root:root:not([data-fx="full"]){--blur:none;--glass:97%;--glass-s:99%}}
+
+:where(.btn,.icon-btn,.chip,.step-btn,.cell-btn,.pick,.m-cell,.tab,.fab,.key,.seg button,.list-btn,.row-btn,.bar-row,.cell,.add-row,.more-btn,.pal,.sw,.wd,.compare button,.mv button){
+  transition:transform var(--t1) var(--out),background-color var(--t2) ease,box-shadow var(--t2) ease,filter var(--t1) ease,color var(--t2) ease}
+:where(.btn,.icon-btn,.chip,.step-btn,.cell-btn,.pick,.m-cell,.tab,.key,.seg button,.add-row,.pal,.sw,.compare button,.mv button,.wd):active{transform:scale(.95)}
+:where(.list-btn,.row-btn,.bar-row,.cell,.more-btn):active{transform:scale(.985)}
+.sheet{transition:transform .26s cubic-bezier(.4,0,1,1)}
+.sheet-wrap.show .sheet{transition:transform .52s var(--spring)}
+.backdrop{transition:opacity .3s ease}
+.toast-in{animation:pop-in .46s var(--pop)}
+@keyframes pop-in{from{transform:translateY(16px) scale(.94);opacity:0}}
+.switch{transition:background-color var(--t2) ease}
+.switch::after{transition:transform .4s var(--pop)}
+
+/* a page or card arrives from the side the finger moved to; later cards follow a little behind (set by slide() as animation-delay) */
+.from-right{animation:from-right var(--t3) var(--out) backwards}
+.from-left{animation:from-left var(--t3) var(--out) backwards}
+.fade-in{animation:fade-in var(--t3) var(--out) backwards}
+@keyframes from-right{from{transform:translateX(24px);opacity:0}}
+@keyframes from-left{from{transform:translateX(-24px);opacity:0}}
+@keyframes fade-in{from{transform:translateY(10px);opacity:0}}
+:is(.from-right,.from-left,.fade-in) :is(.meter span,.bar-fill){animation:grow .8s var(--out) backwards;transform-origin:left}
+:is(.from-right,.from-left,.fade-in) .wd-bar i{animation:rise .7s var(--out) backwards}
+:is(.from-right,.from-left,.fade-in) .chart path{transform-box:fill-box;transform-origin:50% 100%;animation:rise .7s var(--out) backwards}
+:is(.from-right,.from-left,.fade-in) .ring circle{animation:ring .9s var(--out) backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes ring{from{stroke-dasharray:0 400}}
+
+/* ---------- the layers every style can use ---------- */
+#bg{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none}
+.tab,.fab{position:relative;z-index:1}
+.tab-ind{display:none;position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 5);border-radius:22px;pointer-events:none;
+  transform:translateX(calc(var(--i,0) * 100%));transition:transform .55s var(--spring)}
+
+/* ---------- density: Gọn ---------- */
+[data-density="compact"] #view{gap:10px;padding-top:2px}
+[data-density="compact"] .card{padding:12px}
+[data-density="compact"] .tile{padding:8px}
+[data-density="compact"] .row-btn,[data-density="compact"] .row-static{padding-block:5px}
+[data-density="compact"] .lim,[data-density="compact"] .bar-row,[data-density="compact"] .top-row{padding-block:4px}
+[data-density="compact"] .balance-value{font-size:calc(30px*var(--fs));margin-bottom:9px}
+[data-density="compact"] .cell{height:50px}
+[data-density="compact"] .day-head{padding-top:8px}
+[data-density="compact"] .list-btn{min-height:46px;padding-block:7px}
+[data-density="compact"] .opt-row{min-height:46px}
+[data-density="compact"] .sheet-body{gap:10px}
+[data-density="compact"] .month-label{min-height:36px}
+[data-density="compact"] .week{height:84px}
+[data-density="compact"] .donut{margin-bottom:4px}
+
+/* =====================================================================================================================
+   Kính: liquid glass. A soft aurora behind translucent cards, a floating capsule tab bar, frosted sheets.
+   ===================================================================================================================== */
+[data-style="kinh"] #bg{display:block;background:
+  radial-gradient(72% 46% at 100% 36%,color-mix(in srgb,var(--accent-2) var(--aura),transparent),transparent 72%),
+  radial-gradient(64% 42% at 0% 66%,color-mix(in srgb,var(--brand) var(--aura),transparent),transparent 74%),
+  radial-gradient(80% 36% at 62% 100%,color-mix(in srgb,var(--holiday) calc(var(--aura) * .75),transparent),transparent 72%)}
+[data-style="kinh"] .card,[data-style="kinh"] .tile,[data-style="kinh"] .month-nav{background:color-mix(in srgb,var(--surface) var(--glass),transparent);
+  border:1px solid var(--rim);box-shadow:0 14px 32px -16px var(--lo),inset 0 1px 0 var(--hi)}
+[data-style="kinh"] .card{border-radius:26px}
+[data-style="kinh"] .tile{border-radius:20px}
+[data-style="kinh"] .month-nav{border-radius:22px}
+[data-style="kinh"] .split>div{background:color-mix(in srgb,var(--surface-2) 66%,transparent);border-radius:16px}
+[data-style="kinh"] .seg{background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:16px}
+[data-style="kinh"] .seg button{border-radius:13px}
+[data-style="kinh"] .seg button.on{background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 3px 10px -3px var(--lo),inset 0 1px 0 var(--hi)}
+[data-style="kinh"] .btn{background:color-mix(in srgb,var(--surface-2) 72%,transparent);border-radius:16px;box-shadow:inset 0 1px 0 var(--hi)}
+[data-style="kinh"] .btn-primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 84%,#fff),var(--accent));box-shadow:0 8px 18px -8px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+[data-style="kinh"] .meter,[data-style="kinh"] .bar-track{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+[data-style="kinh"] .tabbar{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);padding:6px;border-radius:32px;border:1px solid var(--rim);
+  background:color-mix(in srgb,var(--surface) var(--glass),transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:0 18px 36px -14px var(--lo),inset 0 1px 0 var(--hi)}
+@media (min-width:520px){[data-style="kinh"] .tabbar{left:50%;right:auto;width:496px;margin-left:-248px}}
+[data-style="kinh"] .tab-ind{display:block;background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--hi);border-radius:26px}
+[data-style="kinh"] .fab{width:56px;height:56px;border-radius:50%;margin-bottom:4px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 84%,#fff),var(--accent));
+  box-shadow:0 10px 20px -6px color-mix(in srgb,var(--accent) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+[data-style="kinh"] .sheet{background:color-mix(in srgb,var(--surface) var(--glass-s),transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border-top:1px solid var(--rim);border-radius:30px 30px 0 0;box-shadow:0 -24px 60px -24px var(--lo)}
+[data-style="kinh"] .backdrop{background:rgba(10,12,18,.32)}
+[data-style="kinh"] .group{background:color-mix(in srgb,var(--surface-2) 70%,transparent);border-radius:18px}
+[data-style="kinh"] .toast-in{background:color-mix(in srgb,var(--ink) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px}
+[data-style="kinh"] .banner{border:1px solid var(--rim);border-radius:20px}
+[data-style="kinh"] .chip,[data-style="kinh"] .step-btn,[data-style="kinh"] .input{background:color-mix(in srgb,var(--surface-2) 76%,transparent)}
+
+/* =====================================================================================================================
+   Bento: a mosaic of tiles. The first tile is the strongest colour, income and expense are tinted, gaps are tight, corners are big.
+   ===================================================================================================================== */
+[data-style="bento"] #view{gap:10px}
+[data-style="bento"] #view[data-tab="home"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;grid-auto-flow:row dense}
+[data-style="bento"] #view[data-tab="home"]>*{grid-column:1/-1}
+[data-style="bento"] .sum-card{display:contents}
+[data-style="bento"] .card{border-radius:28px;padding:18px;box-shadow:none}
+[data-style="bento"] .t-bal{position:relative;grid-column:1/-1;padding:20px 20px 18px;border-radius:32px;background:var(--accent);color:var(--on-accent)}
+[data-style="bento"] .t-bal .balance-label{color:color-mix(in srgb,var(--on-accent) 92%,transparent)}
+[data-style="bento"] .t-bal .balance-value{font-size:calc(42px*var(--fs));margin:4px 0 0;letter-spacing:-.025em}
+[data-style="bento"] .t-bal .exp,[data-style="bento"] .t-bal .eye,[data-style="bento"] .t-bal .eye[aria-pressed="true"]{color:inherit}
+[data-style="bento"] .masked .t-bal .balance-value{color:inherit;opacity:.85}
+[data-style="bento"] .eye{top:12px;right:12px}
+[data-style="bento"] .split{display:contents}
+[data-style="bento"] .split>div{border-radius:24px;padding:14px 16px}
+[data-style="bento"] .split>div:first-child{background:color-mix(in srgb,var(--income) 13%,var(--surface))}
+[data-style="bento"] .split>div:last-child{background:color-mix(in srgb,var(--expense) 11%,var(--surface))}
+[data-style="bento"] .split span{font-size:calc(12.5px*var(--fs));font-weight:600}
+[data-style="bento"] .split b{font-size:calc(21px*var(--fs));margin-top:2px}
+[data-style="bento"] .t-lim,[data-style="bento"] .insight{grid-column:1/-1;margin:0;background:var(--surface);border:0;border-radius:24px;padding:14px 16px}
+[data-style="bento"] .insight{background:color-mix(in srgb,var(--brand) 10%,var(--surface));font-size:calc(13.5px*var(--fs))}
+[data-style="bento"] .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-column:1/-1}
+[data-style="bento"] .duo>.card{padding:14px;border-radius:26px}
+[data-style="bento"] .week-card{background:color-mix(in srgb,var(--expense) 9%,var(--surface))}
+[data-style="bento"] .top-card{background:color-mix(in srgb,var(--brand) 10%,var(--surface))}
+[data-style="bento"] .tile{border-radius:22px;box-shadow:none;padding:12px}
+[data-style="bento"] .tile:nth-child(1){background:color-mix(in srgb,var(--income) 13%,var(--surface))}
+[data-style="bento"] .tile:nth-child(2){background:color-mix(in srgb,var(--expense) 11%,var(--surface))}
+[data-style="bento"] .month-nav{border-radius:24px;box-shadow:none;padding:3px}
+[data-style="bento"] .seg{border-radius:18px;padding:4px}
+[data-style="bento"] .seg button{border-radius:14px}
+[data-style="bento"] .inc{color:color-mix(in srgb,var(--income-ink) 90%,var(--ink))}[data-style="bento"] .exp{color:color-mix(in srgb,var(--expense-ink) 90%,var(--ink))} /* figures on the tiles */
+[data-style="bento"] .btn{border-radius:18px}
+[data-style="bento"] .split .btn,[data-style="bento"] .btns .btn{border-radius:20px}
+[data-style="bento"] .cell{border-radius:14px}
+[data-style="bento"] .input,[data-style="bento"] .chip{border-radius:16px}
+[data-style="bento"] .key{border-radius:18px}
+[data-style="bento"] .group{border-radius:22px}
+[data-style="bento"] .banner{border-radius:22px}
+[data-style="bento"] .tabbar{left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);padding:6px;border-radius:30px;border:1px solid var(--line);box-shadow:0 14px 28px -18px var(--lo)}
+@media (min-width:520px){[data-style="bento"] .tabbar{left:50%;right:auto;width:492px;margin-left:-246px}}
+[data-style="bento"] .tab-ind{display:block;background:var(--surface-2);border-radius:22px}
+[data-style="bento"] .fab{width:58px;height:58px;border-radius:22px;margin:-24px 0 0;box-shadow:0 0 0 6px var(--surface),0 12px 20px -8px var(--lo)}
+[data-style="bento"] .sheet{border-radius:32px 32px 0 0}
+
+/* =====================================================================================================================
+   Nổi khối: soft, moulded surfaces. Raised things carry a light edge and a dark edge, wells are pressed in.
+   ===================================================================================================================== */
+[data-style="noikhoi"]{--nk-out:8px 8px 18px var(--lo),-8px -8px 18px var(--hi);--nk-sm:4px 4px 9px var(--lo),-4px -4px 9px var(--hi);
+  --nk-in:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+[data-style="noikhoi"] .card,[data-style="noikhoi"] .tile,[data-style="noikhoi"] .month-nav{background:var(--bg);box-shadow:var(--nk-out);border-radius:28px}
+[data-style="noikhoi"] .tile{border-radius:22px;box-shadow:var(--nk-sm)}
+[data-style="noikhoi"] .month-nav{border-radius:24px;box-shadow:var(--nk-sm)}
+[data-style="noikhoi"] .split>div,[data-style="noikhoi"] .input,[data-style="noikhoi"] .group,[data-style="noikhoi"] .cell-btn,[data-style="noikhoi"] .tip,
+[data-style="noikhoi"] .compare button{background:var(--bg);box-shadow:var(--nk-in);border-radius:18px}
+[data-style="noikhoi"] .group .input{background:var(--bg)}
+[data-style="noikhoi"] .seg{background:var(--bg);box-shadow:var(--nk-in);border-radius:18px;padding:4px}
+[data-style="noikhoi"] .seg button{border-radius:14px}
+[data-style="noikhoi"] .inc{color:color-mix(in srgb,var(--income-ink) 86%,var(--ink))}[data-style="noikhoi"] .exp{color:color-mix(in srgb,var(--expense-ink) 86%,var(--ink))} /* the figures sit on soft shadows: a touch more contrast */
+[data-style="noikhoi"] .seg button.on,[data-style="noikhoi"] .group .seg button.on{background:var(--bg);box-shadow:var(--nk-sm);color:var(--ink)}
+[data-style="noikhoi"] .group .seg{background:var(--bg)}
+[data-style="noikhoi"] .compare button.on{box-shadow:var(--nk-in),inset 0 0 0 1.5px var(--accent)}
+[data-style="noikhoi"] .btn,[data-style="noikhoi"] .chip,[data-style="noikhoi"] .step-btn,[data-style="noikhoi"] .stepper,[data-style="noikhoi"] .icon-pick button,[data-style="noikhoi"] .mv button{background:var(--bg);box-shadow:var(--nk-sm);border-radius:18px}
+[data-style="noikhoi"] .btn:active,[data-style="noikhoi"] .chip:active,[data-style="noikhoi"] .step-btn:active,[data-style="noikhoi"] .mv button:active{box-shadow:var(--nk-in);filter:none}
+[data-style="noikhoi"] .btn-primary{background:var(--accent);box-shadow:6px 6px 14px var(--lo),-4px -4px 10px var(--hi)}
+[data-style="noikhoi"] .btn-primary:active{box-shadow:inset 3px 3px 8px rgba(0,0,0,.35)}
+[data-style="noikhoi"] .icon-pick button.on{background:var(--accent);color:var(--on-accent)}
+[data-style="noikhoi"] .key{background:var(--bg);box-shadow:var(--nk-sm);border-radius:20px}
+[data-style="noikhoi"] .key.op{background:var(--bg);box-shadow:var(--nk-sm)}
+[data-style="noikhoi"] .key:active{box-shadow:var(--nk-in);filter:none;transform:scale(.98)}
+[data-style="noikhoi"] .pick.on,[data-style="noikhoi"] .cell.sel{background:var(--bg);box-shadow:var(--nk-in)}
+[data-style="noikhoi"] .m-cell{background:var(--bg);box-shadow:var(--nk-sm);border-radius:18px}
+[data-style="noikhoi"] .m-cell.on{background:var(--accent);box-shadow:var(--nk-in)}
+[data-style="noikhoi"] .meter,[data-style="noikhoi"] .bar-track{background:var(--bg);box-shadow:inset 2px 2px 4px var(--lo),inset -2px -2px 4px var(--hi)}
+[data-style="noikhoi"] .row-btn:active,[data-style="noikhoi"] .list-btn:active{background:transparent;box-shadow:var(--nk-in)}
+[data-style="noikhoi"] .switch{background:var(--bg);box-shadow:var(--nk-in)}
+[data-style="noikhoi"] .switch::after{background:var(--ink-3);box-shadow:2px 2px 5px var(--lo)}
+[data-style="noikhoi"] .switch.on{background:var(--bg)}
+[data-style="noikhoi"] .switch.on::after{background:var(--brand)}
+[data-style="noikhoi"] .tabbar{background:var(--bg);border-top:0;border-radius:30px 30px 0 0;box-shadow:0 -12px 26px -10px var(--lo),0 -3px 10px var(--hi)}
+@media (min-width:520px){[data-style="noikhoi"] .tabbar{border-radius:30px 30px 0 0}}
+[data-style="noikhoi"] .tab-ind{display:block;top:4px;bottom:4px;background:var(--bg);box-shadow:var(--nk-in);border-radius:22px}
+[data-style="noikhoi"] .fab{width:58px;height:58px;border-radius:50%;background:var(--accent);margin-bottom:6px;box-shadow:7px 7px 16px var(--lo),-4px -4px 12px var(--hi)}
+[data-style="noikhoi"] .sheet{background:var(--bg);border-radius:32px 32px 0 0;box-shadow:0 -14px 40px -12px var(--lo)}
+[data-style="noikhoi"] .sheet-foot{border-top-color:transparent;box-shadow:0 -6px 14px -10px var(--lo)}
+[data-style="noikhoi"] .banner{border-radius:22px}
+[data-style="noikhoi"] .toast-in{border-radius:20px}
+
+/* =====================================================================================================================
+   Cực quang: colour that moves. A gradient hero, glowing edges, gradient accents.
+   ===================================================================================================================== */
+[data-style="cucquang"] #bg{display:block;background:
+  radial-gradient(60% 30% at 8% 100%,color-mix(in srgb,var(--brand) calc(var(--aura) * .7),transparent),transparent 70%),
+  radial-gradient(56% 28% at 100% 58%,color-mix(in srgb,var(--accent-2) calc(var(--aura) * .6),transparent),transparent 70%)}
+[data-style="cucquang"] .card:not(.sum-card),[data-style="cucquang"] .tile,[data-style="cucquang"] .month-nav{border:1px solid transparent;border-radius:22px;
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--accent-2) 52%,transparent),color-mix(in srgb,var(--brand) 12%,transparent) 55%,color-mix(in srgb,var(--accent) 38%,transparent)) border-box;
+  box-shadow:0 16px 32px -22px color-mix(in srgb,var(--accent-2) 70%,transparent)}
+[data-style="cucquang"] .sum-card{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);
+  box-shadow:0 22px 44px -18px color-mix(in srgb,var(--accent-2) 75%,transparent)}
+[data-style="cucquang"] .sum-card::before{content:"";position:absolute;right:-70px;top:-90px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.26),transparent 68%);pointer-events:none}
+[data-style="cucquang"] .sum-card .balance-label,[data-style="cucquang"] .sum-card .split span,[data-style="cucquang"] .sum-card .muted,[data-style="cucquang"] .sum-card .lim-top{color:color-mix(in srgb,var(--on-accent) 92%,transparent)}
+[data-style="cucquang"] .sum-card .inc,[data-style="cucquang"] .sum-card .exp,[data-style="cucquang"] .sum-card .eye,[data-style="cucquang"] .sum-card .eye[aria-pressed="true"],
+[data-style="cucquang"] .sum-card .status,[data-style="cucquang"] .sum-card .status.warn,[data-style="cucquang"] .sum-card .status.over{color:inherit}
+[data-style="cucquang"] .sum-card .status.warn,[data-style="cucquang"] .sum-card .status.over{font-weight:800}
+[data-style="cucquang"] .masked .balance-value,[data-style="cucquang"] .masked .split b{color:inherit;opacity:.85}
+[data-style="cucquang"] .sum-card .split>div{background:var(--veil);border-radius:16px}
+[data-style="cucquang"] .sum-card .meter{background:var(--veil)}
+[data-style="cucquang"] .sum-card .meter span,[data-style="cucquang"] .sum-card .meter.warn span,[data-style="cucquang"] .sum-card .meter.over span{background:var(--on-accent)}
+[data-style="cucquang"] .insight{border-top-color:var(--veil)}
+[data-style="cucquang"] .meter:not(.warn):not(.over) span{background:linear-gradient(90deg,var(--brand),var(--accent-2))}
+[data-style="cucquang"] .seg{border-radius:16px}
+[data-style="cucquang"] .seg button.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);box-shadow:0 8px 16px -8px color-mix(in srgb,var(--accent-2) 80%,transparent)}
+[data-style="cucquang"] .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 12px 22px -12px color-mix(in srgb,var(--accent-2) 85%,transparent)}
+[data-style="cucquang"] .cell.today .d,[data-style="cucquang"] .m-cell.on,[data-style="cucquang"] .icon-pick button.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent)}
+[data-style="cucquang"] .tabbar{background:color-mix(in srgb,var(--surface) 94%,transparent);border-top:1px solid color-mix(in srgb,var(--accent-2) 40%,var(--line))}
+[data-style="cucquang"] .tab.on{color:color-mix(in srgb,var(--brand-ink) 72%,var(--ink))}
+[data-style="cucquang"] .tab.on::after{content:"";position:absolute;bottom:2px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:3px;
+  background:linear-gradient(90deg,var(--brand),var(--accent-2));box-shadow:0 0 12px var(--accent-2)}
+[data-style="cucquang"] .fab{border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 14px 26px -8px color-mix(in srgb,var(--accent-2) 85%,transparent)}
+[data-style="cucquang"] .sheet{border-top:1px solid color-mix(in srgb,var(--accent-2) 45%,var(--line));border-radius:28px 28px 0 0;box-shadow:0 -20px 50px -24px color-mix(in srgb,var(--accent-2) 60%,transparent)}
+[data-style="cucquang"] .grab{background:linear-gradient(90deg,var(--brand),var(--accent-2))}
+
+/* =====================================================================================================================
+   Đậm nét: thick outlines, hard offset shadows, flat colour. Pressing flattens the shadow.
+   ===================================================================================================================== */
+[data-style="dam"]{--bd:2px solid var(--ink)}
+[data-style="dam"] .card,[data-style="dam"] .tile,[data-style="dam"] .month-nav{border:var(--bd);border-radius:16px;box-shadow:4px 4px 0 var(--hard);background:var(--surface)}
+[data-style="dam"] .tile{border-radius:12px;box-shadow:3px 3px 0 var(--hard)}
+[data-style="dam"] .month-nav{border-radius:14px;box-shadow:3px 3px 0 var(--hard)}
+[data-style="dam"] .sum-card{background:color-mix(in srgb,var(--brand) 16%,var(--surface))}
+[data-style="dam"] .banner{border:var(--bd);border-radius:14px;box-shadow:3px 3px 0 var(--hard)}
+[data-style="dam"] .page-title{font-weight:850;letter-spacing:-.025em}
+[data-style="dam"] .section-head h2{font-weight:800}
+[data-style="dam"] .balance-value{font-weight:800}
+[data-style="dam"] .split>div{border:2px solid var(--ink);border-radius:11px;background:var(--surface)}
+[data-style="dam"] .btn{border:var(--bd);border-radius:12px;background:var(--surface);box-shadow:3px 3px 0 var(--hard)}
+[data-style="dam"] .btn:active,[data-style="dam"] .chip:active,[data-style="dam"] .step-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard);filter:none}
+[data-style="dam"] .btn-primary{background:var(--accent);color:var(--on-accent)}
+[data-style="dam"] .btn-danger{color:var(--expense-ink)}
+[data-style="dam"] .seg{border:var(--bd);background:var(--surface);border-radius:13px;padding:3px}
+[data-style="dam"] .seg button{border-radius:9px}
+[data-style="dam"] .seg button.on,[data-style="dam"] .group .seg button.on{background:var(--accent);color:var(--on-accent);box-shadow:none}
+[data-style="dam"] .input{border:var(--bd);border-radius:11px;background:var(--surface)}
+[data-style="dam"] .chip,[data-style="dam"] .step-btn{border:2px solid var(--ink);background:var(--surface);box-shadow:2px 2px 0 var(--hard)}
+[data-style="dam"] .key{border:2px solid var(--ink);border-radius:13px;background:var(--surface);box-shadow:3px 3px 0 var(--hard)}
+[data-style="dam"] .key.op{background:color-mix(in srgb,var(--brand) 26%,var(--surface))}
+[data-style="dam"] .key:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard);filter:none}
+[data-style="dam"] .pick.on{box-shadow:inset 0 0 0 2px var(--ink);background:color-mix(in srgb,var(--brand) 18%,var(--surface))}
+[data-style="dam"] .m-cell{border:2px solid var(--ink);background:var(--surface);border-radius:12px}
+[data-style="dam"] .m-cell.on{background:var(--accent);color:var(--on-accent)}
+[data-style="dam"] .meter,[data-style="dam"] .bar-track{border:2px solid var(--ink);background:var(--surface);height:12px;border-radius:99px}
+[data-style="dam"] .bar-fill{height:100%}
+[data-style="dam"] .group{border:2px solid var(--ink);border-radius:14px;background:var(--surface)}
+[data-style="dam"] .group .input,[data-style="dam"] .group .seg{background:var(--surface-2)}
+[data-style="dam"] .cell.sel{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+[data-style="dam"] .cell.today .d{border:2px solid var(--ink);line-height:18px}
+[data-style="dam"] .tabbar{border-top:var(--bd);background:var(--surface)}
+[data-style="dam"] .tab-ind{display:block;top:5px;bottom:5px;left:7px;width:calc((100% - 14px) / 5);border:var(--bd);border-radius:14px;background:var(--accent)}
+[data-style="dam"] .tab.on{color:var(--on-accent)}
+[data-style="dam"] .fab{border:var(--bd);border-radius:16px;background:var(--brand);color:var(--bg);box-shadow:3px 3px 0 var(--hard);margin-bottom:4px}
+[data-style="dam"] .fab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard)}
+[data-style="dam"] .sheet{border:var(--bd);border-bottom:0;border-radius:22px 22px 0 0}
+[data-style="dam"] .toast-in{border:2px solid var(--bg);border-radius:12px}
+[data-style="dam"] .grab{background:var(--ink)}
+[data-style="dam"] .switch{border:2px solid var(--ink);background:var(--surface-2)}
+[data-style="dam"] .switch::after{box-shadow:none;background:var(--ink);top:2px;left:2px;width:20px;height:20px}
+[data-style="dam"] .switch.on{background:var(--brand)}
+[data-style="dam"] .switch.on::after{transform:translateX(18px)}
+
+/* ---------- the small previews in the style picker (a .pv drawn with the style's own rules) ---------- */
+.sv[data-style="kinh"]{background:radial-gradient(70% 60% at 100% 42%,color-mix(in srgb,var(--accent-2) 32%,transparent),transparent 70%),radial-gradient(60% 50% at 0% 80%,color-mix(in srgb,var(--brand) 30%,transparent),transparent 72%),var(--bg)}
+.sv[data-style="kinh"] .pv-card{background:color-mix(in srgb,var(--surface) 64%,transparent);box-shadow:inset 0 0 0 1px var(--rim),0 6px 14px -8px var(--lo);border-radius:14px}
+.sv[data-style="kinh"] .pv-tabs{left:9px;right:9px;bottom:5px;height:21px;border-radius:99px;background:color-mix(in srgb,var(--surface) 68%,transparent);box-shadow:inset 0 0 0 1px var(--rim),0 5px 12px -6px var(--lo)}
+.sv[data-style="bento"] .pv-card{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0;background:none;box-shadow:none;top:24px;bottom:31px}
+.sv[data-style="bento"] .pv-num{grid-column:1/-1;margin:0;padding:5px 8px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:calc(15px*var(--fs))}
+.sv[data-style="bento"] .pv-meter{display:none}
+.sv[data-style="bento"] .pv-split{display:contents}
+.sv[data-style="bento"] .pv-split b{display:block;padding:5px 7px;border-radius:9px;font-size:calc(9px*var(--fs))}
+.sv[data-style="bento"] .pv-split b:first-child{background:color-mix(in srgb,var(--income) 15%,var(--surface))}
+.sv[data-style="bento"] .pv-split b:last-child{background:color-mix(in srgb,var(--expense) 13%,var(--surface))}
+.sv[data-style="bento"] .pv-tabs{left:7px;right:7px;bottom:5px;height:21px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.sv[data-style="noikhoi"] .pv-card{background:var(--bg);box-shadow:5px 5px 11px var(--lo),-5px -5px 11px var(--hi);border-radius:14px}
+.sv[data-style="noikhoi"] .pv-meter{background:var(--bg);box-shadow:inset 1px 1px 2px var(--lo),inset -1px -1px 2px var(--hi)}
+.sv[data-style="noikhoi"] .pv-tabs{background:var(--bg);box-shadow:0 -4px 10px -3px var(--lo),0 -1px 4px var(--hi);border-radius:13px 13px 0 0}
+.sv[data-style="noikhoi"] .pv-tabs u{border-radius:50%;box-shadow:3px 3px 6px var(--lo),-2px -2px 5px var(--hi)}
+.sv[data-style="cucquang"] .pv-card{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--on-accent);border-radius:13px;box-shadow:0 8px 16px -8px color-mix(in srgb,var(--accent-2) 85%,transparent)}
+.sv[data-style="cucquang"] .pv-meter{background:var(--veil)}
+.sv[data-style="cucquang"] .pv-meter i{background:var(--on-accent)}
+.sv[data-style="cucquang"] .pv-split b{color:inherit}
+.sv[data-style="cucquang"] .pv-tabs u{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:8px;box-shadow:0 3px 8px -2px color-mix(in srgb,var(--accent-2) 85%,transparent)}
+.sv[data-style="dam"] .pv-title{font-weight:900}
+.sv[data-style="dam"] .pv-card{border:2px solid var(--ink);border-radius:9px;box-shadow:3px 3px 0 var(--hard);padding:6px 8px;left:9px;right:11px;top:25px;bottom:32px}
+.sv[data-style="dam"] .pv-tabs{border-top:2px solid var(--ink);box-shadow:none}
+.sv[data-style="dam"] .pv-tabs u{border:2px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--hard);background:var(--brand)}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
 <header id="bar" class="bar"></header>
 <main id="view"></main>
 <nav class="tabbar" aria-label="Điều hướng">
+  <i class="tab-ind" aria-hidden="true"></i>
   <button type="button" class="tab" data-act="tab" data-tab="home"><span data-icon="home"></span>Tổng quan</button>
   <button type="button" class="tab" data-act="tab" data-tab="cal"><span data-icon="calendar"></span>Lịch</button>
   <button type="button" class="fab" data-act="add" aria-label="Thêm khoản thu chi"><span data-icon="plus" data-size="28"></span></button>
@@ -443,7 +813,7 @@ const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u030
 
 // ---------- calculator used by the keypad ----------
 const OPS = '+−×÷';
-const APP_VERSION = '5';
+const APP_VERSION = '6';
 // Auto-thousands: when every number in a term is under 1.000, one of them (the largest
 // that is not a divisor) counts as thousands. 50 → 50000, 35×22 → 35000×22, 100000+50 → 100000+50000.
 function expandExpr(expr, auto) {
@@ -498,17 +868,43 @@ const DEFAULT_CATS = [
   ['present', 'income', 'Được tặng', 'mail', '#D9468C'], ['other-in', 'income', 'Khác', 'dots', '#7A8294'],
 ].map(([id, type, name, icon, color]) => ({ id, type, name, icon, color }));
 
+// the look and the way the app is arranged: kept on this phone when a backup is restored or everything is wiped
+const STYLE_IDS = ['sach', 'kinh', 'bento', 'noikhoi', 'cucquang', 'dam'];
+const LOOK_KEYS = ['theme', 'palette', 'showHolidays', 'hide', 'style', 'density', 'text', 'fx', 'weekStart', 'startTab', 'home'];
+// the blocks of the Overview page: [id, name, what it shows]. Their order and visibility are meta.home
+const HOME_BLOCKS = [['sum', 'Số dư và thu chi', 'Còn lại, thu, chi và hạn mức tháng'], ['week', '7 ngày gần nhất', 'Chi từng ngày'],
+  ['limits', 'Hạn mức theo mục', 'Các mục sắp hết hạn mức'], ['upcoming', 'Sắp tới', 'Sự kiện trong 30 ngày tới'],
+  ['top', 'Chi nhiều nhất', '3 mục tốn nhất tháng'], ['tx', 'Giao dịch', 'Danh sách khoản thu chi theo ngày']];
+const homeDefault = () => HOME_BLOCKS.map(([id]) => ({ id, on: id !== 'top' }));
+function cleanHome(list) { // known blocks only, each once, in the saved order; blocks added by a newer version join at the end
+  const seen = new Set(), out = [];
+  for (const b of Array.isArray(list) ? list : []) {
+    if (b && HOME_BLOCKS.some(x => x[0] === b.id) && !seen.has(b.id)) { seen.add(b.id); out.push({ id: b.id, on: b.on !== false }); }
+  }
+  for (const [id] of HOME_BLOCKS) if (!seen.has(id)) out.push({ id, on: id !== 'top' });
+  if (!out.some(b => b.on)) for (const b of out) b.on = b.id === 'sum' || b.id === 'tx';
+  return out;
+}
+const RECUR_EVERY = ['week', 'month', 'year'];
+
 // reminders: how many days ahead and at what time, separately for events and holidays
 const remindDefaults = () => ({ events: { on: false, days: 1, time: '20:00' }, holidays: { on: false, days: 1, time: '20:00', scope: 'off' } });
 const emptyState = () => ({
   v: 1, tx: [], events: [], cats: DEFAULT_CATS.map(c => ({ ...c })),
   limits: { total: 0, cats: {} }, plans: {},
+  // entries that repeat (tiền nhà, lương...): { id, type, cat, amount, note, every, start, k, time, paused, end? }. k counts the times already added
+  recur: [],
   // theme: 'auto' follows the iPhone, or 'light' / 'dark'; palette: the colour concept (id from PALETTE_META);
-  // showHolidays: holiday marks on the calendar and in reminders; hide: amounts on the Overview card are masked
-  meta: { lastBackup: 0, lastCat: {}, remind: remindDefaults(), seen: {}, theme: 'auto', palette: 'than', showHolidays: true, hide: false },
+  // showHolidays: holiday marks on the calendar and in reminders; hide: amounts on the Overview card are masked;
+  // style: the design style (STYLE_IDS); density 'roomy'|'compact'; text 's'|'m'|'l'; fx 'auto'|'full'|'lite'|'off' (motion and blur);
+  // weekStart 'mon'|'sun'; startTab: the page the app opens on; home: the Overview blocks, in order
+  meta: { lastBackup: 0, lastCat: {}, remind: remindDefaults(), seen: {}, theme: 'auto', palette: 'than', showHolidays: true, hide: false,
+    style: 'sach', density: 'roomy', text: 'm', fx: 'auto', weekStart: 'mon', startTab: 'home', home: homeDefault() },
 });
 
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
+// a date that exists on the calendar (2026-02-30 and 2026-13-45 have the right shape but are not days): rules take only these
+const isRealDate = s => { if (!isDate(s)) return false; const d = new Date(`${s}T00:00:00Z`); return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s; };
 const num = v => Math.max(0, Math.min(Math.round(Number(v) || 0), 999999999999));
 const isTime = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 const cleanRemind = (r, base) => ({ ...base, ...r, on: !!r?.on,
@@ -535,6 +931,10 @@ function normalize(d) {
   if (Array.isArray(d.cats) && d.cats.length) s.cats = d.cats.filter(c => c && c.name).map(c => ({
     id: safeId(c.id), type: type(c.type), name: String(c.name), icon: String(c.icon || 'dots'),
     color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#7A8294' }));
+  s.recur = (Array.isArray(d.recur) ? d.recur : []).filter(r => r && isRealDate(r.start) && num(r.amount) > 0 && RECUR_EVERY.includes(r.every)).map(r => ({
+    id: safeId(r.id), type: type(r.type), cat: String(r.cat || ''), amount: num(r.amount), note: String(r.note || '').slice(0, 120), every: r.every,
+    start: r.start, k: Math.max(0, Math.min(Math.floor(Number(r.k)) || 0, 5000)), time: isTime(r.time) ? r.time : '08:00', paused: !!r.paused,
+    ...(isRealDate(r.end) ? { end: r.end } : {}), ...(r.sample ? { sample: true } : {}) }));
   s.limits.total = num(d.limits?.total);
   for (const [k, v] of Object.entries(d.limits?.cats || {})) if (num(v)) s.limits.cats[k] = num(v);
   for (const [mk, p] of Object.entries(d.plans || {})) {
@@ -557,6 +957,13 @@ function normalize(d) {
   s.meta.palette = PALETTE_META.list.some(p => p[0] === d.meta?.palette) ? d.meta.palette : 'than';
   s.meta.showHolidays = d.meta?.showHolidays !== false;
   s.meta.hide = d.meta?.hide === true;
+  s.meta.style = STYLE_IDS.includes(d.meta?.style) ? d.meta.style : 'sach';
+  s.meta.density = d.meta?.density === 'compact' ? 'compact' : 'roomy';
+  s.meta.text = ['s', 'l'].includes(d.meta?.text) ? d.meta.text : 'm';
+  s.meta.fx = ['full', 'lite', 'off'].includes(d.meta?.fx) ? d.meta.fx : 'auto';
+  s.meta.weekStart = d.meta?.weekStart === 'sun' ? 'sun' : 'mon';
+  s.meta.startTab = ['home', 'cal', 'ana', 'plan'].includes(d.meta?.startTab) ? d.meta.startTab : 'home';
+  s.meta.home = cleanHome(d.meta?.home);
   return s;
 }
 
@@ -837,6 +1244,9 @@ const ICONS = {
   eye: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',
   eyeoff: 'M3 3l18 18M10.200 5.700A9.600 9.600 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a15 15 0 0 1-2.800 3.600M6.500 7C4 8.700 2.500 12 2.500 12S6 18.500 12 18.500c1.300 0 2.500-.3 3.500-.8M9.900 10A2.500 2.500 0 0 0 14 14',
   copy: 'M9 9h11v11H9zM5 15V4h11',
+  up: 'M6 14.500l6-6 6 6',
+  repeat: 'M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3',
+  sparkle: 'M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z',
 };
 const CAT_ICONS = ['food', 'coffee', 'scooter', 'car', 'bag', 'shirt', 'house', 'receipt', 'phone', 'heart', 'book', 'game',
   'gift', 'plane', 'paw', 'wallet', 'trophy', 'briefcase', 'trend', 'mail', 'dots'];
@@ -959,17 +1369,24 @@ function onSwipe(root, zones, done) {
   });
   root.addEventListener('click', e => { if (blocked) { e.stopPropagation(); e.preventDefault(); blocked = false; } }, true);
 }
-// short entrance animation: from the side the finger moved towards, or a fade.
+// short entrance animation: from the side the finger moved towards, or a fade; the cards of a page follow one after another.
 // The whole view animates its cards one by one, so nothing sticky ends up inside a transform.
 function slide(el, dir = 0) {
   if (!el) return;
-  const name = dir > 0 ? 'from-right' : dir < 0 ? 'from-left' : 'fade-in';
-  for (const node of el.id === 'view' ? el.children : [el]) {
-    node.classList.remove('from-left', 'from-right', 'fade-in');
-    void node.offsetWidth;
+  const name = dir > 0 ? 'from-right' : dir < 0 ? 'from-left' : 'fade-in', nodes = [], page = el.id === 'view';
+  // a wrapper without a box of its own (display: contents, as the Bento style makes of the balance card) lends its children
+  const add = list => { for (const n of list) { if ((n.classList.contains('duo') || n.classList.contains('sum-card')) && getComputedStyle(n).display === 'contents') add(n.children); else nodes.push(n); } };
+  add(page ? el.children : [el]);
+  // three passes, so the page is laid out once and not once per card: clear a running animation, one reflow, then start them all
+  let restart = false;
+  for (const node of nodes) if (node.classList.contains('from-left') || node.classList.contains('from-right') || node.classList.contains('fade-in')) { node.classList.remove('from-left', 'from-right', 'fade-in'); restart = true; }
+  if (restart) void el.offsetWidth;
+  const tokens = nodes.map((node, i) => {
+    node.style.animationDelay = page && i ? `${Math.min(i, 7) * 34}ms` : '';
     node.classList.add(name);
-    node.addEventListener('animationend', () => node.classList.remove(name), { once: true });
-  }
+    return node._slide = (node._slide || 0) + 1; // a later slide on the same node cancels this clean-up
+  });
+  setTimeout(() => nodes.forEach((node, i) => { if (node._slide === tokens[i]) { node.classList.remove(name); node.style.animationDelay = ''; } }), 1200);
 }
 
 // month (or year) chooser. Tapping the year turns the grid into years, a dozen at a time
@@ -1076,7 +1493,7 @@ function numberSheet({ title, expr, onDone, removeLabel, onRemove }) {
 function txRow(t) {
   const c = catById(t.cat, t.type), inc = t.type === 'income';
   return `<button class="row-btn" data-act="tx" data-id="${t.id}">${badge(c)}<span class="row-main">
-    <span class="row-title">${esc(t.note || c.name)}</span><span class="row-sub">${t.note ? esc(c.name) + ' · ' : ''}${t.time}</span></span>
+    <span class="row-title">${esc(t.note || c.name)}</span><span class="row-sub">${t.note ? esc(c.name) + ' · ' : ''}${t.rid ? 'Định kỳ · ' : ''}${t.time}</span></span>
     <span class="row-amt ${inc ? 'inc' : 'exp'}">${inc ? '+' : '−'}${money(t.amount)}</span></button>`;
 }
 const REPEAT = { none: '', month: 'Hằng tháng', year: 'Hằng năm' };
@@ -1246,27 +1663,43 @@ function insightLine(mk, exp, cap) {
   return passed >= 3 && passed < days ? `${avg} · dự kiến cả tháng ${short(exp / passed * days)}` : avg;
 }
 
+// ---------- the Overview, block by block: meta.home says which blocks show, and in what order ----------
+function sumCard({ inc, exp, left, cap, hide }) {
+  const shown = v => hide ? HIDDEN : money(v), insight = hide ? '' : insightLine(ui.month, exp, cap), st = cap ? limitInfo(exp, cap) : null;
+  return `<section class="card sum-card${hide ? ' masked' : ''}">
+    <div class="t-bal">
+      <button type="button" class="icon-btn eye" data-act="toggle-hide" aria-pressed="${hide}" aria-label="${hide ? 'Hiện số dư' : 'Ẩn số dư'}">${icon(hide ? 'eyeoff' : 'eye', 20)}</button>
+      <div class="balance-label">Còn lại trong tháng</div>
+      <div class="balance-value ${left < 0 && !hide ? 'exp' : ''}" data-k="bal" data-n="${left}">${shown(left)}</div></div>
+    <div class="split"><div class="t-in"><span>Thu</span><b class="inc" data-k="inc" data-n="${inc}">${shown(inc)}</b></div>
+      <div class="t-out"><span>Chi</span><b class="exp" data-k="exp" data-n="${exp}">${shown(exp)}</b></div></div>
+    ${cap ? `<div class="total-lim t-lim"><div class="lim-top small"><span>Hạn mức chi tháng</span><span class="num muted">${hide ? '••• / •••' : `${short(exp)} / ${short(cap)}`}</span></div>
+      ${meter(exp, cap)}<span class="status ${st.cls}">${hide ? LIMIT_WORDS[st.cls] : st.text}</span></div>` : ''}
+    ${insight ? `<p class="insight t-ins small muted">${insight}</p>` : ''}
+  </section>`;
+}
+const homeBlocks = {
+  sum: sumCard, week: c => weekCard(c), top: c => topCard(c), upcoming: () => upcomingCard(),
+  limits: c => limitsCard(c.list, c.exp),
+  tx: () => `<section class="card tx-card">${txCard()}</section>`,
+};
 function homeView() {
-  const list = txIn(ui.month), inc = total(list, 'income'), exp = total(list, 'expense'), left = inc - exp;
-  const cap = state.limits.total, ix = indexed(), real = ix.n - ix.samples, hide = state.meta.hide, shown = v => hide ? HIDDEN : money(v);
-  const insight = hide ? '' : insightLine(ui.month, exp, cap);
+  const list = txIn(ui.month), inc = total(list, 'income'), exp = total(list, 'expense');
+  const ctx = { list, inc, exp, left: inc - exp, cap: state.limits.total, hide: state.meta.hide };
+  const ix = indexed(), real = ix.n - ix.samples;
   const stale = real >= 10 && Date.now() - state.meta.lastBackup > 30 * 864e5;
+  const blocks = state.meta.home.filter(b => b.on).map(b => [b.id, homeBlocks[b.id](ctx)]).filter(b => b[1]);
+  const parts = [], pair = id => id === 'week' || id === 'top';
+  for (let i = 0; i < blocks.length; i++) { // the seven-day bars and the top categories share a row in the Bento style
+    if (blocks[i + 1] && pair(blocks[i][0]) && pair(blocks[i + 1][0])) { parts.push(`<div class="duo">${blocks[i][1]}${blocks[i + 1][1]}</div>`); i++; }
+    else parts.push(blocks[i][1]);
+  }
   return `${hasSample() ? '<div class="banner"><span>Đang hiển thị dữ liệu mẫu để bạn xem thử.</span><button data-act="clear-sample">Xóa mẫu</button></div>' : ''}
     ${stale ? '<div class="banner"><span>Hơn 30 ngày chưa sao lưu dữ liệu.</span><button data-act="backup">Sao lưu</button></div>' : ''}
     ${remindBanner()}
-    <section class="card sum-card${hide ? ' masked' : ''}">
-      <button type="button" class="icon-btn eye" data-act="toggle-hide" aria-pressed="${hide}" aria-label="${hide ? 'Hiện số dư' : 'Ẩn số dư'}">${icon(hide ? 'eyeoff' : 'eye', 20)}</button>
-      <div class="balance-label">Còn lại trong tháng</div>
-      <div class="balance-value ${left < 0 && !hide ? 'exp' : ''}">${shown(left)}</div>
-      <div class="split"><div><span>Thu</span><b class="inc">${shown(inc)}</b></div><div><span>Chi</span><b class="exp">${shown(exp)}</b></div></div>
-      ${cap ? `<div class="total-lim"><div class="lim-top small"><span>Hạn mức chi tháng</span><span class="num muted">${hide ? '••• / •••' : `${short(exp)} / ${short(cap)}`}</span></div>
-        ${meter(exp, cap)}<span class="status ${limitInfo(exp, cap).cls}">${hide ? LIMIT_WORDS[limitInfo(exp, cap).cls] : limitInfo(exp, cap).text}</span></div>` : ''}
-      ${insight ? `<p class="insight small muted">${insight}</p>` : ''}
-    </section>
-    ${limitsCard(list, exp)}
-    ${upcomingCard()}
-    <section class="card tx-card">${txCard()}</section>`;
+    ${parts.join('') || '<section class="card"><p class="muted small">Chưa có gì để hiện ở đây. Bật thêm khối trong Cài đặt, mục Sắp xếp Tổng quan.</p></section>'}`;
 }
+const homeAfter = () => { watchRows(); tweenHome(); };
 
 const findTx = id => state.tx.find(t => t.id === id);
 Object.assign(viewActions, {
@@ -1284,6 +1717,13 @@ Object.assign(viewActions, {
   event: el => eventSheet(state.events.find(e => e.id === el.dataset.id), { date: el.dataset.day || ui.day }),
   'new-tx': () => txSheet(null, { ...(ui.filter !== 'all' ? { type: ui.filter } : {}), ...(ui.month === today().slice(0, 7) ? {} : { date: ui.month + '-01' }) }),
   'open-cal': () => { ui.tab = 'cal'; ui.month = today().slice(0, 7); ui.day = today(); render(); scrollTo(0, 0); },
+  'open-ana': () => { ui.tab = 'ana'; render(); scrollTo(0, 0); slide($('#view')); },
+  'week-tip': el => { // a tap on a day shows its figure under the bars; a second tap returns to the summary
+    const box = $('.week-sum'), on = el.classList.contains('on');
+    for (const b of $$('.wd')) b.classList.remove('on');
+    if (!on) el.classList.add('on');
+    box.textContent = on ? box.dataset.def : el.dataset.tip;
+  },
   'load-sample': () => { loadSample(); save(); render(); },
   'clear-sample': () => confirmSheet({
     title: 'Xóa dữ liệu mẫu', text: 'Các khoản mẫu sẽ được xóa. Những gì bạn tự nhập vẫn được giữ.', ok: 'Xóa dữ liệu mẫu',
@@ -1369,6 +1809,75 @@ function searchSheet() {
   });
   input.focus();
 }
+// ---------- Overview blocks: the seven-day bars, the biggest categories, and the list that arranges the page ----------
+const DOW_SHORT = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+const dm = k => `${Number(k.slice(8))}/${Number(k.slice(5, 7))}`;
+
+// spending of the last seven days (of the shown month: up to today, or its last seven days once it is over)
+function weekCard({ hide }) {
+  const now = today();
+  if (ui.month > now.slice(0, 7)) return ''; // a month that has not begun
+  const current = now.startsWith(ui.month), last = current ? now : `${ui.month}-${pad(daysIn(ui.month))}`;
+  const days = Array.from({ length: 7 }, (_, i) => { const k = addDays(last, i - 6); return { k, exp: total(txOn(k), 'expense') }; });
+  const sum = days.reduce((s, d) => s + d.exp, 0);
+  if (!sum) return '';
+  const max = Math.max(...days.map(d => d.exp)), peak = days.find(d => d.exp === max);
+  const shown = v => hide ? HIDDEN : money(v), name = d => `${WEEKDAYS[parseD(d.k).getDay()]} ${dm(d.k)}`;
+  const def = hide ? 'Chạm vào một cột để xem từng ngày' : `Trung bình ${money(sum / 7)} mỗi ngày · nhiều nhất ${WEEKDAYS[parseD(peak.k).getDay()]}`;
+  return `<section class="card"><div class="section-head"><h2>${current ? '7 ngày gần nhất' : '7 ngày cuối tháng'}</h2><span class="num small muted">${shown(sum)}</span></div>
+    <div class="week" role="group" aria-label="Chi tiêu từng ngày">${days.map(d => {
+      const tip = `${name(d)}: ${d.exp ? shown(d.exp) : 'không chi'}`;
+      return `<button type="button" class="wd${d.k === now ? ' today' : ''}" data-act="week-tip" data-tip="${esc(tip)}" aria-label="${esc(tip)}">
+        <span class="wd-bar"><i style="height:${d.exp ? Math.max(8, d.exp / max * 100) : 0}%"></i></span><span>${DOW_SHORT[parseD(d.k).getDay()]}</span></button>`;
+    }).join('')}</div>
+    <div class="week-sum" data-def="${esc(def)}" aria-live="polite">${esc(def)}</div></section>`;
+}
+
+// the three categories that took the most this month
+function topCard({ list, exp, hide }) {
+  const rows = byCat(list, 'expense').slice(0, 3);
+  if (!rows.length) return '';
+  const max = rows[0].amount;
+  return `<section class="card"><div class="section-head"><h2>Chi nhiều nhất</h2><button class="link-btn" data-act="open-ana">Phân tích</button></div>
+    ${rows.map(({ cat, amount }) => `<div class="top-row">${badge(cat)}<div class="top-main"><div class="top-line"><b>${esc(cat.name)}</b>
+      <span class="num muted">${hide ? '' : `${money(amount)} · `}${Math.round(amount / exp * 100)}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${amount / max * 100}%;background:var(--expense)"></div></div></div></div>`).join('')}</section>`;
+}
+
+// Settings → Sắp xếp Tổng quan: show or hide each block and move it up or down; the page behind follows at once
+function blocksSheet(changed) {
+  const s = openSheet(`${sheetHead('Sắp xếp Tổng quan')}<div class="sheet-body"></div>`, { tall: true });
+  const info = id => HOME_BLOCKS.find(b => b[0] === id);
+  const draw = () => {
+    const list = state.meta.home;
+    $('.sheet-body', s).innerHTML = `<p class="muted small">Chạm vào tên để hiện hoặc ẩn một khối, dùng mũi tên để đổi chỗ. Trang Tổng quan đổi theo ngay.</p>
+      <div class="group">${list.map((b, i) => {
+        const [id, name, sub] = info(b.id);
+        return `<div class="blk${b.on ? '' : ' off'}"><button type="button" class="blk-tap" data-act="blk" data-i="${i}" role="switch" aria-checked="${b.on}">
+            <span class="row-main"><span class="row-title">${name}</span><span class="row-sub">${sub}</span></span><span class="switch ${b.on ? 'on' : ''}"></span></button>
+          <span class="mv"><button type="button" data-act="mv" data-i="${i}" data-v="-1" aria-label="Đưa ${name} lên" ${i ? '' : 'disabled'}>${icon('up', 18)}</button>
+            <button type="button" data-act="mv" data-i="${i}" data-v="1" aria-label="Đưa ${name} xuống" ${i < list.length - 1 ? '' : 'disabled'}>${icon('down', 18)}</button></span></div>`;
+      }).join('')}</div>
+      <button class="add-row" data-act="reset">Về thứ tự mặc định</button>`;
+  };
+  const apply = () => { commit(); draw(); changed?.(); };
+  draw();
+  sheetActions(s, {
+    blk: el => {
+      const b = state.meta.home[Number(el.dataset.i)];
+      if (b.on && state.meta.home.filter(x => x.on).length === 1) return toast('Cần giữ lại ít nhất một khối.');
+      b.on = !b.on;
+      apply();
+    },
+    mv: el => {
+      const list = state.meta.home, i = Number(el.dataset.i), j = i + Number(el.dataset.v);
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]];
+      apply();
+    },
+    reset: () => { state.meta.home = homeDefault(); apply(); },
+  });
+}
 // ---------- calendar ----------
 const calendarBar = () => `<div class="page-head"><h1 class="page-title">Lịch</h1><button class="link-btn" data-act="goto-today">Hôm nay</button></div>
   ${monthNav(monthLabel(ui.month), 'month')}`;
@@ -1397,7 +1906,7 @@ function monthHolidays() {
 }
 
 function calendarView() {
-  const first = parseD(ui.month + '-01'), lead = (first.getDay() + 6) % 7; // weeks start on Monday
+  const first = parseD(ui.month + '-01'), sunFirst = state.meta.weekStart === 'sun', lead = (first.getDay() + (sunFirst ? 0 : 6)) % 7; // weeks start on Monday, or Sunday if chosen
   const cells = Math.ceil((lead + daysIn(ui.month)) / 7) * 7, sums = new Map();
   for (const mk of [addMonths(ui.month, -1), ui.month, addMonths(ui.month, 1)]) { // the grid also shows days of the months around
     for (const t of txIn(mk)) {
@@ -1417,7 +1926,7 @@ function calendarView() {
   }
   const events = eventsOn(ui.day), list = txOn(ui.day), hol = calHolidays(ui.day);
   const inc = total(list, 'income'), exp = total(list, 'expense');
-  return `<section class="card cal"><div class="cal-dow">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => `<span>${d}</span>`).join('')}</div>
+  return `<section class="card cal"><div class="cal-dow">${(sunFirst ? ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] : ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']).map(d => `<span${d === 'CN' ? ' class="sun"' : ''}>${d}</span>`).join('')}</div>
       <div class="cal-grid">${grid}</div>
       ${state.meta.showHolidays ? `<div class="cal-legend"><span><i class="lg-dot"></i>Ngày lễ</span><span><i class="lg-off"></i>Nghỉ lễ</span><span><b class="lg-star">${icon('star', 11)}</b>Ghi chú</span></div>` : ''}</section>
     <section class="card"><div class="section-head"><div><h2>${dayLabel(ui.day)}</h2><span class="lunar">Âm lịch ${lunarText(ui.day)}</span></div>
@@ -1502,13 +2011,97 @@ function factsCard(list, inc, exp) {
     <ul class="facts">${facts.map(([a, b]) => `<li><span>${a}</span><b class="num">${b}</b></li>`).join('')}</ul></section>`;
 }
 
+// what the previous month (or year) spent: while this period is still running, only the same stretch of it
+function prevPeriod() {
+  const year = ui.anaMode === 'year', now = today(), current = now.startsWith(periodPrefix());
+  const prev = year ? String(Number(ui.month.slice(0, 4)) - 1) : addMonths(ui.month, -1);
+  return { year, current, list: txIn(prev).filter(t => !current || (year ? t.date.slice(5) <= now.slice(5) : t.date.slice(8) <= now.slice(8))) };
+}
+// ▲ or ▼ with the change in per cent; what costs more is red, what earns more is green
+function deltaPill(now, before, type) {
+  if (!before) return '<i class="delta" aria-label="Chưa có trong kỳ trước">Mới</i>';
+  const p = Math.round((now - before) / before * 100);
+  if (!p) return '';
+  const up = p > 0, bad = (type === 'expense') === up, n = Math.min(Math.abs(p), 999);
+  return `<i class="delta ${bad ? 'bad' : 'good'}" aria-label="${up ? 'Tăng' : 'Giảm'} ${n}% so với kỳ trước">${up ? '▲' : '▼'} ${n}%</i>`;
+}
+// the ring: the five biggest categories and the rest, with the total in the middle
+function donutHTML(rows, sum, type, count, before, prev) {
+  const R = 52, C = 2 * Math.PI * R, rest = rows.slice(5).reduce((n, r) => n + r.amount, 0);
+  const parts = [...rows.slice(0, 5).map(r => [r.amount, r.cat.color, r.cat.name]), ...(rest ? [[rest, 'var(--ink-3)', 'Khác']] : [])], gap = parts.length > 1 ? 2.5 : 0;
+  let at = 0;
+  const arcs = parts.map(([v, color]) => {
+    const len = v / sum * C, arc = `<circle cx="66" cy="66" r="52" style="stroke:${color}" stroke-dasharray="${Math.max(.6, len - gap).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-at).toFixed(2)}"/>`;
+    at += len;
+    return arc;
+  }).join('');
+  const lead = rows[0], p = before ? Math.round((sum - before) / before * 100) : 0, bad = (type === 'expense') === (p > 0);
+  const change = !before ? 'Chưa có dữ liệu' : !p ? 'Bằng nhau' : `<span class="${bad ? 'exp' : 'inc'}">${p > 0 ? '+' : '−'}${Math.min(Math.abs(p), 999)}%</span>`;
+  const label = parts.map(([v, , name]) => `${name} ${Math.round(v / sum * 100)}%`).join(', ');
+  return `<div class="donut"><div class="ring"><svg viewBox="0 0 132 132" role="img" aria-label="Biểu đồ vòng: ${esc(label)}">${arcs}</svg>
+      <div class="ring-mid"><b>${short(sum)}</b><span>${type === 'income' ? 'Thu' : 'Chi'}</span></div></div>
+    <div class="donut-info"><div><span>${type === 'income' ? 'Nguồn thu lớn nhất' : 'Mục tốn nhất'}</span><b>${esc(lead.cat.name)} · ${Math.round(lead.amount / sum * 100)}%</b></div>
+      <div><span>Số khoản</span><b>${count} khoản · ${rows.length} mục</b></div>
+      <div><span>So với ${prev.current ? 'cùng kỳ ' : ''}${prev.year ? 'năm' : 'tháng'} trước</span><b>${change}</b></div></div></div>`;
+}
+
 function catCard() {
   const list = txIn(periodPrefix()), rows = byCat(list, ui.anaType), sum = total(list, ui.anaType);
+  const prev = prevPeriod(), before = new Map(byCat(prev.list, ui.anaType).map(r => [r.cat.id, r.amount]));
   return `${seg('ana-type', [['expense', 'Chi tiêu'], ['income', 'Thu nhập']], ui.anaType)}
+    ${rows.length ? donutHTML(rows, sum, ui.anaType, list.filter(t => t.type === ui.anaType).length, total(prev.list, ui.anaType), prev) : ''}
     <div class="cat-rows">${rows.map(({ cat, amount }) => `<button class="bar-row" data-act="cat-detail" data-id="${cat.id}">${badge(cat)}<span class="bar-main">
-        <span class="bar-top"><b>${esc(cat.name)}</b><span class="num">${money(amount)} <span class="muted">${Math.round(amount / sum * 100)}%</span></span></span>
+        <span class="bar-top"><b>${esc(cat.name)}${deltaPill(amount, before.get(cat.id), ui.anaType)}</b><span class="num">${money(amount)} <span class="muted">${Math.round(amount / sum * 100)}%</span></span></span>
         <span class="bar-track" style="display:block"><span class="bar-fill" style="display:block;width:${amount / rows[0].amount * 100}%;background:var(--${ui.anaType})"></span></span></span></button>`).join('')
       || `<div class="empty">Chưa có khoản ${ui.anaType === 'income' ? 'thu' : 'chi'} nào trong kỳ này.</div>`}</div>`;
+}
+
+// spending day by day (month view): the biggest day stands out, a dashed line marks the average, and a finger can slide along the bars
+const dayName = k => `${WEEKDAYS[parseD(k).getDay()]} ${dm(k)}`;
+function dayBar(x, y, w, h, cls, i) {
+  if (h <= 0) return '';
+  const r = Math.min(2.5, h, w / 2);
+  return `<path class="${cls}" data-i="${i}" d="M${x},${y + h}v${r - h}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}v${h - r}z"/>`;
+}
+function dailyCard(list, exp) {
+  if (ui.anaMode !== 'month' || !exp) return '';
+  const now = today(), count = daysIn(ui.month), upto = now.startsWith(ui.month) ? Number(now.slice(8)) : count;
+  const sums = Array(count).fill(0);
+  for (const t of list) if (t.type === 'expense') sums[Number(t.date.slice(8)) - 1] += t.amount;
+  const top = Math.max(...sums), peak = sums.indexOf(top), max = niceMax(top), avg = exp / upto;
+  const W = 340, H = 150, L = 36, T = 8, plot = 116, gw = (W - L) / count, bw = Math.max(2, gw - 3), y = v => T + plot - v / max * plot;
+  let marks = '';
+  for (const v of [0, max / 2, max]) marks += `<line class="grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 5}" y="${y(v) + 3.5}" text-anchor="end">${v ? short(v) : 0}</text>`;
+  sums.forEach((v, i) => { marks += dayBar(L + gw * i + (gw - bw) / 2, y(v), bw, T + plot - y(v), i === peak ? 'hot' : 'dim', i); });
+  for (const d of [1, 8, 15, 22, 29].filter(d => d <= count)) marks += `<text x="${L + gw * (d - 1) + gw / 2}" y="${H - 6}" text-anchor="middle">${d}</text>`;
+  marks += `<line class="avg" x1="${L}" x2="${W}" y1="${y(avg)}" y2="${y(avg)}"/>`;
+  const pk = `${ui.month}-${pad(peak + 1)}`;
+  return `<section class="card"><div class="section-head"><h2>Chi từng ngày</h2></div>
+    <div class="legend"><span><i style="background:var(--expense)"></i>Chi mỗi ngày</span><span><i style="background:none;border-top:2px dashed var(--ink-3);height:0;border-radius:0;vertical-align:3px"></i>Trung bình ${short(avg)}</span></div>
+    <svg class="chart days" viewBox="0 0 ${W} ${H}" data-mk="${ui.month}" data-upto="${upto}" data-v="${sums.join(',')}" data-w="${W}" data-l="${L}" role="img" aria-label="Biểu đồ cột chi tiêu từng ngày trong tháng">${marks}</svg>
+    <div class="tip num" id="day-tip"><b>${dayName(pk)}</b><span class="exp">Chi ${money(top)}</span><span class="muted">nhiều nhất tháng</span></div>
+    <details><summary>Xem bảng số</summary><table class="data"><tr><th>Ngày</th><th>Chi</th></tr>
+      ${sums.map((v, i) => v ? `<tr><td>${dm(`${ui.month}-${pad(i + 1)}`)}</td><td>${fmt(v)}</td></tr>` : '').join('')}</table></details></section>`;
+}
+function showDay(svg, i) {
+  const v = Number(svg.dataset.v.split(',')[i]), k = `${svg.dataset.mk}-${pad(i + 1)}`;
+  $('#day-tip').innerHTML = i + 1 > Number(svg.dataset.upto) ? `<b>${dayName(k)}</b><span class="muted">Chưa tới</span>`
+    : `<b>${dayName(k)}</b><span class="${v ? 'exp' : 'muted'}">${v ? `Chi ${money(v)}` : 'Không chi'}</span>`;
+  for (const p of $$('path', svg)) { const on = Number(p.dataset.i) === i; p.classList.toggle('hot', on); p.classList.toggle('dim', !on); }
+}
+// a touch or a drag along the bars picks the day under the finger (a vertical drag still scrolls the page)
+function bindDayScrub(root) {
+  let svg = null, last = -1;
+  const pick = e => {
+    const box = svg.getBoundingClientRect(), W = Number(svg.dataset.w), L = Number(svg.dataset.l), n = svg.dataset.v.split(',').length;
+    const i = Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - box.left) / box.width * W - L) / ((W - L) / n))));
+    if (i !== last) { last = i; showDay(svg, i); }
+  };
+  root.addEventListener('pointerdown', e => { svg = e.target.closest('.chart.days'); last = -1; if (svg) pick(e); });
+  root.addEventListener('pointermove', e => { if (svg && e.buttons) pick(e); });
+  const end = () => { svg = null; };
+  root.addEventListener('pointerup', end);
+  root.addEventListener('pointercancel', end);
 }
 function setAnaType(type) {
   const card = $('.cat-card');
@@ -1526,6 +2119,7 @@ function analysisView() {
       <div class="tile"><span>Chi</span><b class="exp">${short(exp)}</b></div>
       <div class="tile"><span>Chênh lệch</span><b class="${inc < exp ? 'exp' : ''}">${inc > exp ? '+' : ''}${short(inc - exp)}</b></div></div>
     <section class="card cat-card">${catCard()}</section>
+    ${dailyCard(list, exp)}
     ${trendCard()}
     ${factsCard(list, inc, exp)}`;
 }
@@ -1698,6 +2292,166 @@ function bindPlanInputs(root) {
   });
   root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
 }
+// ---------- recurring entries: rent, salary, a subscription... added by themselves when their day comes ----------
+// A rule is { id, type, cat, amount, note, every, start, k, time, paused, end?, sample? }; k counts the times already added,
+// so a deleted entry is not added again, and an entry the user moved or edited is left alone.
+const EVERY = { week: 'Hằng tuần', month: 'Hằng tháng', year: 'Hằng năm' };
+const EVERY_LOWER = { week: 'hằng tuần', month: 'hằng tháng', year: 'hằng năm' };
+
+// the date of the i-th time (0 is the start). A month without the day (31st, 30th, 29th of February) gets its last day.
+function recurDate(r, i) {
+  if (r.every === 'week') return addDays(r.start, 7 * i);
+  const mk = addMonths(r.start.slice(0, 7), r.every === 'year' ? 12 * i : i);
+  return `${mk}-${pad(Math.min(Number(r.start.slice(8)), daysIn(mk)))}`;
+}
+// the first time (counting from 0) that falls on or after `from`; with `after` set, strictly after it
+function recurIndex(r, from, after = false) {
+  let i = 0;
+  while (i < 5000 && (after ? recurDate(r, i) <= from : recurDate(r, i) < from)) i++;
+  return i;
+}
+
+// Adds what has come due, up to today. Returns the new entries.
+function runRecurring(now = today()) {
+  if (!state.recur.length) return [];
+  const made = [], have = new Set(state.tx.filter(t => t.rid).map(t => t.rid + t.date));
+  let moved = false;
+  for (const r of state.recur) {
+    if (r.paused) continue;
+    while (made.length < 400) {
+      const date = recurDate(r, r.k);
+      if (date > now || (r.end && date > r.end)) break;
+      r.k++; moved = true;
+      if (have.has(r.id + date)) continue;
+      have.add(r.id + date);
+      const t = { id: uid(), type: r.type, cat: r.cat, amount: r.amount, note: r.note, date, time: r.time, rid: r.id, ...(r.sample ? { sample: true } : {}) };
+      state.tx.push(t);
+      made.push(t);
+    }
+  }
+  if (moved) save();
+  return made;
+}
+// "Hoàn tác" removes only those entries: the rules keep their count, so nothing is added a second time
+function announceRecurring(made) {
+  if (!made.length) return;
+  toast(`Đã tự thêm ${made.length} khoản định kỳ.`, 'Hoàn tác', () => {
+    const ids = new Set(made.map(t => t.id));
+    state.tx = state.tx.filter(t => !ids.has(t.id));
+    commit();
+  });
+}
+
+const recurNext = r => recurDate(r, r.k);
+function recurSub(r) {
+  const on = r.every === 'week' ? WEEKDAYS[parseD(r.start).getDay()] : r.every === 'month' ? `ngày ${Number(r.start.slice(8))}` : dm(r.start);
+  return `${EVERY[r.every]} · ${on}`;
+}
+function recurSummary() {
+  if (!state.recur.length) return 'Tiền nhà, lương, gói đăng ký... tự thêm đúng ngày';
+  const live = state.recur.filter(r => !r.paused).map(recurNext).sort();
+  return `${state.recur.length} khoản${live.length ? ` · tiếp theo ${dm(live[0])}` : ' · đang tạm dừng'}`;
+}
+
+function recurSheet(changed) {
+  const s = openSheet(`${sheetHead('Khoản định kỳ')}<div class="sheet-body"></div>`, { tall: true });
+  const draw = () => {
+    const list = [...state.recur].sort((a, b) => !!a.paused - !!b.paused || recurNext(a).localeCompare(recurNext(b)));
+    $('.sheet-body', s).innerHTML = `<p class="muted small">Khoản nào đến ngày sẽ tự được thêm vào chi tiêu hoặc thu nhập, kể cả khi bạn mở app muộn vài ngày.</p>
+      ${list.length ? `<div class="group">${list.map(r => {
+        const c = catById(r.cat, r.type), inc = r.type === 'income';
+        return `<button class="list-btn" data-act="rule" data-id="${r.id}">${badge(c)}<span class="row-main"><span class="row-title">${esc(r.note || c.name)}${r.paused ? '<i class="tag pause">Tạm dừng</i>' : ''}</span>
+          <span class="row-sub">${recurSub(r)}${r.paused ? '' : ` · tiếp theo ${dm(recurNext(r))}`}</span></span>
+          <span class="row-amt ${inc ? 'inc' : 'exp'}">${inc ? '+' : '−'}${money(r.amount)}</span></button>`;
+      }).join('')}</div>` : ''}
+      <button class="add-row" data-act="add">+ Thêm khoản định kỳ</button>`;
+  };
+  const again = () => { draw(); changed?.(); };
+  draw();
+  sheetActions(s, {
+    rule: el => recurEditSheet(state.recur.find(r => r.id === el.dataset.id), again),
+    add: () => recurEditSheet(null, again),
+  });
+}
+
+// add or edit one rule. `preset` fills a new one (type, cat, amount, note, start, every, time)
+function recurEditSheet(rule, done, preset = {}) {
+  const d = rule ? { ...rule } : { type: 'expense', cat: '', amount: 0, note: '', every: 'month', start: today(), time: '08:00', paused: false, ...preset };
+  const s = openSheet(`${sheetHead(rule ? 'Sửa khoản định kỳ' : 'Khoản định kỳ mới', '<button type="button" class="strong" data-act="save">Lưu</button>')}
+    <div class="sheet-body">
+      ${seg('rtype', [['expense', 'Chi tiêu'], ['income', 'Thu nhập']], d.type)}
+      <div class="field"><span>Số tiền</span><button type="button" class="input num" data-act="amount" id="r-amount"></button></div>
+      <label class="field"><span>Mục</span><select class="input" id="r-cat"></select></label>
+      <label class="field"><span>Ghi chú</span><input class="input" id="r-note" maxlength="120" placeholder="VD: Tiền nhà" value="${esc(d.note)}" enterkeyhint="done"></label>
+      <div class="field"><span>Lặp lại</span>${seg('revery', Object.entries(EVERY), d.every)}</div>
+      <div class="two"><label class="field"><span>Từ ngày</span><input class="input" type="date" id="r-start" value="${d.start}"></label>
+        <label class="field"><span>Giờ</span><input class="input" type="time" id="r-time" value="${d.time}"></label></div>
+      <p class="muted small" id="r-hint" aria-live="polite"></p>
+      ${rule ? `<button type="button" class="btn" data-act="pause"></button><button type="button" class="btn btn-danger" data-act="delete">Xóa khoản định kỳ</button>` : ''}
+    </div>`, { tall: true });
+  bindTyping(s);
+  const setSeg = (act, v) => $$(`.seg [data-act="${act}"]`, s).forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); });
+  const cat = $('#r-cat', s), start = $('#r-start', s);
+  const drawAmount = () => { const b = $('#r-amount', s); b.textContent = d.amount ? money(d.amount) : 'Nhập số tiền'; b.classList.toggle('muted', !d.amount); };
+  const drawCats = () => {
+    const list = catsOf(d.type);
+    if (!list.some(c => c.id === d.cat)) d.cat = list.some(c => c.id === state.meta.lastCat[d.type]) ? state.meta.lastCat[d.type] : list[0]?.id || '';
+    cat.innerHTML = list.map(c => `<option value="${c.id}"${c.id === d.cat ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  };
+  const drawHint = () => {
+    const first = isDate(start.value) ? start.value : d.start, r = { ...d, start: first };
+    if (rule && first === rule.start && d.every === rule.every) {
+      $('#r-hint', s).textContent = d.paused ? 'Đang tạm dừng, sẽ không tự thêm khoản nào.' : `Lần tới: ${dm(recurNext(rule))}. Khoản đã thêm không bị đổi.`;
+    } else if (rule) {
+      $('#r-hint', s).textContent = 'Lịch mới tính tiếp từ sau khoản gần nhất đã thêm. Các khoản đã thêm không bị đổi.';
+    } else if (first > today()) {
+      $('#r-hint', s).textContent = `Khoản đầu tiên sẽ tự thêm vào ngày ${dm(first)}, rồi ${EVERY_LOWER[d.every]}.`;
+    } else {
+      const n = recurIndex(r, addDays(today(), 1));
+      $('#r-hint', s).textContent = `Ngày bắt đầu đã qua: app sẽ thêm ${n} khoản từ ${dm(first)} đến hôm nay, rồi tiếp tục ${EVERY_LOWER[d.every]}.`;
+    }
+  };
+  const drawPause = () => { const b = $('[data-act="pause"]', s); if (b) b.textContent = d.paused ? 'Tiếp tục tự thêm' : 'Tạm dừng'; };
+  drawAmount(); drawCats(); drawHint(); drawPause();
+  cat.addEventListener('change', () => { d.cat = cat.value; });
+  start.addEventListener('change', drawHint);
+  sheetActions(s, {
+    rtype: el => { d.type = el.dataset.v; setSeg('rtype', d.type); drawCats(); },
+    revery: el => { d.every = el.dataset.v; setSeg('revery', d.every); drawHint(); },
+    amount: () => numberSheet({ title: 'Số tiền', expr: d.amount ? String(d.amount) : '', onDone: v => { d.amount = v; drawAmount(); } }),
+    pause: () => { d.paused = !d.paused; drawPause(); drawHint(); },
+    save: () => {
+      if (!d.amount) return toast('Nhập số tiền trước đã.');
+      if (!isDate(start.value)) return toast('Chọn ngày bắt đầu.');
+      const next = { ...d, cat: cat.value, note: $('#r-note', s).value.trim(), start: start.value, time: $('#r-time', s).value || '08:00' };
+      delete next.sample; // once edited it is the user's own
+      if (rule) {
+        const resuming = rule.paused && !next.paused, replanned = next.start !== rule.start || next.every !== rule.every;
+        Object.assign(rule, next);
+        delete rule.sample;
+        if (replanned) { // carry on after the latest entry this rule has added
+          const last = state.tx.reduce((m, t) => t.rid === rule.id && t.date > m ? t.date : m, '');
+          rule.k = last ? recurIndex(rule, last, true) : 0;
+        }
+        if (resuming) rule.k = Math.max(rule.k, recurIndex(rule, today())); // what came due while it was paused is skipped
+      } else {
+        state.recur.push({ ...next, id: uid(), k: 0 });
+      }
+      state.meta.lastCat[next.type] = next.cat;
+      const made = runRecurring();
+      closeSheet(); commit(); done?.();
+      if (made.length) announceRecurring(made); else toast('Đã lưu khoản định kỳ.');
+    },
+    delete: () => confirmSheet({
+      title: 'Xóa khoản định kỳ', ok: 'Xóa', text: 'Các khoản đã được thêm vẫn giữ nguyên. App chỉ ngừng tự thêm khoản mới.',
+      onOk: () => {
+        state.recur = state.recur.filter(r => r !== rule);
+        for (const t of state.tx) if (t.rid === rule.id) delete t.rid;
+        closeSheet(); commit(); done?.(); toast('Đã xóa khoản định kỳ.');
+      },
+    }),
+  });
+}
 // ---------- add / edit money entry ----------
 function txSheet(existing, preset = {}) {
   const draft = existing ? { ...existing }
@@ -1719,13 +2473,21 @@ function txSheet(existing, preset = {}) {
         <button type="button" class="step-btn" data-act="day" data-v="1" aria-label="Tiến một ngày">${icon('right', 18)}</button>
         <input class="input" type="time" id="f-time" aria-label="Giờ" value="${draft.time}"></div>
       <div class="sugg" data-noswipe></div>
-      <input class="input" id="f-note" maxlength="120" aria-label="Ghi chú" placeholder="Ghi chú (VD: Cơm trưa)" value="${esc(draft.note)}" enterkeyhint="done" autocomplete="off">
+      <div class="note-row"><input class="input" id="f-note" maxlength="120" aria-label="Ghi chú" placeholder="Ghi chú (VD: Cơm trưa)" value="${esc(draft.note)}" enterkeyhint="done" autocomplete="off"><span class="rep-slot"></span></div>
       ${existing ? `<div class="btns"><button type="button" class="btn" data-act="dup">${icon('copy', 18)}Nhân bản</button>
         <button type="button" class="btn btn-danger" data-act="delete">Xóa khoản này</button></div>` : ''}</div>
     <div class="sheet-foot">${keypadHTML()}<button type="button" class="btn btn-primary btn-block" data-act="save">Lưu</button></div>`, { tall: true });
   const amount = bindAmount(s, draft.amount ? String(draft.amount) : '', { idle: () => usual().map(favChip).join('') });
   s.dataset.type = type; // colours the amount so the current side is obvious
   const note = $('#f-note', s), sugg = $('.sugg', s);
+  // repeat: a choice for a new entry; an entry that a rule added opens that rule instead
+  const ruleOf = () => existing?.rid ? state.recur.find(r => r.id === existing.rid) : null;
+  const drawRep = () => {
+    $('.rep-slot', s).innerHTML = ruleOf()
+      ? `<button type="button" class="input rep" data-act="rule" aria-label="Sửa khoản định kỳ">${icon('repeat', 16)}Định kỳ</button>`
+      : `<select class="input rep" id="f-rep" aria-label="Lặp lại"><option value="none">Không lặp</option>${Object.entries(EVERY).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`;
+  };
+  drawRep();
 
   const drawCats = () => {
     const cats = catsOf(type);
@@ -1767,6 +2529,7 @@ function txSheet(existing, preset = {}) {
       note.blur();
     },
     day: el => { $('#f-date', s).value = addDays($('#f-date', s).value || draft.date, Number(el.dataset.v)); },
+    rule: () => recurEditSheet(ruleOf(), drawRep),
     dup: () => { // a new entry like this one, dated now
       const copy = { type, cat, amount: amount.value, note: note.value.trim() };
       closeSheet();
@@ -1776,15 +2539,21 @@ function txSheet(existing, preset = {}) {
       if (!amount.value) return toast('Nhập số tiền trước đã.');
       const item = { id: existing?.id || uid(), type, cat, amount: amount.value, note: note.value.trim(),
         date: $('#f-date', s).value || draft.date, time: $('#f-time', s).value || draft.time };
+      if (existing?.rid) item.rid = existing.rid;
+      const every = $('#f-rep', s)?.value, rule = every && every !== 'none'
+        ? { id: uid(), type, cat, amount: amount.value, note: item.note, every, start: item.date, k: 1, time: item.time, paused: false } : null;
+      if (rule) { state.recur.push(rule); item.rid = rule.id; }
       const i = state.tx.findIndex(t => t.id === item.id);
       if (i >= 0) state.tx[i] = item; else state.tx.push(item);
       state.meta.lastCat[type] = cat;
+      const made = rule ? runRecurring() : []; // a first entry dated in the past brings the following ones up to today
       save();
       if (!existing && (ui.tab === 'home' || ui.tab === 'cal')) { ui.month = item.date.slice(0, 7); ui.day = item.date; }
       closeSheet();
       render();
       const moved = existing && existing.date.slice(0, 7) !== item.date.slice(0, 7);
-      toast(limitWarning(item) || (!existing ? 'Đã thêm.' : moved ? `Đã chuyển sang ${monthLabel(item.date.slice(0, 7))}.` : 'Đã lưu thay đổi.'));
+      if (made.length) announceRecurring(made);
+      else toast(limitWarning(item) || (rule ? `Đã thêm. Khoản này sẽ tự lặp ${EVERY_LOWER[rule.every]}.` : !existing ? 'Đã thêm.' : moved ? `Đã chuyển sang ${monthLabel(item.date.slice(0, 7))}.` : 'Đã lưu thay đổi.'));
     },
     delete: () => {
       const i = state.tx.findIndex(t => t.id === existing.id);
@@ -1883,9 +2652,13 @@ function eventSheet(existing, preset = {}) {
 // data-theme, so that attribute is left alone. The browser's top bar color follows both choices.
 const themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')].map(m => [m, m.getAttribute('content')]);
 function applyTheme() {
-  const { theme: t, palette: p } = state.meta, root = document.documentElement;
+  const { theme: t, palette: p, style, density, text, fx } = state.meta, root = document.documentElement;
   if (t === 'light' || t === 'dark') root.setAttribute('data-app-theme', t); else root.removeAttribute('data-app-theme');
   if (p === 'than') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', p);
+  // the first style, density, size and effect level are the defaults and set nothing: that is exactly the look of version 5
+  for (const [name, v, none] of [['data-style', style, 'sach'], ['data-density', density, 'roomy'], ['data-text', text, 'm'], ['data-fx', fx, 'auto']]) {
+    if (v === none) root.removeAttribute(name); else root.setAttribute(name, v);
+  }
   const cs = getComputedStyle(root), light = cs.getPropertyValue('--l-bg').trim(), dark = cs.getPropertyValue('--d-bg').trim();
   for (const [m, own] of themeMetas) {
     const night = t === 'dark' || (t !== 'light' && /dark/.test(m.getAttribute('media') || ''));
@@ -1899,10 +2672,7 @@ const paletteInfo = id => PALETTE_META.list.find(p => p[0] === id) || PALETTE_ME
 const paletteGroup = id => PALETTE_META.groups.find(g => g[0] === paletteInfo(id)[2])[1];
 
 // each card is a tiny app drawn with that concept's own colours (.pv takes them from its data-palette)
-const palettePreview = id => `<span class="pv" data-palette="${id}" aria-hidden="true"><span class="pv-title">We <b>save</b></span>
-  <span class="pv-card"><span class="pv-num num">12,4tr</span><span class="pv-meter"><i></i></span>
-    <span class="pv-split"><b class="inc">+18tr</b><b class="exp">−5,6tr</b></span></span>
-  <span class="pv-tabs"><i></i><i></i><u></u><i></i><i></i></span></span>`;
+const palettePreview = id => `<span class="pv" data-palette="${id}" aria-hidden="true">${previewBody}</span>`;
 const paletteCard = ([id, name, , desc], on) => `<button type="button" class="pal${on ? ' on' : ''}" data-act="palette" data-v="${id}" aria-pressed="${on}" aria-label="${esc(name)}. ${esc(desc)}">
   ${palettePreview(id)}<span class="pal-name"><b>${name}</b><span class="pal-check">${on ? icon('check', 16) : ''}</span></span><span class="pal-desc">${desc}</span></button>`;
 
@@ -1936,13 +2706,20 @@ function settingsSheet() {
     const offline = window.APP_PREVIEW ? 'Đây là bản xem thử. Chế độ offline có ở bản cài lên iPhone.'
       : navigator.serviceWorker?.controller ? '✓ Đã sẵn sàng dùng khi không có mạng.' : 'Mở app một lần khi có mạng để dùng được offline.';
     const switchRow = (act, on, title, sub) => `<button class="list-btn" data-act="${act}" role="switch" aria-checked="${on}"><span class="row-main"><span class="row-title">${title}</span><span class="row-sub">${sub}</span></span><span class="switch ${on ? 'on' : ''}"></span></button>`;
+    const m = state.meta, nBlocks = m.home.filter(b => b.on).length;
     $('.sheet-body', s).innerHTML = `<span class="group-title">Giao diện</span>
-      <div class="group"><button class="list-btn" data-act="palette-open"><span class="row-main"><span class="row-title">Bộ màu</span><span class="row-sub">${paletteInfo(state.meta.palette)[1]} · ${paletteGroup(state.meta.palette)}</span></span>
+      <div class="group"><button class="list-btn" data-act="looks-open"><span class="row-main"><span class="row-title">Kiểu thiết kế</span><span class="row-sub">${styleInfo(m.style)[1]} · ${m.density === 'compact' ? 'Gọn' : 'Thoáng'} · chữ ${TEXT_SIZES.find(x => x[0] === m.text)[1].toLowerCase()}</span></span>
+          <span class="pv-dots"><i style="background:var(--surface)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--accent)"></i></span>${icon('right', 16)}</button>
+        <button class="list-btn" data-act="palette-open"><span class="row-main"><span class="row-title">Bộ màu</span><span class="row-sub">${paletteInfo(state.meta.palette)[1]} · ${paletteGroup(state.meta.palette)}</span></span>
           <span class="pv-dots"><i style="background:var(--bg)"></i><i style="background:var(--accent)"></i><i style="background:var(--brand)"></i><i style="background:var(--expense)"></i></span>${icon('right', 16)}</button>
         <div class="opt-col"><span>Màu giao diện</span>${seg('theme', THEME_MODES, state.meta.theme)}<p class="muted small">${themeNote(state.meta.theme)}</p></div>
         ${switchRow('holidays', state.meta.showHolidays, 'Hiện ngày lễ trên lịch', 'Chấm lễ, ngày nghỉ và danh sách lễ')}</div>
+      <span class="group-title">Sử dụng</span>
+      <div class="group">${listRow('blocks', 'Sắp xếp Tổng quan', `${nBlocks} khối đang hiện`)}
+        <div class="opt-col"><span>Tuần bắt đầu từ</span>${seg('week-start', [['mon', 'Thứ Hai'], ['sun', 'Chủ nhật']], m.weekStart)}</div>
+        <div class="opt-row"><span>Mở app ở</span><select class="input" id="s-start" aria-label="Mở app ở">${[['home', 'Tổng quan'], ['cal', 'Lịch'], ['ana', 'Phân tích'], ['plan', 'Dự trù']].map(([v, l]) => `<option value="${v}"${v === m.startTab ? ' selected' : ''}>${l}</option>`).join('')}</select></div></div>
       <span class="group-title">Chi tiêu</span>
-      <div class="group">${listRow('limits', 'Hạn mức chi tháng')}${listRow('cats', 'Danh mục thu chi')}
+      <div class="group">${listRow('limits', 'Hạn mức chi tháng')}${listRow('cats', 'Danh mục thu chi')}${listRow('recur', 'Khoản định kỳ', recurSummary())}
         <button class="list-btn" data-act="auto000" role="switch" aria-checked="${state.meta.auto000 !== false}"><span class="row-main"><span class="row-title">Tự thêm 000</span><span class="row-sub">Số dưới 1.000 được tính là nghìn đồng</span></span><span class="switch ${state.meta.auto000 !== false ? 'on' : ''}"></span></button></div>
       <span class="group-title">Nhắc nhở</span>
       <div class="group">${listRow('remind', 'Nhắc sự kiện và ngày lễ', remindSummary())}</div>
@@ -1954,9 +2731,14 @@ function settingsSheet() {
       <p class="small muted">${offline}<br>Phiên bản ${APP_VERSION}</p>`;
   };
   draw();
+  s.addEventListener('change', e => { if (e.target.id === 's-start') { state.meta.startTab = e.target.value; save(); } });
   sheetActions(s, {
     limits: () => limitsSheet(),
     cats: () => catsSheet(),
+    recur: () => recurSheet(draw),
+    blocks: () => blocksSheet(draw),
+    'looks-open': () => looksSheet(draw),
+    'week-start': el => { state.meta.weekStart = el.dataset.v; commit(); draw(); },
     remind: () => remindSheet(draw),
     auto000: () => { state.meta.auto000 = state.meta.auto000 === false; save(); draw(); },
     'palette-open': () => paletteSheet(draw),
@@ -1971,7 +2753,7 @@ function settingsSheet() {
       title: 'Xóa toàn bộ dữ liệu', ok: 'Xóa hết',
       text: 'Mọi khoản thu chi, sự kiện, dự trù và hạn mức sẽ bị xóa và không lấy lại được. Hãy xuất file sao lưu trước nếu còn cần.',
       onOk: () => { // how the app looks is not data: it stays
-        const keep = { theme: state.meta.theme, palette: state.meta.palette, showHolidays: state.meta.showHolidays, hide: state.meta.hide };
+        const keep = Object.fromEntries(LOOK_KEYS.map(k => [k, state.meta[k]]));
         state = emptyState();
         Object.assign(state.meta, keep);
         save(); closeSheet(true); render(); toast('Đã xóa toàn bộ dữ liệu.');
@@ -2104,10 +2886,67 @@ function bindImport(input) {
       title: 'Khôi phục dữ liệu', ok: 'Thay bằng file này',
       text: `File có ${data.tx.length} khoản thu chi và ${data.events.length} sự kiện. Dữ liệu đang có trong app sẽ được thay bằng file này.`,
       onOk: () => { // the look of this phone's app is kept, whatever the file says
-        Object.assign(data.meta, { theme: state.meta.theme, palette: state.meta.palette, showHolidays: state.meta.showHolidays, hide: state.meta.hide });
+        Object.assign(data.meta, Object.fromEntries(LOOK_KEYS.map(k => [k, state.meta[k]])));
         state = data; save(); closeSheet(true); render(); toast('Đã khôi phục.');
       },
     });
+  });
+}
+// ---------- looks: the design style, density, text size and effects, all in one sheet ----------
+const STYLES = [['sach', 'Sạch', 'Phẳng, nhẹ, rõ ràng'], ['kinh', 'Kính', 'Trong mờ, nền cực quang'], ['bento', 'Bento', 'Ô lát tròn, màu nổi'],
+  ['noikhoi', 'Nổi khối', 'Mềm, nổi và lõm'], ['cucquang', 'Cực quang', 'Dải màu, ánh sáng'], ['dam', 'Đậm nét', 'Viền dày, bóng cứng']];
+const styleInfo = id => STYLES.find(s => s[0] === id) || STYLES[0];
+const DENSITIES = [['roomy', 'Thoáng'], ['compact', 'Gọn']];
+const TEXT_SIZES = [['s', 'Nhỏ'], ['m', 'Vừa'], ['l', 'Lớn']];
+const FX_LEVELS = [['auto', 'Tự động'], ['full', 'Đầy đủ'], ['lite', 'Nhẹ'], ['off', 'Tắt']];
+const FX_NOTES = {
+  auto: 'Theo iPhone: nếu bạn bật Giảm chuyển động hoặc Giảm độ trong suốt thì app cũng bớt hiệu ứng.',
+  full: 'Luôn dùng đủ chuyển động và hiệu ứng mờ kính, kể cả khi iPhone đang bật chế độ giảm.',
+  lite: 'Giữ chuyển động ngắn, bỏ hiệu ứng mờ kính. Hợp với iPhone đời cũ hoặc khi muốn pin lâu hơn.',
+  off: 'Không chuyển động, không mờ kính. Nhẹ nhất.',
+};
+
+// a tiny app drawn with the current colours; the sheet's style cards give it their own look through data-style
+const previewBody = `<span class="pv-title">We <b>save</b></span>
+  <span class="pv-card"><span class="pv-num num">12,4tr</span><span class="pv-meter"><i></i></span>
+    <span class="pv-split"><b class="inc">+18tr</b><b class="exp">−5,6tr</b></span></span>
+  <span class="pv-tabs"><i></i><i></i><u></u><i></i><i></i></span>`;
+const stylePreview = id => `<span class="pv sv" data-style="${id}" aria-hidden="true">${previewBody}</span>`;
+const styleCard = ([id, name, desc], on) => `<button type="button" class="pal${on ? ' on' : ''}" data-act="style" data-v="${id}" aria-pressed="${on}" aria-label="${esc(name)}. ${esc(desc)}">
+  ${stylePreview(id)}<span class="pal-name"><b>${name}</b><span class="pal-check">${on ? icon('check', 16) : ''}</span></span><span class="pal-desc">${desc}</span></button>`;
+
+function looksSheet(changed) {
+  const s = openSheet(`${sheetHead('Kiểu thiết kế')}<div class="sheet-body"></div>`, { tall: true });
+  const body = $('.sheet-body', s);
+  const draw = () => {
+    const top = body.scrollTop, m = state.meta;
+    body.innerHTML = `<span class="group-title">Phong cách</span>
+      <div class="pal-grid">${STYLES.map(x => styleCard(x, x[0] === m.style)).join('')}</div>
+      <div class="group"><button class="list-btn" data-act="palette-open"><span class="row-main"><span class="row-title">Bộ màu</span><span class="row-sub">${paletteInfo(m.palette)[1]} · ${paletteGroup(m.palette)}</span></span>
+          <span class="pv-dots"><i style="background:var(--bg)"></i><i style="background:var(--accent)"></i><i style="background:var(--brand)"></i><i style="background:var(--expense)"></i></span>${icon('right', 16)}</button>
+        <div class="opt-col"><span>Màu giao diện</span>${seg('theme', THEME_MODES, m.theme)}<p class="muted small">${themeNote(m.theme)}</p></div></div>
+      <span class="group-title">Bố cục và chữ</span>
+      <div class="group"><div class="opt-col"><span>Mật độ</span>${seg('density', DENSITIES, m.density)}<p class="muted small">Gọn cho nhiều nội dung hơn trên mỗi màn hình.</p></div>
+        <div class="opt-col"><span>Cỡ chữ</span>${seg('text', TEXT_SIZES, m.text)}</div></div>
+      <span class="group-title">Hiệu ứng</span>
+      <div class="group"><div class="opt-col">${seg('fx', FX_LEVELS, m.fx)}<p class="muted small">${FX_NOTES[m.fx]}</p></div></div>`;
+    body.scrollTop = top;
+  };
+  const set = (key, v, redraw = true) => { state.meta[key] = v; applyTheme(); save(); if (redraw) draw(); changed?.(); };
+  draw();
+  sheetActions(s, {
+    style: el => { // only the ticked card changes, so the list keeps its place while styles are tried one after another
+      set('style', el.dataset.v, false);
+      for (const b of $$('.pal', s)) {
+        const on = b.dataset.v === state.meta.style;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); $('.pal-check', b).innerHTML = on ? icon('check', 16) : '';
+      }
+    },
+    'palette-open': () => paletteSheet(() => { draw(); changed?.(); }),
+    theme: el => set('theme', el.dataset.v),
+    density: el => set('density', el.dataset.v),
+    text: el => set('text', el.dataset.v),
+    fx: el => set('fx', el.dataset.v),
   });
 }
 // ---------- sample data: flagged, removable in one tap ----------
@@ -2118,12 +2957,9 @@ function loadSample() {
   const tx = (date, time, type, cat, amount, note) => { if (date <= t) state.tx.push({ id: uid(), type, cat, amount, date, time, note, sample: true }); };
   for (let back = 5; back >= 0; back--) {
     const mk = addMonths(cur, -back), d = n => `${mk}-${pad(n)}`;
-    tx(d(1), '09:00', 'income', 'salary', 18000000, 'Lương tháng');
     if (back % 2 === 0) tx(d(12), '20:15', 'income', 'side', rnd(1500000, 3200000), 'Thiết kế thêm');
     if (back === 3) tx(d(15), '10:00', 'income', 'bonus', 3000000, 'Thưởng quý');
-    tx(d(5), '08:30', 'expense', 'home', 4500000, 'Tiền nhà');
     tx(d(10), '19:40', 'expense', 'bill', rnd(450000, 720000), 'Điện nước');
-    tx(d(11), '19:45', 'expense', 'bill', 220000, 'Internet');
     if (back % 2 === 0) tx(d(3), '12:30', 'expense', 'gift', 500000, 'Mừng cưới đồng nghiệp');
     tx(d(8), '18:20', 'expense', 'shop', rnd(350000, 520000), 'Áo khoác');
     tx(d(18), '20:00', 'expense', 'shop', rnd(150000, 420000), 'Đồ dùng trong nhà');
@@ -2137,6 +2973,12 @@ function loadSample() {
       if (day % 5 === 2) tx(d(day), '07:45', 'expense', 'move', rnd(60000, 90000), 'Đổ xăng');
     }
   }
+  // salary, rent and the internet bill come from rules, like the user's own would; the engine adds them up to today
+  const rule = (type, cat, amount, note, day, time) => state.recur.push({ id: uid(), type, cat, amount, note, every: 'month', start: `${addMonths(cur, -5)}-${pad(day)}`, k: 0, time, paused: false, sample: true });
+  rule('income', 'salary', 18000000, 'Lương tháng', 1, '09:00');
+  rule('expense', 'home', 4500000, 'Tiền nhà', 5, '08:30');
+  rule('expense', 'bill', 220000, 'Internet', 11, '19:45');
+  runRecurring();
   const ev = (date, title, extra) => state.events.push({ id: uid(), date, title, time: '', note: '', amount: 0, repeat: 'none', sample: true, ...extra });
   ev(`${addMonths(cur, -5)}-05`, 'Đóng tiền nhà', { repeat: 'month', amount: 4500000, note: 'Chuyển khoản cho chủ nhà' });
   ev(addDays(t, -4), 'Họp lớp', { time: '18:30' });
@@ -2161,6 +3003,7 @@ function loadSample() {
 function removeSample() {
   state.tx = state.tx.filter(t => !t.sample);
   state.events = state.events.filter(e => !e.sample);
+  state.recur = state.recur.filter(r => !r.sample);
   for (const [k, p] of Object.entries(state.plans)) if (p.sample) delete state.plans[k];
   if (state.meta.sampleLimits) { state.limits = { total: 0, cats: {} }; state.meta.sampleLimits = false; }
   if (state.meta.sampleRemind) { state.meta.remind.events = remindDefaults().events; state.meta.sampleRemind = false; }
@@ -2368,11 +3211,40 @@ function remindSheet(done) {
     render();
   });
 }
+// ---------- motion: the figures on the Overview count to their new value ----------
+// "Tự động" follows the iPhone's Reduce Motion setting; "Đầy đủ" always animates; "Tắt" never does.
+const motionOn = () => state.meta.fx === 'off' ? false : state.meta.fx === 'full' || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function tween(el, from, to, ms = 480) {
+  const t0 = performance.now();
+  el.textContent = money(from); // the first frame must not show the end value
+  const step = now => {
+    if (!el.isConnected) return;
+    const p = Math.min(1, (now - t0) / ms);
+    el.textContent = money(p < 1 ? from + (to - from) * (1 - (1 - p) ** 4) : to);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// balance, income and expense: when a figure differs from the one last shown, it counts from that one
+const lastNums = {};
+function tweenHome() {
+  const animate = motionOn() && !state.meta.hide;
+  for (const el of $$('[data-k][data-n]')) {
+    const k = el.dataset.k, to = Number(el.dataset.n), from = lastNums[k];
+    lastNums[k] = to;
+    if (animate && from !== undefined && from !== to) tween(el, from, to);
+  }
+}
 // ---------- start ----------
-const VIEWS = { home: [homeBar, homeView, watchRows], cal: [calendarBar, calendarView], ana: [analysisBar, analysisView], plan: [planBar, planView] };
+const VIEWS = { home: [homeBar, homeView, homeAfter], cal: [calendarBar, calendarView], ana: [analysisBar, analysisView], plan: [planBar, planView] };
+const TAB_INDEX = { home: 0, cal: 1, ana: 3, plan: 4 }; // the plus button takes the middle column of the tab bar
 function render() {
   const [bar, body, after] = VIEWS[ui.tab];
   $('#bar').innerHTML = `<div class="bar-in">${bar()}</div>`;
+  $('#view').dataset.tab = ui.tab;
+  $('.tabbar').style.setProperty('--i', TAB_INDEX[ui.tab]);
   $('#view').innerHTML = body();
   after?.();
   for (const b of document.querySelectorAll('.tab')) {
@@ -2399,12 +3271,15 @@ function start() {
   if (window.APP_PREVIEW) document.documentElement.classList.add('preview');
   if (!load() && window.APP_PREVIEW) loadSample();
   applyTheme();
+  ui.tab = state.meta.startTab;
+  const made = runRecurring(); // entries that came due since the app was last open
   for (const el of document.querySelectorAll('[data-icon]')) el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 22);
   actions($('#bar'), viewActions);
   actions($('#view'), viewActions);
   onSwipe($('#bar'), '[data-swipe]', (dir, zone) => viewActions[zone.dataset.swipe]({ dataset: { v: dir } }));
   onSwipe($('#view'), swipeZone, swipeCard);
   bindPlanInputs($('#view'));
+  bindDayScrub($('#view'));
   bindImport(document.getElementById('importFile'));
   // the plus button follows what is on screen: with the income filter (or the income analysis) it opens the income side
   const viewType = () => ui.tab === 'home' && ui.filter !== 'all' ? ui.filter : ui.tab === 'ana' ? ui.anaType : 'expense';
@@ -2425,11 +3300,14 @@ function start() {
   let seen = today();
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
+    const added = runRecurring();
     if (seen !== today()) { seen = today(); ui.day = seen; ui.month = seen.slice(0, 7); render(); }
-    else if (ui.tab === 'home' && dueSig() !== shownDue) render(); // a reminder came due while the app was away
+    else if (added.length || (ui.tab === 'home' && dueSig() !== shownDue)) render(); // a reminder came due, or entries repeated, while the app was away
+    announceRecurring(added);
   });
   window.addEventListener('storage', e => { if (e.key === KEY && !dirty) { load(); applyTheme(); render(); } }); // a change waiting to be written wins
   render();
+  announceRecurring(made);
   if (!window.APP_PREVIEW && 'serviceWorker' in navigator) {
     const sw = navigator.serviceWorker, updating = !!sw.controller;
     sw.addEventListener('controllerchange', () => { if (updating) toast('Đã tải bản mới.', 'Mở lại', () => location.reload()); });
